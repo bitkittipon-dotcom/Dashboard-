@@ -4288,6 +4288,10 @@ tr:last-child td { border-bottom: none; }
 .bp-dl { border: 0; background: none; text-align: left; padding: 0; font-family: inherit; cursor: pointer; min-width: 0; }
 .bp-dl b { display: block; font-size: 15px; color: #1C1917; } .bp-dl small { display: block; font-size: 12px; color: #8A847E; }
 .sp-pl.lk { background: #FEE2E2; color: #991B1B; }
+/* V5.100: ปุ่ม "ไม่ดึงบิลนี้" (โผล่เฉพาะแถวที่เอาติ๊กออก) · ปุ่ม "เอากลับ" */
+.sp-skp { margin-left: auto; flex: none; font: inherit; font-size: 12px; font-weight: 600; color: #B91C1C; background: #fff; border: 1px solid #F3C9C9; border-radius: 99px; padding: 2px 10px; cursor: pointer; }
+.sp-back { margin-left: auto; flex: none; font: inherit; font-size: 12px; font-weight: 600; color: #1D4ED8; background: #fff; border: 1px solid #BFD6FB; border-radius: 99px; padding: 2px 10px; cursor: pointer; }
+.sp-uk { align-items: center !important; }
 
 </style>
 </head>
@@ -6097,8 +6101,8 @@ input[name="cust-name-no-fill"]:-webkit-autofill {
 <!-- Chart.js + html2canvas: lazy-loaded on demand (saves ~410 KB on first paint) -->
 <script>
 // ═══ V4.38 (B.4): APP_VERSION — single source of truth ═══
-window.APP_VERSION = "V5.99";
-window.APP_VERSION_STRING = "V5.97"; // alias for compatibility
+window.APP_VERSION = "V5.100";
+window.APP_VERSION_STRING = "V5.100"; // alias for compatibility
 
 // ═══════════════════════════════════════════════════════════════════
 // V5.49: ดักคำเตือน "ไม่มี index" ของ Firebase
@@ -28238,11 +28242,12 @@ async function _spLoad() {
   try {
     const [r, mp] = await Promise.all([
       _spFetchDay(day),
-      db.ref("config/sellNameMap").once("value").then(s => s.val() || {}).catch(() => ({}))
+      db.ref("config/sellNameMap").once("value").then(s => s.val() || {}).catch(() => ({})),
+      _spSkipLoad(_spSalesKey(day))
     ]);
     if (!_sp || _sp.day !== day) return;
     _sp.map = mp || {};
-    _sp.salesKey = r.key;
+    _sp.salesKey = r.key; _sp.raw = r.data;
     _spBuild(r.data);
     _sp.state = r.data ? "ok" : "empty";
   } catch (e) {
@@ -28297,7 +28302,9 @@ function _spBuild(data) {
     if (!(tot > 0)) return;
     const src = "sell:" + _sp.salesKey + ":" + String(b._id || ("i" + i + "_" + sName));
     if (usedSrc[src]) return; usedSrc[src] = 1;
-    const base = { src, sName, total: tot, amount: tot, on: true, remember: false, cands: [], ref: null, act: "add" };
+    // V5.100: สั่งไม่ดึงไว้ (ยอดเดิม) → ไปกอง "ไม่ลง" พร้อมปุ่มเอากลับ
+    if (_spSkipHit(_sp.salesKey, b, i, tot)) { _sp.skip.push({ name: sName, amount: tot, why: "ไม่ดึง", sid: _spSkipId(b, i), user: true }); return; }
+    const base = { src, sName, total: tot, amount: tot, on: true, remember: false, cands: [], ref: null, act: "add", sid: _spSkipId(b, i) };
     // เคยดึงไปแล้ว
     const got = today.find(x => x.it.src === src);
     if (got) {
@@ -28365,7 +28372,7 @@ function _spRowHtml(r, i) {
   return `<div class="sp-r${r.on ? "" : " off"}" data-spr="${i}">
     <button type="button" class="sp-ck${r.on ? " on" : ""}" data-spk="${i}" aria-label="เลือก" aria-pressed="${r.on}"></button>
     <div class="sp-n1">${nm}</div><div class="sp-am">${_spFmt(r.amount)}</div>
-    <div class="sp-n2"><span class="sp-pl ${pl[0]}">${r.act === "link" ? "ผูกแถวเดิม" : pl[1]}</span><em>${note}</em></div></div>`;
+    <div class="sp-n2"><span class="sp-pl ${pl[0]}">${r.act === "link" ? "ผูกแถวเดิม" : pl[1]}</span><em>${note}</em>${r.on ? "" : `<button type="button" class="sp-skp" data-spskip="${i}">ไม่ดึงบิลนี้</button>`}</div></div>`;
 }
 let _spKnownCache = null;
 function _spRender() {
@@ -28397,7 +28404,8 @@ function _spRender() {
       if (!R.length) body += `<div class="sp-msg sm"><b>ไม่มีบิลใหม่ให้ลง</b></div>`;
       if (_sp.skip.length || _sp.paid.length) {
         body += `<div class="sp-gt">ไม่ลง<small>${_sp.skip.length + _sp.paid.length} บิล</small></div><div class="sp-skip">`
-          + (_sp.skip.length ? `<div><span class="sp-pl got">ดึงแล้ว</span><em>${_sp.skip.map(s => _spEsc(s.name) + " · " + _spFmt(s.amount) + (s.why !== "ดึงแล้ว" ? " (" + s.why + ")" : "")).join(" · ")}</em></div>` : "")
+          + (_sp.skip.some(s => !s.user) ? `<div><span class="sp-pl got">ดึงแล้ว</span><em>${_sp.skip.filter(s => !s.user).map(s => _spEsc(s.name) + " · " + _spFmt(s.amount) + (s.why !== "ดึงแล้ว" ? " (" + s.why + ")" : "")).join(" · ")}</em></div>` : "")
+          + _sp.skip.filter(s => s.user).map(s => `<div class="sp-uk"><span class="sp-pl lk">ไม่ดึง</span><em>${_spEsc(s.name)} · ${_spFmt(s.amount)}</em><button type="button" class="sp-back" data-spun="${_spEsc(s.sid)}">เอากลับ</button></div>`).join("")
           + (_sp.paid.length ? `<div><span class="sp-pl got">จ่ายแล้ว</span><em>${_sp.paid.map(_spEsc).join(" · ")}</em></div>` : "") + `</div>`;
       }
     }
@@ -28410,7 +28418,9 @@ function _spRender() {
       <button type="button" class="sp-x" onclick="spClose()" aria-label="ปิด">✕</button></div>
     <div class="sp-body">${body}</div><div class="sp-f">${foot}</div></div>`;
   ov.querySelectorAll("[data-spk]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); const r = _sp.rows[+b.dataset.spk]; if (r) { r.on = !r.on; _spRender(); } }));
-  ov.querySelectorAll("[data-spr]").forEach(el => el.addEventListener("click", e => { if (e.target.closest("[data-spk]")) return; spEdit(+el.dataset.spr); }));
+  ov.querySelectorAll("[data-spr]").forEach(el => el.addEventListener("click", e => { if (e.target.closest("[data-spk]") || e.target.closest("[data-spskip]")) return; spEdit(+el.dataset.spr); }));
+  ov.querySelectorAll("[data-spskip]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); spSkipBill(+b.dataset.spskip); }));
+  ov.querySelectorAll("[data-spun]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); spUnskip(b.dataset.spun); }));
 }
 function _spClose(silent) {
   const a = document.getElementById("spEditSheet"); if (a) a.remove();
@@ -28418,6 +28428,30 @@ function _spClose(silent) {
   if (!silent) _sp = null;
 }
 function spClose() { _spClose(false); }
+// V5.100: สั่งไม่ดึงบิลนี้ / เอากลับ — เขียนฐานข้อมูลก่อน สำเร็จแล้วค่อยเปลี่ยนหน้าจอ (เน็ตหลุด = บอก ไม่เปลี่ยนเงียบๆ)
+function spSkipBill(i) {
+  if (!_sp) return; const r = _sp.rows[i]; if (!r || !_sp.salesKey) return;
+  db.ref("config/sellSkip/" + _sp.salesKey + "/" + r.sid).set(r.total).then(() => {
+    if (!_sp) return;
+    _spSkipMap[_sp.salesKey] = Object.assign({}, _spSkipMap[_sp.salesKey] || {}, { [r.sid]: r.total });
+    const k = _sp.rows.indexOf(r); if (k >= 0) _sp.rows.splice(k, 1);
+    _sp.skip.push({ name: r.sName, amount: r.total, why: "ไม่ดึง", sid: r.sid, user: true, row: r });
+    _spRender(); try { _nfRecalcSoon(); } catch (e) {}
+  }).catch(() => { if (typeof showToast === "function") showToast("บันทึกไม่สำเร็จ เช็กเน็ตแล้วลองใหม่", "error", 2600); });
+}
+function spUnskip(sid) {
+  if (!_sp || !_sp.salesKey) return;
+  db.ref("config/sellSkip/" + _sp.salesKey + "/" + sid).remove().then(() => {
+    if (!_sp) return;
+    const m = Object.assign({}, _spSkipMap[_sp.salesKey] || {}); delete m[sid]; _spSkipMap[_sp.salesKey] = m;
+    const k = _sp.skip.findIndex(s => s.sid === sid), s = k >= 0 ? _sp.skip[k] : null;
+    if (s && s.row) { _sp.skip.splice(k, 1); s.row.on = true; _sp.rows.push(s.row); _spRender(); }
+    else if (s && _sp.raw !== undefined) { _spBuild(_sp.raw); _spRender(); }
+    else _spLoad();
+    try { _nfRecalcSoon(); } catch (e) {}
+  }).catch(() => { if (typeof showToast === "function") showToast("บันทึกไม่สำเร็จ เช็กเน็ตแล้วลองใหม่", "error", 2600); });
+}
+window.spSkipBill = spSkipBill; window.spUnskip = spUnskip;
 window.spOpen = spOpen; window.spClose = spClose; window._spLoad = _spLoad;
 
 // ── แก้แถว: เลือกชื่อ / พิมพ์เอง / แก้ยอด / จำคู่ชื่อ ──
@@ -28933,13 +28967,11 @@ function _nfTodayKey() {
   return String(n.getDate()).padStart(2, "0") + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getFullYear() + 543).slice(-2);
 }
 function _nfSeen() { try { const s = JSON.parse(localStorage.getItem(NF_SEEN) || "{}"); return (s && typeof s === "object") ? s : {}; } catch (e) { return {}; } }
-function _nfUnseen(cat) { const s = _nfSeen()[cat] || []; return (_nf.keys[cat] || []).filter(k => s.indexOf(k) < 0); }
-function _nfMarkSeen(cat) {
-  const s = _nfSeen(), old = Array.isArray(s[cat]) ? s[cat] : [];
-  s[cat] = old.concat((_nf.keys[cat] || []).filter(k => old.indexOf(k) < 0)).slice(-400);
-  try { localStorage.setItem(NF_SEEN, JSON.stringify(s)); } catch (e) {}
-  _nfPaint();
-}
+// V5.100: ตัวเลข = รายการที่ "ยังค้างจริง" จนกว่าจะดึง/ลงเสร็จ · เปิดดูกี่รอบก็ไม่หาย
+//   (V5.97-V5.99 ถือว่าเปิดดูแล้ว = เห็นแล้ว ทำให้บิลที่เปิดดูแต่ยังไม่ได้ดึงหายจากปุ่มถาวร)
+//   ชื่อ _nfUnseen คงไว้เพื่อไม่ต้องแก้ทุกจุดที่เรียก · ตอนนี้คืนของที่ยังค้างทั้งหมด
+function _nfUnseen(cat) { return (_nf.keys[cat] || []).slice(); }
+function _nfMarkSeen(cat) { _nfPaint(); }
 function _nfCounts() {
   const r = {}; const ins = {};
   _nfUnseen("in").forEach(k => { const p = k.split("|"); ins[p[0] + p[1] + p[2]] = 1; });   // นับเป็นรอบที่ส่งมา
@@ -28948,6 +28980,26 @@ function _nfCounts() {
 }
 
 // ── นับของใหม่ (คำนวณในเครื่อง ไม่ใช้เน็ต) ──
+// ── V5.100: บิลที่สั่ง "ไม่ดึง" · เก็บ config/sellSkip/{วันแอปขาย}/{รหัสบิล} = ยอดตอนสั่ง ──
+//   ยอดเปลี่ยนทีหลัง = เป็นบิลใหม่ ขึ้นให้ดึงอีก · ทุกเครื่องเห็นเหมือนกัน
+var _spSkipMap = {}, _spSkipRefs = {};
+function _spSkipId(b, i) {
+  const raw = String((b && b._id) || ("i" + i + "_" + String((b && b.name) || "").trim()));
+  return encodeURIComponent(raw).replace(/\./g, "%2E");
+}
+function _spSkipHit(key, b, i, tot) { const m = _spSkipMap[key]; return !!(m && m[_spSkipId(b, i)] !== undefined && +m[_spSkipId(b, i)] === +tot); }
+function _spSkipWatch(key) {
+  if (!key || _spSkipRefs[key]) return;
+  try {
+    const ref = db.ref("config/sellSkip/" + key);
+    ref.on("value", snap => { _spSkipMap[key] = snap.val() || {}; try { _nfRecalcSoon(); } catch (e) {} }, () => {});
+    _spSkipRefs[key] = ref;
+  } catch (e) {}
+}
+function _spSkipLoad(key) {
+  _spSkipWatch(key);
+  return db.ref("config/sellSkip/" + key).once("value").then(s => { _spSkipMap[key] = s.val() || {}; }).catch(() => {});
+}
 function _nfCalcDel() {
   // V5.99: วันนี้ยังไม่ถูกเปิดบนบอร์ด = ยังไม่มีบิลไหนถูกดึง → นับบิลที่ยังไม่จ่ายทั้งหมดเลย (เดิมนับเป็น 0)
   //        วันนี้ปิดยอดไปแล้ว = ดึงเข้าไม่ได้ ไม่นับ · รอข้อมูลบอร์ดจริงก่อน กันนับบิลที่ดึงไปแล้วว่าเป็นของใหม่
@@ -28965,6 +29017,7 @@ function _nfCalcDel() {
       const src = "sell:" + _nf.salesKey + ":" + String(b._id || ("i" + i + "_" + String(b.name).trim()));
       const g = got.find(x => x.src === src);
       if (g && (g.status !== "รอชำระ" || +g.srcAmt === tot)) return;   // ดึงแล้ว ยอดตรง / จ่ายแล้ว
+      if (_spSkipHit(_nf.salesKey, b, i, tot)) return;                   // V5.100: สั่งไม่ดึงไว้ (ยอดเดิม)
       out.push(src + "@" + tot);
     });
   }
@@ -28983,12 +29036,20 @@ function _nfCalcOut() {
 }
 function _nfCalcIn() {
   const out = [];
-  try { _bkRepDayList().forEach(d => _bkInboxRows(d.mk, d.dd, null, true).forEach(r => out.push(d.mk + "|" + d.dd + "|" + r.b + "|" + r.k))); } catch (e) {}
+  try {
+    _bkRepDayList().forEach(d => {
+      // V5.100: ของที่ลงไม่ได้ (คนตัดถูกลบ · วันถูกยึดมัดจำ) ไม่มีทางทำเสร็จ → ไม่นับ ไม่งั้นตัวเลขค้างตลอดไป (หน้ายอดจากลูกน้องยังมีหมายเหตุบอกอยู่)
+      let ok = null;
+      if (window._bkFromServer) { ok = {}; _bkRepPlan(d.mk, d.dd).forEach(p => { ok[p.id] = 1; }); }
+      _bkInboxRows(d.mk, d.dd, null, true).forEach(r => { if (!ok || ok[r.c]) out.push(d.mk + "|" + d.dd + "|" + r.b + "|" + r.k); });
+    });
+  } catch (e) {}
   _nf.keys.in = out;
 }
 function _nfRecalc() {
   if (!_nf.on) return;
   if (_nf.day !== _nfTodayKey()) { _nf.day = _nfTodayKey(); _nf.salesKey = _spSalesKey(_nf.day); _nf.data = null; _nf.lastAt = 0; }
+  _spSkipWatch(_nf.salesKey);
   try { _nfCalcDel(); } catch (e) {}
   try { _nfCalcOut(); } catch (e) {}
   try { _nfCalcIn(); } catch (e) {}
