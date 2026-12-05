@@ -2298,6 +2298,167 @@ tr:last-child td { border-bottom: none; }
 .bkrp-sh .ft { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); flex: 0 0 auto;
   border-top: 1px solid #EFEFEF; }
 .bkrp-sh .ft .bkrp-btn { border-radius: 12px; }
+/* ═══ V5.102: สลิปโอนเงิน ═══ */
+.sl-box { position: relative; height: 92vh; }
+.sl-h { padding-right: 48px; }
+.sl-gear { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border: 0; background: transparent; color: #44504B; display: grid; place-items: center; padding: 0; }
+.sl-gear svg { width: 20px; height: 20px; }
+.sl-tabs { display: flex; background: #fff; border-bottom: 1px solid #E3E3E3; flex: 0 0 auto; }
+.sl-tabs button { flex: 1; border: 0; background: transparent; padding: 9px 0; font-family: inherit; font-size: 14px; font-weight: 600; color: #8E8E93; border-bottom: 2.5px solid transparent; }
+.sl-tabs button.on { color: #1C1917; border-color: #44504B; }
+.sl-body { flex: 1 1 auto; padding-bottom: 90px; }
+.sl-stat { display: flex; align-items: center; gap: 7px; background: #fff; padding: 8px 14px; font-size: 12px; color: #57534E; border-bottom: 1px solid #EFEFEF; line-height: 1.45; }
+.sl-stat i { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; flex: 0 0 auto; }
+.sl-stat.warn { background: #FFF7E8; color: #92400E; }
+.sl-stat.warn i { background: #D97706; }
+.sl-sep { padding: 9px 14px 4px; font-size: 11.5px; font-weight: 700; color: #8E8E93; }
+.sl-list { background: #fff; }
+.sl-empty { text-align: center; color: #8E8E93; font-size: 13px; padding: 34px 14px; }
+.sl-pad { height: 20px; }
+.sl-r { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; min-height: 56px; border-top: 1px solid #F0F0F0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sl-r:first-child { border-top: 0; }
+.sl-r:active { background: #FAFAF9; }
+.sl-r .m { flex: 1; min-width: 0; }
+.sl-r .l1 { display: flex; gap: 8px; align-items: baseline; }
+.sl-r .n { font-weight: 700; font-size: 14.5px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1C1917; }
+.sl-r .v { font-weight: 800; font-size: 15.5px; font-variant-numeric: tabular-nums; white-space: nowrap; color: #1C1917; }
+.sl-r .l2 { font-size: 11.5px; color: #8E8E93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-r .l2 b { font-weight: 600; color: #57534E; }
+#slModal .wn { color: #B45309; } #slModal .bd { color: #B91C1C; } #slModal .mu { color: #8E8E93; } #slModal .ok { color: #16A34A; }
+#slModal .ok.b { font-weight: 700; font-size: 12.5px; }
+.sl-note { color: #1E3A8A; }
+.sl-tag { display: inline-block; border-radius: 5px; padding: 0 5px; font-size: 11px; font-weight: 700; line-height: 17px; }
+.sl-tag.gy { background: #EDEDED; color: #57534E; } .sl-tag.rd { background: #FEE2E2; color: #B91C1C; }
+.sl-tag.or { background: #FEF3C7; color: #92400E; } .sl-tag.bl { background: #EEF4FF; color: #1E3A8A; }
+.sl-pay { flex: 0 0 auto; width: 62px; height: 38px; border-radius: 10px; border: 0; background: #16A34A; color: #fff; font-family: inherit; font-weight: 700; font-size: 13.5px; position: relative; overflow: hidden; padding: 0; -webkit-tap-highlight-color: transparent; }
+.sl-pay:active { transform: scale(.96); }
+.sl-pay.w { background: #fff; color: #B45309; box-shadow: inset 0 0 0 1.5px #F2D9A8; }
+.sl-pay.g { background: #F2F2F7; color: #44504B; font-size: 12.5px; }
+.sl-pay.g.wn { color: #B45309; }
+.sl-pay.cd { background: #BFE3CB; color: #166534; font-size: 12.5px; }
+.sl-pay.cd i { position: absolute; left: 0; bottom: 0; height: 3px; background: #16A34A; width: 100%; transform-origin: left; animation: slCd 2.5s linear forwards; }
+@keyframes slCd { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.sl-fab { position: absolute; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); height: 46px; padding: 0 19px 0 15px; border-radius: 23px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.04) 55%, rgba(255,255,255,.10)), rgba(38,38,42,.46);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); border: 1px solid rgba(255,255,255,.5);
+  color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; text-shadow: 0 1px 1px rgba(0,0,0,.18);
+  box-shadow: 0 10px 26px rgba(0,0,0,.20), 0 1px 3px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(0,0,0,.10); z-index: 3; -webkit-tap-highlight-color: transparent; }
+.sl-fab::after { content: ""; position: absolute; left: 10px; right: 10px; top: 2px; height: 45%; border-radius: 20px 20px 12px 12px; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0)); pointer-events: none; }
+.sl-fab:active { transform: scale(.96); }
+.sl-fab svg { width: 18px; height: 18px; }
+.sl-fab input { display: none; }
+.sl-dim { position: absolute; inset: 0; background: rgba(0,0,0,.28); z-index: 5; }
+.sl-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.18); z-index: 6; display: flex; flex-direction: column; animation: calPop .2s ease; }
+.sl-gr { width: 36px; height: 4px; border-radius: 2px; background: #D1D1D6; margin: 8px auto 6px; flex: 0 0 auto; }
+.sl-sh-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 16px 8px; flex: 0 0 auto; }
+.sl-sh-h b { font-size: 15.5px; } .sl-sh-h span { font-size: 12.5px; color: #8E8E93; white-space: nowrap; }
+.sl-sh-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+.sl-img { margin: 2px 14px 10px; border-radius: 12px; background: #F2F2F7; min-height: 120px; display: grid; place-items: center; overflow: hidden; color: #8E8E93; font-size: 12.5px; text-align: center; }
+.sl-img img { width: 100%; max-height: 52vh; object-fit: contain; display: block; background: #F2F2F7; }
+.sl-img.gone { min-height: 70px; padding: 10px; line-height: 1.6; }
+.sl-meta { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 3px 12px; padding: 0 16px 8px; font-size: 13px; line-height: 1.5; }
+.sl-meta > span:nth-child(odd) { color: #8E8E93; white-space: nowrap; }
+.sl-meta > span:nth-child(even) { overflow-wrap: anywhere; }
+.sl-mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.sl-opts { display: flex; flex-direction: column; }
+.sl-opts button { border: 0; border-top: 1px solid #F2F2F2; background: #fff; text-align: left; padding: 12px 16px; font-family: inherit; font-size: 14.5px; color: #1C1917; }
+.sl-opts button:active { background: #FAFAF9; }
+.sl-opts button.wn { color: #B45309; } .sl-opts button.mu { color: #8E8E93; }
+.sl-sum { background: #fff; margin: 8px 8px 0; border-radius: 12px; padding: 10px 14px; }
+.sl-sum .days { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; color: #44504B; margin-bottom: 4px; }
+.sl-sum .days button { border: 0; background: #F2F2F7; width: 32px; height: 28px; border-radius: 8px; font-size: 16px; color: #44504B; }
+.sl-sum .days button:disabled { opacity: .35; }
+.sl-sum .big { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.sl-sum .sm { font-size: 12px; color: #8E8E93; }
+.sl-sent { white-space: nowrap; } .sl-sent svg { width: 12px; height: 12px; vertical-align: -2px; margin-right: 2px; }
+.sl-pk-top { background: #fff; padding: 10px 14px; border-bottom: 1px solid #EFEFEF; }
+.sl-pk-src { font-size: 12.5px; color: #57534E; margin-bottom: 8px; }
+.sl-pk-top input { width: 100%; border: 1px solid #D9D9DE; border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 16px; box-sizing: border-box; }
+.sl-pk-note { font-size: 11.5px; color: #8E8E93; padding: 6px 14px 0; line-height: 1.5; }
+.sl-pk-top .sl-pk-note { padding: 6px 0 0; }
+.sl-pk { display: flex; width: 100%; justify-content: space-between; gap: 10px; border: 0; border-top: 1px solid #F2F2F2; background: #fff; padding: 12px 14px; font-family: inherit; font-size: 14.5px; color: #1C1917; text-align: left; }
+.sl-pk:first-child { border-top: 0; }
+.sl-pk b { font-variant-numeric: tabular-nums; color: #57534E; }
+.sl-mr { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-top: 1px solid #F2F2F2; font-size: 12.5px; line-height: 1.5; }
+.sl-mr:first-child { border-top: 0; }
+.sl-mr .m { flex: 1; min-width: 0; } .sl-mr b { font-size: 14.5px; }
+.sl-link { border: 0; background: transparent; color: #007AFF; font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 0; white-space: nowrap; }
+.sl-btn { display: block; width: calc(100% - 28px); margin: 12px 14px 0; height: 44px; border-radius: 11px; border: 0; font-family: inherit; font-weight: 700; font-size: 14.5px; }
+.sl-btn.pri { background: #16A34A; color: #fff; } .sl-btn.sec { background: #F2F2F7; color: #44504B; }
+.sl-btn.sm { width: 100%; margin: 8px 0 0; height: 38px; font-size: 13.5px; }
+.sl-card { background: #fff; margin: 8px 8px 0; border-radius: 12px; overflow: hidden; }
+.sl-sr { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid #F2F2F2; font-size: 13.5px; }
+.sl-sr:first-child { border-top: 0; }
+.sl-sr small { font-size: 11.5px; color: #8E8E93; }
+.sl-sr.col { flex-direction: column; align-items: stretch; }
+.sl-sr textarea { width: 100%; box-sizing: border-box; border: 1px solid #D9D9DE; border-radius: 10px; padding: 8px 10px; font-family: inherit; font-size: 16px; resize: vertical; }
+.sl-sr .nw { white-space: nowrap; }
+.sl-tg { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #D6D3D1; position: relative; flex: 0 0 auto; padding: 0; }
+.sl-tg::after { content: ""; position: absolute; left: 2px; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .18s; }
+.sl-tg.on { background: #16A34A; } .sl-tg.on::after { left: 20px; }
+.sl-chat { background: #B9CDE3; margin: 0 8px; border-radius: 12px; padding: 10px; }
+.sl-bub { margin-left: auto; max-width: 82%; width: fit-content; background: #06C755; color: #fff; border-radius: 16px 16px 4px 16px; padding: 8px 12px; font-size: 13px; line-height: 1.45; }
+.sl-bar { height: 8px; border-radius: 4px; background: #ECECEC; margin: 0 14px 12px; overflow: hidden; }
+.sl-bar i { display: block; height: 100%; background: #44504B; }
+
+/* ═══ V5.101: เทียบไลน์ ═══ */
+.bk-foot-row { flex-wrap: wrap; }
+.bk-foot-row > .bk-line-btn { flex: 1 1 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 6px; border-radius: 11px; border: 1.5px solid #D9DEDB; background: #fff; color: #44504B;
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bk-line-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.bk-line-btn:active { background: #F2F2F7; }
+.bkli-pad { padding: 12px 14px 4px; }
+.bkli-drop { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; background: #fff;
+  border: 1.5px dashed #B7C0BB; border-radius: 14px; padding: 22px 14px; color: #44504B; cursor: pointer; }
+.bkli-drop input { display: none; }
+.bkli-drop svg { width: 30px; height: 30px; color: #6B7670; }
+.bkli-drop b { font-size: 15px; color: #1C1917; }
+.bkli-drop span { font-size: 11.5px; color: #8E8E93; line-height: 1.5; }
+.bkli-how { font-size: 12px; color: #6B7670; line-height: 1.7; padding: 10px 2px; }
+.bkli-how b { color: #44504B; }
+.bkli-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; border-radius: 10px; padding: 9px 12px;
+  font-size: 12.5px; line-height: 1.6; margin-bottom: 10px; }
+.bkli-okn { background: #ECFDF3; border: 1px solid #BBF7D0; color: #166534; border-radius: 10px; padding: 9px 12px;
+  font-size: 12.5px; line-height: 1.6; margin-bottom: 10px; }
+.bkli-okn.big { font-size: 17px; font-weight: 700; text-align: center; padding: 18px 12px; }
+.bkli-last { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 10px; padding: 9px 12px;
+  font-size: 12px; color: #6B7670; margin-top: 4px; }
+.bkli-last span { flex: 1; }
+.bkli-last button { border: 1.5px solid #D9DEDB; background: #fff; color: #B45309; border-radius: 8px; padding: 5px 12px;
+  font-family: inherit; font-size: 12.5px; font-weight: 700; }
+.bkli-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bkli-chip { background: #fff; border-radius: 10px; padding: 8px 2px; text-align: center; font-size: 10.5px; color: #6B7670; line-height: 1.35; }
+.bkli-chip b { display: block; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bkli-chip.add b { color: #16A34A; } .bkli-chip.ask b { color: #B45309; } .bkli-chip.ok b { color: #6B7670; } .bkli-chip.bad b { color: #B91C1C; }
+.bkli-src { font-size: 11px; color: #A8A29E; padding: 8px 2px 2px; }
+.bkli-day { display: flex; align-items: center; gap: 8px; padding: 9px 16px; background: #FAFAF9; border-top: 1px solid #EFEFEF; margin-top: 8px; }
+.bkli-day b { font-size: 14px; color: #1C1917; } .bkli-day span { margin-left: auto; font-size: 11px; color: #8E8E93; }
+.bkli-row { display: flex; align-items: center; gap: 10px; padding: 9px 16px; background: #fff; border-top: 1px solid #F5F5F4; cursor: pointer; }
+.bkli-ck { width: 22px; height: 22px; border-radius: 7px; border: 1.8px solid #C7C7CC; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: #fff; box-sizing: border-box; }
+.bkli-ck.on { background: #16A34A; border-color: #16A34A; } .bkli-ck svg { width: 14px; height: 14px; }
+.bkli-row .n { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; color: #1C1917; }
+.bkli-row .n small { display: block; font-weight: 400; font-size: 11px; color: #8E8E93; margin-top: 1px; }
+.bkli-row .v { font-size: 12.5px; color: #8E8E93; white-space: nowrap; } .bkli-row .v b { color: #16A34A; font-size: 15px; } .bkli-row .v s { text-decoration: none; }
+.bkli-cq-wrap .bkrp-cq { background: #fff; }
+.bkli-note { font-size: 11px; color: #8E8E93; margin: -4px 0 8px; line-height: 1.5; }
+.bkli-ch { flex-wrap: wrap; }
+.bkli-fold { display: flex; width: 100%; box-sizing: border-box; justify-content: space-between; align-items: center; border: 0; border-top: 1px solid #EFEFEF;
+  background: #fff; padding: 11px 16px; font-family: inherit; font-size: 12.5px; color: #6B7670; margin-top: 0; text-align: left; }
+.bkli-fold.warn { color: #B45309; margin-top: 8px; }
+.bkli-wn { background: #fff; padding: 9px 16px; font-size: 12px; color: #57534E; line-height: 1.75; border-top: 1px solid #F5F5F4; }
+.bkli-wn b { display: block; font-size: 12px; color: #1C1917; } .bkli-wn.mut { color: #A8A29E; }
+.bkli-map { display: flex; align-items: center; gap: 8px; background: #fff; padding: 10px 16px; border-top: 1px solid #F5F5F4; }
+.bkli-map .ln { flex: 1; min-width: 0; } .bkli-map .ln b { font-size: 14px; color: #1C1917; } .bkli-map .ln small { display: block; font-size: 11px; color: #8E8E93; line-height: 1.45; }
+.bkli-map .ar { color: #C7C7CC; }
+.bkli-sel { width: 118px; flex: 0 0 auto; border: 1.5px solid #D9DEDB; border-radius: 9px; padding: 8px 6px; font-family: inherit; font-size: 13px; background: #fff; color: #1C1917; }
+.bkli-ft { flex: 0 0 auto; background: #fff; border-top: 1px solid #E3E3E3; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; }
+.bkli-ft .bkrp-btn { border-radius: 12px; }
+.bkli-ft .bkrp-btn:disabled { background: #E5E7E6; color: #A8A29E; }
+.bkli-rem { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #44504B; }
+.bkli-rem input { width: 18px; height: 18px; margin: 0; accent-color: #16A34A; }
+#bkLiBox .bkrp-cq { background: #fff; }
+
 
 /* V5.73: สวิตช์ "ลูกน้องลงตะกร้า" ในชีตคนตัด
    ขนาดเท่าสวิตช์มาตรฐานของ iOS (49x30 ลูกกลม 26) นิ้วโป้งกดติดทุกครั้ง
@@ -6101,8 +6262,8 @@ input[name="cust-name-no-fill"]:-webkit-autofill {
 <!-- Chart.js + html2canvas: lazy-loaded on demand (saves ~410 KB on first paint) -->
 <script>
 // ═══ V4.38 (B.4): APP_VERSION — single source of truth ═══
-window.APP_VERSION = "V5.100";
-window.APP_VERSION_STRING = "V5.100"; // alias for compatibility
+window.APP_VERSION = "V5.102";
+window.APP_VERSION_STRING = "V5.102"; // alias for compatibility
 
 // ═══════════════════════════════════════════════════════════════════
 // V5.49: ดักคำเตือน "ไม่มี index" ของ Firebase
@@ -15498,6 +15659,1299 @@ function bkRepUndo(mk, dd) {
   });
 }
 
+// ═══ V5.101: เทียบไลน์ ═══
+// อ่านไฟล์แชทไลน์ (ส่งออกเป็น .txt) ห้อง "เก็บตระกร้า" · หาข้อความแบบ "ชื่อ จำนวน" ของคนตัด
+// แล้วเทียบกับช่อง "เก็บมา" ในตาราง · ช่องว่างติ๊กให้ · ช่องที่ไม่ตรงให้เลือกเอง · ลงครั้งเดียว · ย้อนได้
+//   - อ่านไฟล์ในเครื่องเท่านั้น ไม่ส่งไฟล์ขึ้นที่ไหน
+//   - ลงเฉพาะช่อง "เก็บมา" ของคนตัด · ไม่แตะ "ออกไป" · ไม่แตะลูกค้า
+//   - ที่เก็บ: ชื่อไลน์ที่จับคู่แล้วอยู่ที่ตัวคนตัดเอง (lineNames) ติดไปกับ bkCutters ที่เซฟอยู่แล้ว
+//             บันทึกการลงอยู่ที่ช่องนั้นเอง (cell.li = { g:รหัสครั้งที่ลง, f:เลขเดิม, t:เลขที่ลง, at:เวลา })
+//             ไม่ต้องมีโหนดใหม่ในฐานข้อมูล จึงไม่ต้องแตะกฎฐานข้อมูล
+//   - ฟังก์ชันชุดแรก (_bkLiParse … _bkLiCompare) เป็นฟังก์ชันล้วน ไม่แตะหน้าจอ ไม่แตะข้อมูล เทสได้ตรงๆ
+var _bkLi = null;
+var BKLI_WINDOW = 31;          // ใช้เฉพาะข้อความย้อนหลังไม่เกิน 31 วัน
+var BKLI_RE = /^["“”]?\s*([^\d\n"“”]{1,24}?)\s*[.:\-]?\s*(\d{1,4})\s*(?:ใบ|ลัง)?\s*["“”]?\s*$/;
+var BKLI_WD = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+
+function _bkLiNow() { return window.__bkLiNowMs ? new Date(window.__bkLiNowMs) : new Date(); }   // __bkLiNowMs = ตัวช่วยเทส (ตั้งเวลาปลอม)
+function _bkLiDateN(y, m, d) { return y * 10000 + m * 100 + d; }
+// ชื่อเทียบกันแบบไม่สนช่องว่าง วรรณยุกต์ ทัณฑฆาต: "เดียว" = "เดี่ยว" · "เตีย" = "เตี้ย" · "ไอ" ไม่เท่า "ไอซ์"
+function _bkLiNorm(s) {
+  return String(s == null ? "" : s).toLowerCase().replace(/[\s​.\-_:]+/g, "").replace(/[่-์]/g, "");
+}
+
+// อ่านไฟล์ → { ok, msgs, photos, unsent, orphans, days, first, last }
+//   รูปแบบที่รู้จัก: บรรทัดวันที่ "พุธ 29/03/2566" (ปี พ.ศ. หรือ ค.ศ. ก็ได้) แล้วตามด้วยบรรทัด "HH:MM<TAB>ผู้ส่ง<TAB>ข้อความ"
+//   ข้อความหลายบรรทัดจะอยู่ในเครื่องหมายคำพูด · ข้อความที่ถูกยกเลิก ผู้ส่งจะว่าง
+function _bkLiParse(text, now) {
+  now = now || _bkLiNow();
+  const lines = String(text == null ? "" : text).replace(/^﻿/, "").split(/\r?\n/);
+  const hd = /^(?:[^\s\d]+\s+)?(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/;
+  const tm = /^(\d{1,2}):(\d{2})\t([^\t]*)\t(.*)$/;
+  const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - BKLI_WINDOW);
+  const fromN = _bkLiDateN(from.getFullYear(), from.getMonth() + 1, from.getDate());
+  const nowN = _bkLiDateN(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  let day = null, cur = null, heads = 0, count = 0;
+  const all = [];
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i];
+    const h = hd.exec(ln);
+    if (h) {
+      let y = +h[3]; if (y > 2400) y -= 543;
+      day = { y: y, m: +h[2], d: +h[1] }; cur = null; heads++; continue;
+    }
+    const m = tm.exec(ln);
+    if (m && day) {
+      cur = { y: day.y, m: day.m, d: day.d, hh: +m[1], mm: +m[2], s: m[3].trim(), x: m[4] };
+      count++;
+      const n = _bkLiDateN(day.y, day.m, day.d);
+      if (n >= fromN && n <= nowN) all.push(cur); else cur._skip = true;
+      continue;
+    }
+    if (cur && ln.trim() !== "") cur.x += "\n" + ln;
+  }
+  const out = { ok: heads > 0 && count > 0, msgs: [], photos: 0, unsent: [], orphans: [], days: {}, first: null, last: null, total: count };
+  all.forEach(r => {
+    let x = r.x.replace(/^"([\s\S]*)"$/, "$1").replace(/""/g, '"').trim();
+    r.x = x;
+    r.mk = r.y + "-" + _bkPad2(r.m); r.dd = _bkPad2(r.d); r.n = _bkLiDateN(r.y, r.m, r.d);
+    r.t = _bkPad2(r.hh) + ":" + _bkPad2(r.mm);
+    out.days[r.mk + "|" + r.dd] = 1;
+    if (!out.first || r.n < out.first.n) out.first = { n: r.n, y: r.y, m: r.m, d: r.d };
+    if (!out.last || r.n > out.last.n) out.last = { n: r.n, y: r.y, m: r.m, d: r.d };
+    out.msgs.push(r);
+  });
+  // รูป · ข้อความที่ถูกยกเลิก · รูปที่ไม่มีข้อความตามหลัง (ผู้ส่งเดียวกัน ภายใน 5 นาที)
+  const isPhoto = r => /^\[(?:รูป|photo)\]$/i.test(r.x);
+  for (let i = 0; i < out.msgs.length; i++) {
+    const r = out.msgs[i];
+    if (isPhoto(r)) {
+      out.photos++;
+      let ok = false;
+      for (let j = i + 1; j < Math.min(out.msgs.length, i + 6); j++) {
+        const q = out.msgs[j];
+        if (q.n !== r.n) break;
+        if (q.s === r.s && !isPhoto(q) && (q.hh * 60 + q.mm) - (r.hh * 60 + r.mm) <= 5) { ok = true; break; }
+      }
+      if (!ok) out.orphans.push({ mk: r.mk, dd: r.dd, t: r.t, n: r.n });
+    } else if (r.s === "" && /ยกเลิกข้อความ/.test(r.x)) {
+      out.unsent.push({ mk: r.mk, dd: r.dd, t: r.t, n: r.n });
+    }
+  }
+  return out;
+}
+
+// หาข้อความ "ชื่อ จำนวน" (เช่น "ชิต45" "เจ๊สร้อย 9" "B . 6") · ข้อความโอน/หักของร้านไม่นับ
+function _bkLiCands(parsed) {
+  const out = [];
+  (parsed.msgs || []).forEach(r => {
+    const m = BKLI_RE.exec(r.x);
+    if (!m) return;
+    const raw = m[1].trim();
+    if (!raw || /✅|โอน|หัก/.test(raw)) return;
+    const key = _bkLiNorm(raw);
+    if (!key) return;
+    out.push({ mk: r.mk, dd: r.dd, n: r.n, t: r.t, hh: r.hh, raw: raw, key: key, v: +m[2], s: r.s });
+  });
+  return out;
+}
+
+// ชื่อ (ที่ล้างแล้ว) → รหัสคนตัด · ชื่อเดียวกันกับสองคน = null (กำกวม ให้ผู้ใช้เลือกเอง)
+function _bkLiNameMap(cutters) {
+  const m = {};
+  (cutters || []).forEach(p => {
+    [p.name].concat(p.lineNames || []).forEach(nm => {
+      const k = _bkLiNorm(nm); if (!k) return;
+      if (m[k] === undefined) m[k] = p.id; else if (m[k] !== p.id) m[k] = null;
+    });
+  });
+  return m;
+}
+function _bkLiCellAt(data, mk, id, dd) {
+  const e = data && data[mk] && data[mk].cutter && data[mk].cutter[id] && data[mk].cutter[id][dd];
+  return { out: (e && +e.out) || 0, in: (e && +e.in) || 0, li: (e && e.li) || null };
+}
+function _bkLiLev1(a, b) {                       // ต่างกันไม่เกิน 1 ตัวอักษร
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+}
+
+// ชื่อที่แอปยังไม่รู้จัก ที่น่าจะเป็นคนตัด (ส่งช่วงบ่าย 12:00-17:59 เกินครึ่ง) พร้อมคำแนะนำ
+//   คำแนะนำมาจากหลักฐานก่อน: ตัวเลขในไลน์ตรงกับช่อง "เก็บมา" ของคนตัดคนไหนอย่างน้อย 2 วัน
+//   ไม่มีหลักฐาน → ดูชื่อคล้ายกัน (ชื่อหนึ่งอยู่ในอีกชื่อ หรือต่างกันตัวเดียว) · ต้องมีคนเดียวเท่านั้น
+function _bkLiUnknown(cands, nameMap, cutters, data, ignore) {
+  const g = {}, ord = [];
+  cands.forEach(c => {
+    if (nameMap[c.key]) return;
+    if (ignore && ignore[c.key]) return;
+    if (!g[c.key]) { g[c.key] = { key: c.key, raw: c.raw, msgs: [], amb: nameMap[c.key] === null }; ord.push(g[c.key]); }
+    g[c.key].msgs.push(c);
+  });
+  const res = [];
+  ord.forEach(u => {
+    const pm = u.msgs.filter(c => c.hh >= 12 && c.hh < 18).length;
+    u.sug = _bkLiSuggest(u, cutters, data);
+    if (!u.amb && !u.sug && pm * 2 < u.msgs.length) return;   // ไม่มีหลักฐาน และส่งตอนเช้าเป็นส่วนใหญ่ = น่าจะเป็นลูกค้า ไม่ถาม
+    u.days = {}; u.msgs.forEach(c => { u.days[c.mk + "|" + c.dd] = 1; });
+    u.nDays = Object.keys(u.days).length;
+    res.push(u);
+  });
+  return res;
+}
+function _bkLiSuggest(u, cutters, data) {
+  const byDay = {};
+  u.msgs.forEach(m => {
+    const k = m.mk + "|" + m.dd;
+    if (!byDay[k]) byDay[k] = { mk: m.mk, dd: m.dd, vs: [], sum: 0 };
+    byDay[k].vs.push(m.v); byDay[k].sum += m.v;
+  });
+  let best = null, bestSc = 0, second = 0;
+  (cutters || []).forEach(p => {
+    let sc = 0;
+    Object.keys(byDay).forEach(k => {
+      const d = byDay[k], a = _bkLiCellAt(data, d.mk, p.id, d.dd).in;
+      if (a > 0 && (a === d.sum || d.vs.indexOf(a) >= 0)) sc++;
+    });
+    if (sc > bestSc) { second = bestSc; bestSc = sc; best = p; } else if (sc > second) second = sc;
+  });
+  if (best && bestSc >= 2 && bestSc > second) return { id: best.id, why: "ตัวเลขตรงกับช่อง เก็บมา ในแอป " + bestSc + " วัน" };
+  // เดาจากชื่อ: ใช้เฉพาะชื่อที่ส่งช่วงบ่ายเป็นส่วนใหญ่ (ลูกค้าส่งตอนเช้า) · ชื่อหนึ่งอยู่ในอีกชื่อโดยยาวต่างกันไม่เกิน 2 ตัวอักษร
+  //   หรือต่างกันตัวเดียว · ต้องมีคนตัดตรงกันคนเดียวเท่านั้น (ตัวอย่างที่ต้องไม่เดา: "ร้านจันทร์พร" ≠ จัน · "พลอย นครปฐม" ≠ พลอย · "มดดำ" ≠ ดำ)
+  const pm = u.msgs.filter(c => c.hh >= 12 && c.hh < 18).length;
+  if (pm * 2 < u.msgs.length) return null;
+  const k = u.key, hits = (cutters || []).filter(p => {
+    const n = _bkLiNorm(p.name);
+    if (n.length >= 2 && k.length >= 2 && Math.abs(n.length - k.length) <= 2 && (n.indexOf(k) >= 0 || k.indexOf(n) >= 0)) return true;
+    return n.length >= 3 && k.length >= 3 && _bkLiLev1(n, k);
+  });
+  if (hits.length === 1) return { id: hits[0].id, why: "ชื่อคล้ายกัน" };
+  return null;
+}
+
+// เทียบกับแอป → { days:[{mk,dd,n,rows}], match, extra:[], counts }
+//   ช่อง = คนตัด 1 คน × 1 วัน · ข้อความหลายข้อความในช่องเดียวจะไม่บวกให้เอง
+//   kind: match (ตรงแล้ว) · empty (ช่องว่าง ข้อความเดียว) · choice (ไม่ตรง/หลายข้อความ ต้องเลือก) · locked (วันถูกยึดมัดจำ ลงไม่ได้)
+function _bkLiCompare(cands, nameMap, cutters, data, now, lockFn, dayset) {
+  now = now || _bkLiNow();
+  const nowN = _bkLiDateN(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  const byId = {}; (cutters || []).forEach(p => { byId[p.id] = p; });
+  const cells = {}, order = [];
+  cands.forEach(c => {
+    const id = nameMap[c.key];
+    if (!id || !byId[id]) return;
+    const k = c.mk + "|" + c.dd + "|" + id;
+    if (!cells[k]) { cells[k] = { mk: c.mk, dd: c.dd, n: c.n, id: id, msgs: [] }; order.push(k); }
+    cells[k].msgs.push(c);
+  });
+  const days = {}, res = { days: [], matchRows: [], extra: [], counts: { match: 0, empty: 0, choice: 0, locked: 0, extra: 0 } };
+  order.forEach(k => {
+    const c = cells[k];
+    c.msgs.sort((a, b) => (a.hh * 60 + (+a.t.slice(3))) - (b.hh * 60 + (+b.t.slice(3))));
+    const app = _bkLiCellAt(data, c.mk, c.id, c.dd).in;
+    const sum = c.msgs.reduce((s, x) => s + x.v, 0);
+    const row = { key: k, mk: c.mk, dd: c.dd, n: c.n, id: c.id, name: byId[c.id].name, msgs: c.msgs, app: app, sum: sum, today: c.n === nowN, kind: "", opts: [], pick: -1, ticked: false };
+    row.locked = !!(lockFn && lockFn(c.id, c.mk, c.dd));
+    if (app === sum || (c.msgs.length === 1 && app === c.msgs[0].v)) {
+      row.kind = "match"; res.counts.match++; res.matchRows.push(row); return;
+    }
+    if (row.locked) { row.kind = "locked"; res.counts.locked++; }
+    else if (app === 0 && c.msgs.length === 1) {
+      row.kind = "empty"; row.target = c.msgs[0].v; row.ticked = !row.today; res.counts.empty++;
+    } else {
+      row.kind = "choice"; res.counts.choice++;
+      const add = (v, tag) => { let o = row.opts.find(x => x.v === v); if (!o) { o = { v: v, tags: [] }; row.opts.push(o); } o.tags.push(tag); };
+      if (app > 0) add(app, "แอป");
+      c.msgs.forEach(m => add(m.v, m.t));
+      if (c.msgs.length > 1) add(sum, "รวมทั้งหมด");
+      if (app > 0) row.pick = row.opts.findIndex(o => o.v === app);
+    }
+    if (!days[c.mk + "|" + c.dd]) days[c.mk + "|" + c.dd] = { mk: c.mk, dd: c.dd, n: c.n, rows: [] };
+    days[c.mk + "|" + c.dd].rows.push(row);
+  });
+  res.days = Object.keys(days).map(k => days[k]).sort((a, b) => a.n - b.n);
+  res.days.forEach(d => d.rows.sort((a, b) => ({ choice: 0, empty: 1, locked: 2 }[a.kind] - { choice: 0, empty: 1, locked: 2 }[b.kind]) || a.name.localeCompare(b.name)));
+  // แอปมีเลข แต่ไลน์ไม่มีข้อความของคนนั้นวันนั้น (เฉพาะวันที่ไฟล์มีข้อความ) · แค่แจ้ง ไม่แตะ
+  Object.keys(dayset || {}).forEach(dk => {
+    const p = dk.split("|");
+    (cutters || []).forEach(cu => {
+      if (cells[dk + "|" + cu.id]) return;
+      const a = _bkLiCellAt(data, p[0], cu.id, p[1]).in;
+      if (a > 0) { res.extra.push({ mk: p[0], dd: p[1], n: +p[0].slice(0, 4) * 10000 + (+p[0].slice(5)) * 100 + (+p[1]), id: cu.id, name: cu.name, app: a }); res.counts.extra++; }
+    });
+  });
+  res.extra.sort((a, b) => a.n - b.n);
+  return res;
+}
+
+
+// ── ส่วนหน้าจอ ───────────────────────────────────────────────
+//   view: pick (เลือกไฟล์) → map (จับคู่ชื่อ · ขึ้นเฉพาะเมื่อมีชื่อที่แอปยังไม่รู้จัก) → result (ผลเทียบ) → done (ลงแล้ว)
+function _bkLiIgnore() {
+  try { return JSON.parse(localStorage.getItem("bkLiIgnore") || "{}") || {}; } catch (e) { return {}; }
+}
+function _bkLiIgnoreAdd(o) {
+  try { const cur = _bkLiIgnore(); Object.keys(o).forEach(k => { cur[k] = 1; }); localStorage.setItem("bkLiIgnore", JSON.stringify(cur)); } catch (e) {}
+}
+function _bkLiDayLabel(x) {
+  const y = +String(x.mk).slice(0, 4), m = +String(x.mk).slice(5, 7), d = +x.dd;
+  return BKLI_WD[new Date(y, m - 1, d).getDay()] + " " + d + " " + _BKRP_MN[m - 1];
+}
+function _bkLiToast(msg, type, ms) { try { if (typeof showToast === "function") showToast(msg, type || "info", ms || 2600); } catch (e) {} }
+
+function bkLiOpen() {
+  if (typeof isOwner === "function" && !isOwner()) return;
+  if (document.getElementById("bkLiModal")) return;
+  _bkLi = { view: "pick", err: "", note: "", fold: {}, open: {}, remember: true };
+  const ov = document.createElement("div");
+  ov.id = "bkLiModal"; ov.className = "bkrp-ovl";
+  ov.onclick = (e) => { if (e.target === ov) bkLiClose(); };
+  ov.innerHTML = '<div class="bkrp-box" id="bkLiBox"></div>';
+  document.body.appendChild(ov);
+  _bkLiRender();
+}
+function bkLiClose() {
+  const m = document.getElementById("bkLiModal");
+  if (m) m.remove();
+  _bkLi = null;
+}
+function _bkLiHead(sub) {
+  return '<div class="bkrp-h"><button class="bkrp-x" onclick="bkLiClose()">ปิด</button><b>เทียบไลน์</b><span>' + _esc(sub || "") + "</span></div>";
+}
+function _bkLiRender() {
+  const L = _bkLi, box = document.getElementById("bkLiBox");
+  if (!L || !box) return;
+  const old = box.querySelector(".bkrp-body"), top = old ? old.scrollTop : 0;
+  box.innerHTML = L.view === "map" ? _bkLiViewMap() : L.view === "result" ? _bkLiViewResult() : L.view === "done" ? _bkLiViewDone() : _bkLiViewPick();
+  const nb = box.querySelector(".bkrp-body");
+  if (nb && top && L.view === "result") nb.scrollTop = top;
+}
+
+// 1 · เลือกไฟล์
+function _bkLiViewPick() {
+  const L = _bkLi, last = _bkLiLast();
+  let h = _bkLiHead("เทียบกับข้อความในไลน์") + '<div class="bkrp-body"><div class="bkli-pad">';
+  if (L.err) h += '<div class="bkli-err">' + _esc(L.err) + "</div>";
+  if (L.note) h += '<div class="bkli-okn">' + _esc(L.note) + "</div>";
+  h += '<label class="bkli-drop"><input type="file" id="bkLiFile" accept=".txt,text/plain" onchange="_bkLiPickFile(this)">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>' +
+    '<b>เลือกไฟล์ .txt จากไลน์</b><span>ห้อง “เก็บตระกร้า” · อ่านในเครื่องนี้เท่านั้น ไฟล์ไม่ถูกส่งไปไหน</span></label>';
+  h += '<div class="bkli-how"><b>ไอโฟน:</b> เปิดห้อง › ☰ › การตั้งค่า › ส่งออกประวัติการแชท › บันทึกลงไฟล์<br>' +
+    "ใช้ข้อความย้อนหลัง " + BKLI_WINDOW + " วัน · เทียบเฉพาะช่อง “เก็บมา” ของคนตัด · ลูกค้าไม่เกี่ยว</div>";
+  if (last) {
+    const d = new Date(last.at);
+    h += '<div class="bkli-last"><span>ลงจากไลน์ครั้งล่าสุด ' + d.getDate() + " " + _BKRP_MN[d.getMonth()] + " " + _bkRepHHMM(last.at) +
+      " น. · " + last.cells.length + ' ช่อง</span><button onclick="bkLiUndo()">ย้อน</button></div>';
+  }
+  return h + "</div></div>";
+}
+function _bkLiPickFile(inp) {
+  const f = inp.files && inp.files[0];
+  if (!_bkLi || !f) return;
+  if (f.size > 40 * 1024 * 1024) { _bkLi.err = "ไฟล์ใหญ่เกินไป (เกิน 40 MB)"; _bkLiRender(); return; }
+  const rd = new FileReader();
+  rd.onload = () => _bkLiLoad(String(rd.result || ""), f.name);
+  rd.onerror = () => { if (_bkLi) { _bkLi.err = "อ่านไฟล์ไม่ได้ ลองเลือกใหม่"; _bkLiRender(); } };
+  rd.readAsText(f, "UTF-8");
+}
+function _bkLiLoad(text, name) {
+  const L = _bkLi; if (!L) return;
+  L.err = ""; L.note = "";
+  const parsed = _bkLiParse(text);
+  if (!parsed.ok) { L.err = "ไม่พบวันที่ในไฟล์ — ใช้ได้เฉพาะไฟล์ .txt ที่ส่งออกจากแชทไลน์ (ถ้าใช่ แปลว่าแอปยังไม่รู้จักรูปแบบไฟล์นี้ ให้ส่งตัวอย่างไฟล์ไปให้ผู้ดูแลแอป)"; _bkLiRender(); return; }
+  if (!parsed.msgs.length) { L.err = "ไฟล์นี้ไม่มีข้อความในช่วง " + BKLI_WINDOW + " วันที่ผ่านมา"; _bkLiRender(); return; }
+  const cands = _bkLiCands(parsed);
+  if (!cands.length) { L.err = "ไม่พบข้อความแบบ “ชื่อ จำนวน” (เช่น ตะ 29) ในไฟล์นี้"; _bkLiRender(); return; }
+  L.parsed = parsed; L.cands = cands; L.fileName = name || "";
+  L.candDays = {}; cands.forEach(c => { L.candDays[c.mk + "|" + c.dd] = 1; });
+  L.nm = _bkLiNameMap(bkCutters);
+  L.unk = _bkLiUnknown(cands, L.nm, bkCutters, bkData, _bkLiIgnore());
+  if (L.unk.length) {
+    L.mapSel = {}; L.unk.forEach(u => { L.mapSel[u.key] = u.sug ? u.sug.id : "-"; });
+    L.view = "map"; _bkLiRender();
+  } else _bkLiGoResult();
+}
+
+// 2 · จับคู่ชื่อ
+function _bkLiViewMap() {
+  const L = _bkLi;
+  const sug = L.unk.filter(u => u.sug || u.amb), rest = L.unk.filter(u => !(u.sug || u.amb));
+  const row = (u) => {
+    const first = u.msgs[0], last = u.msgs[u.msgs.length - 1];
+    let opts = '<option value="-"' + (L.mapSel[u.key] === "-" ? " selected" : "") + ">ไม่ใช่คนตัด</option>";
+    (bkCutters || []).forEach(p => { opts += '<option value="' + _esc(p.id) + '"' + (L.mapSel[u.key] === p.id ? " selected" : "") + ">" + _esc(p.name) + "</option>"; });
+    return '<div class="bkli-map"><div class="ln"><b>' + _esc(u.raw) + "</b><small>" + u.msgs.length + " ข้อความ · " + u.nDays + " วัน" +
+      (u.sug ? " · " + _esc(u.sug.why) : u.amb ? " · ชื่อนี้ตรงกับคนตัดหลายคน" : "") + "</small></div>" +
+      '<span class="ar">›</span><select class="bkli-sel" data-k="' + _esc(u.key) + '" onchange="_bkLiMapSet(this.dataset.k,this.value)">' + opts + "</select></div>";
+  };
+  let h = _bkLiHead("ชื่อในไลน์ ตรงกับใคร") + '<div class="bkrp-body">';
+  h += '<div class="bkli-pad"><div class="bkli-how">แอปเจอชื่อที่ยังไม่รู้จัก ตรวจดูว่าตรงกับคนตัดคนไหน ชื่อที่ไม่ใช่คนตัด (เช่น ลูกค้า) ปล่อยไว้ได้</div></div>';
+  if (sug.length) h += '<div class="bkrp-grp">แอปเดาให้ — ตรวจดู</div>' + sug.map(row).join("");
+  if (rest.length) {
+    h += '<button class="bkli-fold" onclick="_bkLiFold(\'rest\')"><span>ชื่ออื่นที่ไม่แน่ใจ ' + rest.length + ' ชื่อ (ข้ามได้)</span><span>' + (L.fold.rest ? "ซ่อน ▴" : "ดู ▾") + "</span></button>";
+    if (L.fold.rest) h += rest.map(row).join("");
+  }
+  h += '</div><div class="bkli-ft"><label class="bkli-rem"><input type="checkbox"' + (L.remember ? " checked" : "") + ' onchange="_bkLi.remember=this.checked"> จำการจับคู่นี้ไว้ใช้ครั้งต่อไป</label>' +
+    '<button class="bkrp-btn" onclick="_bkLiMapDone()">ต่อไป · ดูผลเทียบ</button></div>';
+  return h;
+}
+function _bkLiMapSet(k, v) { if (_bkLi && _bkLi.mapSel) _bkLi.mapSel[k] = v; }
+function _bkLiFold(k) { if (_bkLi) { _bkLi.fold[k] = !_bkLi.fold[k]; _bkLiRender(); } }
+function _bkLiMapDone() {
+  const L = _bkLi; if (!L) return;
+  const ign = {}; let save = false;
+  L.unk.forEach(u => {
+    const v = L.mapSel[u.key] || "-";
+    if (v === "-") { if (L.remember) ign[u.key] = 1; return; }
+    L.nm[u.key] = v;
+    if (L.remember) {
+      const p = (bkCutters || []).find(x => x.id === v);
+      if (p) {
+        p.lineNames = p.lineNames || [];
+        if (!p.lineNames.some(n => _bkLiNorm(n) === u.key)) { p.lineNames.push(u.raw); save = true; }
+      }
+    }
+  });
+  if (Object.keys(ign).length) _bkLiIgnoreAdd(ign);
+  if (save) {
+    if (window._bkFromServer) bkSaveLocal();
+    else _bkLiToast("ข้อมูลตะกร้ายังโหลดไม่เสร็จ — ยังจำชื่อไม่ได้ ใช้รอบนี้รอบเดียว", "warn", 3200);
+  }
+  _bkLiGoResult();
+}
+
+// 3 · ผลเทียบ
+function _bkLiGoResult() {
+  const L = _bkLi; if (!L) return;
+  L.cmp = _bkLiCompare(L.cands, L.nm, bkCutters, bkData, _bkLiNow(), (id, mk, dd) => _bkDayLocked("cutter", id, mk, dd), L.parsed.days);
+  L.sel = {};
+  L.cmp.days.forEach(d => d.rows.forEach(r => { L.sel[r.key] = r.kind === "empty" ? r.ticked : r.kind === "choice" ? r.pick : null; }));
+  L.view = "result"; _bkLiRender();
+}
+function _bkLiWarns() {
+  const L = _bkLi, out = { unsent: {}, orphans: [], n: 0 };
+  L.parsed.unsent.forEach(u => { if (L.candDays[u.mk + "|" + u.dd]) { const k = u.mk + "|" + u.dd; out.unsent[k] = (out.unsent[k] || 0) + 1; out.n++; } });
+  L.parsed.orphans.forEach(o => { if (L.candDays[o.mk + "|" + o.dd]) { out.orphans.push(o); out.n++; } });
+  return out;
+}
+function _bkLiPlan() {
+  const L = _bkLi, w = [];
+  if (!L || !L.cmp) return w;
+  L.cmp.days.forEach(d => d.rows.forEach(r => {
+    if (r.kind === "empty" && L.sel[r.key]) w.push({ mk: r.mk, dd: r.dd, id: r.id, name: r.name, from: r.app, to: r.target });
+    else if (r.kind === "choice") {
+      const i = L.sel[r.key];
+      if (i >= 0 && r.opts[i] && r.opts[i].v !== r.app) w.push({ mk: r.mk, dd: r.dd, id: r.id, name: r.name, from: r.app, to: r.opts[i].v });
+    }
+  }));
+  return w;
+}
+function _bkLiViewResult() {
+  const L = _bkLi, cmp = L.cmp, c = cmp.counts, W = _bkLiWarns(), plan = _bkLiPlan();
+  const range = L.parsed.first ? (L.parsed.first.d + " " + _BKRP_MN[L.parsed.first.m - 1] + " – " + L.parsed.last.d + " " + _BKRP_MN[L.parsed.last.m - 1]) : "";
+  let h = _bkLiHead("ไฟล์ " + range) + '<div class="bkrp-body"><div class="bkli-pad">';
+  h += '<div class="bkli-chips">' +
+    '<div class="bkli-chip add"><b>' + c.empty + "</b>ช่องว่าง ลงได้</div>" +
+    '<div class="bkli-chip ask"><b>' + c.choice + "</b>ไม่ตรง ต้องเลือก</div>" +
+    '<div class="bkli-chip ok"><b>' + c.match + "</b>ตรงแล้ว</div>" +
+    '<div class="bkli-chip bad"><b>' + W.n + "</b>ควรเปิดไลน์ดู</div></div>";
+  h += '<div class="bkli-src">ข้อความ ' + L.parsed.msgs.length + " · รูป " + L.parsed.photos + " · เทียบเฉพาะช่อง “เก็บมา” ของคนตัด</div></div>";
+  if (!cmp.days.length) h += '<div class="bkrp-empty">ไม่มีช่องที่ต้องลงหรือเลือก<br>ทุกช่องที่ไลน์มีข้อความ ตรงกับในแอปแล้ว</div>';
+  cmp.days.forEach(d => {
+    const dk = d.mk + "|" + d.dd, empties = d.rows.filter(r => r.kind === "empty");
+    h += '<div class="bkli-day"><b>' + _esc(_bkLiDayLabel(d)) + "</b><span>" + d.rows.length + " ช่อง</span></div>";
+    let shown = 0;
+    d.rows.forEach(r => {
+      if (r.kind === "empty") {
+        shown++;
+        if (empties.length > 4 && !L.open[dk] && shown > 3) return;
+        const on = !!L.sel[r.key], m = r.msgs[0];
+        const alias = _bkLiNorm(m.raw) !== _bkLiNorm(r.name) || m.raw.replace(/\s/g, "") !== r.name.replace(/\s/g, "");
+        h += '<div class="bkli-row" data-k="' + _esc(r.key) + '" onclick="_bkLiTick(this.dataset.k)">' +
+          '<span class="bkli-ck' + (on ? " on" : "") + '">' + (on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>' : "") + "</span>" +
+          '<span class="n">' + _esc(r.name) + "<small>" + m.t + (alias ? " · ไลน์เขียน “" + _esc(m.raw) + "”" : "") + (r.today ? " · วันนี้ ยังไม่ติ๊กให้" : "") + "</small></span>" +
+          '<span class="v"><s>ว่าง</s> › <b>' + r.target + "</b></span></div>";
+      } else if (r.kind === "choice") {
+        const txt = r.msgs.map(m => m.t + " เขียน " + m.v).join(" · ") + (r.app > 0 ? " · ในแอป " + r.app : " · แอปว่าง");
+        h += '<div class="bkrp-cq"><div class="l1"><span class="n">' + _esc(r.name) + '</span><span class="d">' + (r.msgs.length > 1 ? r.msgs.length + " ข้อความ" : "ไม่ตรง") + "</span></div>" +
+          '<div class="bkli-note">' + _esc(txt) + '</div><div class="bkrp-ch bkli-ch">' +
+          r.opts.map((o, i) => '<button class="' + (L.sel[r.key] === i ? "pick" : "") + '" data-k="' + _esc(r.key) + '" data-i="' + i + '" onclick="_bkLiPick(this.dataset.k,+this.dataset.i)">' +
+            o.v + "<i>" + _esc(o.tags.join(" · ")) + "</i></button>").join("") + "</div></div>";
+      } else if (r.kind === "locked") {
+        h += '<div class="bkrp-block"><b>' + _esc(r.name) + "</b> ลงไม่ได้ — วันนี้ถูกยึดมัดจำไปแล้ว (ไลน์ " + r.sum + " · แอป " + (r.app || "ว่าง") + ")</div>";
+      }
+    });
+    if (empties.length > 4 && !L.open[dk]) h += '<button class="bkli-fold" data-k="' + _esc(dk) + '" onclick="_bkLiOpenDay(this.dataset.k)"><span>อีก ' + (empties.length - 3) + " คน</span><span>ดูทั้งหมด ▾</span></button>";
+  });
+  if (W.n) {
+    h += '<button class="bkli-fold warn" onclick="_bkLiFold(\'warn\')"><span>ควรเปิดไลน์ดู ' + W.n + " รายการ</span><span>" + (L.fold.warn ? "ซ่อน ▴" : "ดู ▾") + "</span></button>";
+    if (L.fold.warn) {
+      const us = Object.keys(W.unsent).sort();
+      if (us.length) h += '<div class="bkli-wn"><b>ข้อความที่ถูกยกเลิก (อ่านเนื้อหาไม่ได้)</b>' + us.map(k => {
+        const p = k.split("|"); return _esc(_bkLiDayLabel({ mk: p[0], dd: p[1] })) + " · " + W.unsent[k] + " ข้อความ"; }).join("<br>") + "</div>";
+      if (W.orphans.length) h += '<div class="bkli-wn"><b>ส่งรูปแต่ไม่มีเลขตามหลัง</b>' + W.orphans.map(o => _esc(_bkLiDayLabel(o)) + " " + o.t + " น.").join("<br>") + "</div>";
+      h += '<div class="bkli-wn mut">ตะกร้าลูกค้า (แท็บ เก็บ / คืน) ยังไม่ได้เทียบในรุ่นนี้</div>';
+    }
+  }
+  if (cmp.extra.length) {
+    h += '<button class="bkli-fold" onclick="_bkLiFold(\'extra\')"><span>แอปมีเลข แต่ไลน์ไม่มีข้อความ ' + cmp.extra.length + ' ช่อง (ไม่แตะ)</span><span>' + (L.fold.extra ? "ซ่อน ▴" : "ดู ▾") + "</span></button>";
+    if (L.fold.extra) h += '<div class="bkli-wn">' + cmp.extra.map(e => _esc(_bkLiDayLabel(e)) + " · " + _esc(e.name) + " " + e.app).join("<br>") + "</div>";
+  }
+  if (c.match) {
+    h += '<button class="bkli-fold" onclick="_bkLiFold(\'match\')"><span>ตรงแล้ว ' + c.match + ' ช่อง</span><span>' + (L.fold.match ? "ซ่อน ▴" : "ดู ▾") + "</span></button>";
+    if (L.fold.match) h += '<div class="bkli-wn">' + cmp.matchRows.sort((a, b) => a.n - b.n).map(r => _esc(_bkLiDayLabel(r)) + " · " + _esc(r.name) + " " + r.app).join("<br>") + "</div>";
+  }
+  h += '</div><div class="bkli-ft">' + (plan.length
+    ? '<button class="bkrp-btn" onclick="_bkLiApply()">ลง ' + plan.length + " ช่อง</button>"
+    : '<button class="bkrp-btn" disabled>ไม่มีรายการที่จะลง</button>') + "</div>";
+  return h;
+}
+function _bkLiTick(k) {
+  const L = _bkLi; if (!L || !L.sel) return;
+  L.sel[k] = !L.sel[k]; _bkLiRender();
+}
+function _bkLiPick(k, i) {
+  const L = _bkLi; if (!L || !L.sel) return;
+  L.sel[k] = i; _bkLiRender();
+}
+function _bkLiOpenDay(dk) { if (_bkLi) { _bkLi.open[dk] = true; _bkLiRender(); } }
+
+// 4 · ลงจริง
+function _bkLiApply() {
+  const L = _bkLi; if (!L || !L.cmp) return;
+  if (typeof isOwner === "function" && !isOwner()) return;
+  if (!window._bkFromServer) { _bkLiToast("ข้อมูลตะกร้ายังโหลดไม่เสร็จ — ยังลงไม่ได้ รอสักครู่แล้วลองใหม่", "warn", 3200); return; }
+  const plan = _bkLiPlan();
+  if (!plan.length) return;
+  const at = Date.now(), g = String(at);
+  let n = 0; const stale = [], blocked = [];
+  plan.forEach(w => {
+    // เช็กซ้ำตอนกดลง: ช่องถูกแก้ระหว่างที่เปิดหน้านี้ค้างไว้ (เช่นอีกเครื่อง) หรือถูกยึดมัดจำไปแล้ว → ข้าม ไม่ทับ
+    if (_bkGetInAt(w.mk, w.id, w.dd) !== w.from) { stale.push(w.name + " " + _bkLiDayLabel(w)); return; }
+    if (_bkDayLocked("cutter", w.id, w.mk, w.dd)) { blocked.push(w.name + " " + _bkLiDayLabel(w)); return; }
+    _bkSetInAt(w.mk, w.id, w.dd, w.to);
+    bkData[w.mk].cutter[w.id][w.dd].li = { g: g, f: w.from, t: w.to, at: at };
+    n++;
+  });
+  if (n) { bkSaveLocal(); try { bkRender(); } catch (e) {} }
+  L.view = "done"; L.done = { n: n, stale: stale, blocked: blocked, at: at };
+  _bkLiRender();
+}
+function _bkLiViewDone() {
+  const d = _bkLi.done;
+  let h = _bkLiHead("ลงเรียบร้อย") + '<div class="bkrp-body"><div class="bkli-pad">';
+  h += '<div class="bkli-okn big">ลงแล้ว ' + d.n + " ช่อง</div>";
+  if (d.stale.length) h += '<div class="bkli-err">ข้าม ' + d.stale.length + " ช่อง เพราะถูกแก้ไปแล้วระหว่างที่เปิดหน้านี้ค้างไว้:<br>" + d.stale.map(_esc).join("<br>") + "</div>";
+  if (d.blocked.length) h += '<div class="bkli-err">ข้าม ' + d.blocked.length + " ช่อง เพราะถูกยึดมัดจำไปแล้ว:<br>" + d.blocked.map(_esc).join("<br>") + "</div>";
+  h += "</div>";
+  h += '<div class="bkli-ft">' + (d.n ? '<button class="bkrp-btn ghost" onclick="bkLiUndo()">ย้อนการลงนี้</button>' : "") +
+    '<button class="bkrp-btn" onclick="bkLiClose()">เสร็จ</button></div></div>';
+  return h;
+}
+
+// 5 · ย้อนครั้งล่าสุด — ถอยเฉพาะช่องที่ยังเป็นเลขที่เราลงไว้
+function _bkLiLast() {
+  const groups = {}; let best = null;
+  Object.keys(bkData || {}).forEach(mk => {
+    const c = bkData[mk] && bkData[mk].cutter; if (!c) return;
+    Object.keys(c).forEach(id => Object.keys(c[id] || {}).forEach(dd => {
+      const e = c[id][dd];
+      if (e && e.li && e.li.g) {
+        if (!groups[e.li.g]) groups[e.li.g] = { g: e.li.g, at: +e.li.at || 0, cells: [] };
+        groups[e.li.g].cells.push({ mk: mk, id: id, dd: dd, e: e });
+      }
+    }));
+  });
+  Object.keys(groups).forEach(g => { if (!best || groups[g].at > best.at) best = groups[g]; });
+  return best;
+}
+function bkLiUndo() {
+  const grp = _bkLiLast();
+  if (!grp) { _bkLiToast("ไม่มีการลงจากไลน์ที่ย้อนได้", "info", 2200); return; }
+  if (typeof isOwner === "function" && !isOwner()) return;
+  if (!window._bkFromServer) { _bkLiToast("ข้อมูลตะกร้ายังโหลดไม่เสร็จ — ยังย้อนไม่ได้ รอสักครู่แล้วลองใหม่", "warn", 3200); return; }
+  const nm = id => { const p = (bkCutters || []).find(x => x.id === id); return p ? p.name : "คนที่ถูกลบไปแล้ว"; };
+  const d = new Date(grp.at);
+  if (!confirm("ย้อนการลงจากไลน์เมื่อ " + d.getDate() + " " + _BKRP_MN[d.getMonth()] + " " + _bkRepHHMM(grp.at) + " น. ?\n\n" +
+               grp.cells.length + " ช่อง จะกลับเป็นเลขเดิม\nช่องที่ถูกแก้ต่อหลังจากลง จะไม่ถูกทับ")) return;
+  let ok = 0; const skipped = [];
+  grp.cells.forEach(c => {
+    const li = c.e.li, cur = +c.e.in || 0, lab = nm(c.id) + " " + _bkLiDayLabel(c);
+    if (_bkDayLocked("cutter", c.id, c.mk, c.dd)) { skipped.push(lab + " (ถูกยึดมัดจำแล้ว)"); return; }
+    if (cur !== li.t) { skipped.push(lab + " (ตอนลง " + li.t + " ตอนนี้ " + cur + ")"); delete c.e.li; return; }
+    _bkSetInAt(c.mk, c.id, c.dd, li.f); delete c.e.li; ok++;
+  });
+  bkSaveLocal(); try { bkRender(); } catch (e) {}
+  if (_bkLi) {
+    _bkLi.view = "pick"; _bkLi.err = "";
+    _bkLi.note = "ย้อนแล้ว " + ok + " ช่อง" + (skipped.length ? " · ข้าม " + skipped.length + " ช่อง: " + skipped.join(", ") : "");
+    _bkLiRender();
+  } else _bkLiToast("ย้อนแล้ว " + ok + " ช่อง" + (skipped.length ? " · ข้าม " + skipped.length + " ช่อง" : ""), "success", 2600);
+}
+
+// ══════════════════════════════════════════════════════════════
+// V5.102: สลิปโอนเงิน (เจ้าของเท่านั้น)
+//   ตัวรับสลิปบน Cloudflare เขียนลง /slipq · แอปฟังเฉพาะ /slipq/open (รายการที่ยังไม่จัดการ) + meta/settings/map
+//   items/{id}/v = ข้อมูลที่ตัวรับสลิปตรวจแล้ว (แอปไม่เขียน) · items/{id}/s = สิ่งที่เจ้าของทำ (จ่าย/ข้าม/ปิด)
+//   จ่าย = เขียนบิลแบบเดียวกับปุ่มจ่ายในหน้ารวมบิล (status ชำระแล้ว + paidAt) ในก้อนเดียวกับสถานะสลิป
+//   กติกาเงิน: บันทึกยอดเต็มตามบิลเสมอ ลูกค้าหักตะกร้า/ปัดลง ส่วนต่างไม่บันทึก
+// ══════════════════════════════════════════════════════════════
+const SL_WORKER_DEF = "https://slip.bitkittipon.workers.dev";
+const SL_TPL_DEF = "ทศพร ผลไม้ ได้รับยอด {ยอด} บาท แล้วครับ ขอบคุณครับ";
+const SL_KEEP_DEF = 90;
+var _sl = { on: false, open: {}, items: {}, refs: {}, meta: {}, set: {}, map: { u: {}, n: {} }, ui: null, firstLoad: true };
+
+function _slKey(s) { return String(s == null ? "" : s).replace(/[.#$\[\]\/]/g, "_").slice(0, 120); }
+function _slNow() { return (typeof window.__slNowMs === "number") ? window.__slNowMs : Date.now(); }
+function _slWorker() { return String((_sl.set && _sl.set.workerUrl) || SL_WORKER_DEF).replace(/\/+$/, ""); }
+function _slDayLabel(dk) { const p = parseDayKey(dk); return p ? p.day + " " + _BKRP_MN[p.month - 1] : String(dk || ""); }
+function _slSortDays(a, b) {
+  const pa = parseDayKey(a), pb = parseDayKey(b);
+  if (!pa || !pb) return 0;
+  return new Date(pa.year, pa.month - 1, pa.day) - new Date(pb.year, pb.month - 1, pb.day);
+}
+function _slYmd(ms) { const d = new Date(+ms || 0); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+// บิลค้างของลูกค้า เก่า→ใหม่ (เฉพาะวันที่ยังเปิดอยู่ · วันที่ปิดยอดแล้วไม่มีบิลค้างตามกติกาปิดวัน)
+function _slOpenBills(name) {
+  const nm = String(name || "").trim(), out = [];
+  if (!nm || !allDays) return out;
+  Object.keys(allDays).sort(_slSortDays).forEach(d => {
+    const dd = allDays[d] || {};
+    GROUPS.forEach(g => Object.keys(dd[g.key] || {}).forEach(k => {
+      const it = dd[g.key][k];
+      if (it && String(it.name || "").trim() === nm && it.status === "รอชำระ" && (+it.amount || 0) > 0 && !it.ppOf)
+        out.push({ day: d, gk: g.key, key: k, amt: +it.amount || 0, path: "days/" + d + "/" + g.key + "/" + k });
+    }));
+  });
+  return out;
+}
+// บิลของลูกค้าที่ถูกจ่ายหลังเวลาสลิป (จ่ายทางอื่นไปแล้ว)
+function _slPaidAfter(name, at) {
+  const nm = String(name || "").trim(); let hit = null;
+  if (!nm) return null;
+  [allDays, allClosed].forEach(src => Object.keys(src || {}).forEach(d => GROUPS.forEach(g => Object.values((src[d] || {})[g.key] || {}).forEach(it => {
+    if (it && String(it.name || "").trim() === nm && it.status === "ชำระแล้ว" && +it.paidAt >= at && (!hit || +it.paidAt > hit)) hit = +it.paidAt;
+  }))));
+  return hit;
+}
+// ยอดหักตะกร้าที่ค้างของลูกค้า (คิดแบบเดียวกับหน้ารวมบิล: ใบละ 100)
+function _slDeduct(name) {
+  const nm = String(name || "").trim(); let s = 0;
+  if (typeof bkOrders === "undefined" || !nm) return 0;
+  bkOrders.forEach(o => {
+    if (String(o.name || "").trim() === nm && (o.status === "รอเก็บ" || o.status === "รอจ่าย") && parseFloat(o.basket) > 0) s += parseFloat(o.basket) * 100;
+  });
+  return s;
+}
+// เสนอบิล: เก่าสุดก่อน จนครอบยอดสลิป
+//   exact = ยอดบิลตรง · deduct = ยอดบิลลบตะกร้าตรง · short = โอนขาด · over = โอนเกินบิลค้างทั้งหมด · none = ไม่มีบิลค้าง
+function _slMatch(amount, bills, ded) {
+  const a = +amount || 0;
+  if (!bills.length) return { kind: "none", bills: [], tot: 0, diff: 0 };
+  let sum = 0;
+  for (let i = 0; i < bills.length; i++) {
+    sum += bills[i].amt;
+    if (sum === a) return { kind: "exact", bills: bills.slice(0, i + 1), tot: sum, diff: 0 };
+    if (ded > 0 && sum - ded === a) return { kind: "deduct", bills: bills.slice(0, i + 1), tot: sum, diff: ded };
+    if (sum > a) return { kind: "short", bills: bills.slice(0, i + 1), tot: sum, diff: sum - a };
+  }
+  return { kind: "over", bills: bills.slice(), tot: sum, diff: a - sum };
+}
+// ลูกค้าของสลิป: ที่เจ้าของเลือกให้ใบนี้ → LINE ที่จำไว้ → ชื่อผู้โอนที่จำไว้ → ชื่อผู้โอนตรงกับชื่อบิล
+function _slCust(it) {
+  const v = it.v || {}, s = it.s || {};
+  if (s.cust) return s.cust;
+  if (v.uid && _sl.map.u && _sl.map.u[_slKey(v.uid)]) return _sl.map.u[_slKey(v.uid)];
+  if (v.sName && _sl.map.n && _sl.map.n[_slKey(v.sName)]) return _sl.map.n[_slKey(v.sName)];
+  const sn = String(v.sName || "").trim();
+  if (sn && _slOpenBills(sn).length) return sn;
+  return null;
+}
+// สถานะที่แสดงของแต่ละแถว
+//   g: ready (พร้อมจ่าย) | look (ต้องดู) · btn: pay | pick | close | skip | view
+function _slState(it) {
+  const v = it.v || {}, now = _slNow();
+  const r = { g: "look", btn: "view", tag: "", tagc: "", cust: null, m: null, warn: false };
+  if (v.st === "new" || v.st === "retry") { r.tag = "รอตรวจ"; r.tagc = "or"; r.sub = "ระบบลองใหม่เอง"; return r; }
+  if (v.st === "failed") { r.tag = "ตรวจไม่สำเร็จ"; r.tagc = "or"; return r; }
+  if (v.st === "notslip") { r.tag = "ไม่ใช่สลิปธนาคาร"; r.tagc = "gy"; r.btn = "skip"; return r; }
+  if (v.st === "badrecv") { r.tag = "บัญชีผู้รับไม่ตรง"; r.tagc = "rd"; r.cust = _slCust(it); return r; }
+  if (v.st === "dup") {
+    const o = v.dupOf && _sl.items[v.dupOf];
+    r.tag = "สลิปซ้ำ"; r.tagc = "rd"; r.btn = "close"; r.cust = _slCust(it);
+    r.sub = o && o.v ? "ใบเดิม " + _slWhen(o.v.at) : "เคยตรวจแล้ว";
+    return r;
+  }
+  if (v.st !== "ready") { r.tag = "ตรวจไม่สำเร็จ"; r.tagc = "or"; return r; }
+  r.cust = _slCust(it);
+  if (!r.cust) { r.btn = "pick"; r.unknown = true; return r; }
+  if (typeof ppIsMode === "function" && ppIsMode(r.cust)) { r.tag = "ผ่อนจ่าย · ทำในหน้าบิล"; r.tagc = "bl"; return r; }
+  const bills = _slOpenBills(r.cust), m = _slMatch(v.amount, bills, _slDeduct(r.cust));
+  r.m = m;
+  if (m.kind === "none") {
+    const pa = _slPaidAfter(r.cust, v.at || 0);
+    r.btn = "close"; r.sub = pa ? "จ่ายแล้วทางอื่น " + _bkRepHHMM(pa) : "ไม่มีบิลค้าง";
+    return r;
+  }
+  r.g = "ready"; r.btn = "pay"; r.warn = m.kind === "short" || m.kind === "over";
+  return r;
+}
+function _slWhen(ms) {
+  const d = new Date(+ms || 0), n = new Date(_slNow());
+  const t = _bkRepHHMM(ms);
+  if (d.toDateString() === n.toDateString()) return t;
+  const y = new Date(n); y.setDate(n.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return "เมื่อวาน " + t;
+  return d.getDate() + " " + _BKRP_MN[d.getMonth()] + " " + t;
+}
+function _slStaleDays(ms) { return Math.floor((_slNow() - (+ms || 0)) / 86400000); }
+
+/* ---------- ฟังข้อมูล ---------- */
+function slBoot() {
+  if (_sl.on || typeof isOwner !== "function" || !isOwner()) return;
+  _sl.on = true;
+  const R = db.ref("slipq");
+  R.child("meta").on("value", s => { _sl.meta = s.val() || {}; _slRerender(); }, () => {});
+  R.child("settings").on("value", s => { _sl.set = s.val() || {}; _slRerender(); }, () => {});
+  R.child("map").on("value", s => { const m = s.val() || {}; _sl.map = { u: m.u || {}, n: m.n || {} }; _slRecount(); _slRerender(); }, () => {});
+  R.child("open").on("value", s => {
+    const o = s.val() || {};
+    _sl.open = o;
+    Object.keys(o).forEach(id => _slWatch(id));
+    Object.keys(_sl.refs).forEach(id => { if (!o[id]) _slUnwatch(id); });
+    _slRecount(); _slRerender();
+  }, () => {});
+  try {
+    if (/[?&]slip=1/.test(location.search)) setTimeout(() => { try { slOpen(); } catch (e) {} }, 1200);
+    if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", e => {
+      const d = e.data || {};
+      if (d.type === "slip-open") slOpen();
+    });
+  } catch (e) {}
+}
+function _slWatch(id) {
+  if (_sl.refs[id]) return;
+  const ref = db.ref("slipq/items/" + id);
+  _sl.refs[id] = ref;
+  ref.on("value", s => {
+    const it = s.val();
+    if (it) _sl.items[id] = it; else delete _sl.items[id];
+    // ใบเดิมของสลิปซ้ำ: โหลดมาไว้บอกเวลา
+    const dp = it && it.v && it.v.dupOf;
+    if (dp && !_sl.items[dp]) db.ref("slipq/items/" + dp).once("value").then(x => { if (x.val()) { _sl.items[dp] = x.val(); _slRerender(); } }).catch(() => {});
+    _slRecount(); _slRerender();
+  }, () => {});
+}
+function _slUnwatch(id) { try { _sl.refs[id].off(); } catch (e) {} delete _sl.refs[id]; delete _sl.items[id]; }
+// รายการล่าสุดของสลิป: ยังค้าง = จากตัวฟังสด · จัดการแล้ว = จากที่โหลดของแท็บเสร็จแล้ว (ของในตัวฟังอาจเก่า)
+function _slAny(id) {
+  const U = _sl.ui;
+  if (_sl.open && _sl.open[id] && _sl.items[id]) return _sl.items[id];
+  return (U && U.dayItems && U.dayItems[id]) || _sl.items[id] || null;
+}
+// ตัวเลขบนปุ่มแจ้งเตือน = สลิปที่ยังไม่จัดการ
+function _slRecount() {
+  try {
+    _nf.keys.slip = Object.keys(_sl.open || {});
+    if (typeof _nfPaint === "function") _nfPaint();
+  } catch (e) {}
+}
+function _slRerender() { try { if (_sl.ui) _slRender(); } catch (e) { console.warn("[สลิป] วาดไม่ได้", e); } }
+
+/* ---------- ทางเรียกตัวรับสลิป ---------- */
+async function _slToken() {
+  const u = firebase.auth().currentUser;
+  if (!u) throw new Error("ยังไม่ได้เข้าสู่ระบบ");
+  return u.getIdToken();
+}
+async function _slCall(path, opt) {
+  const o = Object.assign({}, opt || {});
+  o.headers = Object.assign({ Authorization: "Bearer " + await _slToken() }, o.headers || {});
+  const r = await fetch(_slWorker() + path, o);
+  return r;
+}
+
+/* ---------- จ่าย / ย้อน / ข้าม / ปิด ---------- */
+function _slWho() { return (currentUser && currentUser.id) || ""; }
+// จ่ายบิลที่เสนอ + บันทึกสถานะสลิปในก้อนเดียว · บิลเปลี่ยนไประหว่างนับถอยหลัง = ไม่จ่าย
+async function _slCommitPay(id) {
+  const it = _sl.items[id];
+  if (!it || !it.v) return { ok: false, why: "ไม่พบสลิป" };
+  const st = _slState(it);
+  if (st.btn !== "pay" || !st.m || !st.m.bills.length) return { ok: false, why: "รายการเปลี่ยนไป ลองดูใหม่" };
+  const now = _slNow(), up = {}, bills = [];
+  for (const b of st.m.bills) {
+    const live = allDays[b.day] && allDays[b.day][b.gk] && allDays[b.day][b.gk][b.key];
+    if (!live || live.status !== "รอชำระ") return { ok: false, why: "บิลของ " + st.cust + " ถูกแก้ระหว่างนั้น ลองดูใหม่" };
+    up[b.path + "/status"] = "ชำระแล้ว";
+    up[b.path + "/paidAt"] = now;
+    bills.push({ p: b.path, amt: b.amt, day: b.day });
+  }
+  up["slipq/items/" + id + "/s"] = { state: "paid", by: _slWho(), at: now, cust: st.cust, bills, billTot: st.m.tot, kind: st.m.kind, diff: st.m.diff };
+  up["slipq/open/" + id] = null;
+  if (it.v.uid) up["slipq/map/u/" + _slKey(it.v.uid)] = st.cust;
+  if (it.v.sName) up["slipq/map/n/" + _slKey(it.v.sName)] = st.cust;
+  await db.ref().update(up);
+  st.m.bills.forEach(b => { const x = allDays[b.day] && allDays[b.day][b.gk] && allDays[b.day][b.gk][b.key]; if (x) { x.status = "ชำระแล้ว"; x.paidAt = now; } });
+  try { if (activeTab === "board") renderBoard(); if (activeTab === "unpaid") renderUnpaid(); } catch (e) {}
+  // ข้อความยืนยันถึงลูกค้า (เฉพาะสลิปจาก OA · ปิดสวิตช์ได้)
+  if (it.v.src === "oa" && it.v.uid && _sl.set.msgOn !== false) {
+    _slCall("/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) })
+      .then(r => r.json()).then(j => { if (!j.ok && j.why !== "off") showToast("จ่ายแล้ว แต่ส่งข้อความหาลูกค้าไม่สำเร็จ", "warn", 3000); })
+      .catch(() => showToast("จ่ายแล้ว แต่ส่งข้อความหาลูกค้าไม่สำเร็จ (เน็ต)", "warn", 3000));
+  }
+  return { ok: true, n: bills.length, tot: st.m.tot };
+}
+// ย้อนการจ่าย: บิลต้องยังเป็นค่าที่สลิปนี้เขียนไว้ (จ่ายแล้ว + เวลาเดียวกัน) และวันนั้นยังไม่ปิดยอด
+function _slUndoCheck(it) {
+  const s = it.s || {};
+  if (s.state !== "paid") return { ok: false, why: "ใบนี้ไม่ได้จ่ายผ่านหน้าสลิป" };
+  for (const b of (s.bills || [])) {
+    const parts = String(b.p).split("/"), day = parts[1], gk = parts[2], key = parts[3];
+    const live = allDays[day] && allDays[day][gk] && allDays[day][gk][key];
+    if (!live) {
+      if (allClosed && allClosed[day]) return { ok: false, why: "วันที่ " + _slDayLabel(day) + " ปิดยอดไปแล้ว ย้อนจากหน้าสลิปไม่ได้" };
+      return { ok: false, why: "บิลวันที่ " + _slDayLabel(day) + " ถูกลบหรือย้ายไปแล้ว" };
+    }
+    if (live.status !== "ชำระแล้ว" || +live.paidAt !== +s.at) return { ok: false, why: "บิลวันที่ " + _slDayLabel(day) + " ถูกแก้หลังจ่าย ย้อนเองในหน้าบิล" };
+  }
+  return { ok: true };
+}
+async function _slUndo(id) {
+  const it = _slAny(id);
+  if (!it) return { ok: false, why: "ไม่พบสลิป" };
+  const c = _slUndoCheck(it);
+  if (!c.ok) return c;
+  const up = {};
+  (it.s.bills || []).forEach(b => { up[b.p + "/status"] = "รอชำระ"; up[b.p + "/paidAt"] = null; });
+  up["slipq/items/" + id + "/s"] = null;
+  up["slipq/open/" + id] = (it.v && it.v.at) || _slNow();
+  await db.ref().update(up);
+  (it.s.bills || []).forEach(b => { const p = String(b.p).split("/"); const x = allDays[p[1]] && allDays[p[1]][p[2]] && allDays[p[1]][p[2]][p[3]]; if (x) { x.status = "รอชำระ"; delete x.paidAt; } });
+  try { if (activeTab === "board") renderBoard(); if (activeTab === "unpaid") renderUnpaid(); } catch (e) {}
+  return { ok: true };
+}
+async function _slSetS(id, s) {
+  const it = _slAny(id);
+  const up = {};
+  up["slipq/items/" + id + "/s"] = s;
+  up["slipq/open/" + id] = s ? null : ((it && it.v && it.v.at) || _slNow());
+  await db.ref().update(up);
+}
+function _slSkip(id, reason) { return _slSetS(id, { state: "skip", reason: reason || "", by: _slWho(), at: _slNow() }); }
+function _slClose(id, why) { return _slSetS(id, { state: "closed", why: why || "", by: _slWho(), at: _slNow() }); }
+function _slRestore(id) { return _slSetS(id, null); }
+// จำลูกค้าให้ LINE/ชื่อผู้โอนของสลิปนี้
+async function _slSetCust(id, name, itOverride) {
+  const it = itOverride || _sl.items[id]; if (!it || !it.v) return;
+  const up = {};
+  if (it.v.uid) up["slipq/map/u/" + _slKey(it.v.uid)] = name;
+  if (it.v.sName) up["slipq/map/n/" + _slKey(it.v.sName)] = name;
+  if (!it.v.uid && !it.v.sName) up["slipq/items/" + id + "/s/cust"] = name;
+  if (Object.keys(up).length) await db.ref().update(up);
+}
+// สรุปรายวัน (แท็บเสร็จแล้ว)
+function _slDaySum(list) {
+  const r = { paid: 0, skip: 0, amt: 0, bill: 0 };
+  list.forEach(it => {
+    const s = it.s || {};
+    if (s.state === "paid") { r.paid++; r.amt += +(it.v && it.v.amount) || 0; r.bill += +s.billTot || 0; }
+    else if (s.state === "skip" || s.state === "closed") r.skip++;
+  });
+  r.diff = r.bill - r.amt;
+  return r;
+}
+// แถบสถานะระบบ
+function _slHealth() {
+  const m = _sl.meta || {}, now = _slNow(), q = m.quota || {};
+  const out = { warn: false, txt: "" };
+  if (!m.cronAt) { out.warn = true; out.txt = "ยังไม่ได้เชื่อมตัวรับสลิป"; return out; }
+  if (now - m.cronAt > 15 * 60000) { out.warn = true; out.txt = "ตัวรับสลิปไม่ตอบ " + Math.round((now - m.cronAt) / 60000) + " นาที · เช็ก Cloudflare"; return out; }
+  const left = q.left != null ? +q.left : null;
+  const expMs = q.exp ? Date.parse(q.exp) : 0, expDays = expMs ? Math.ceil((expMs - now) / 86400000) : null;
+  if (left != null && left < 50) { out.warn = true; out.txt = "ตรวจได้อีก " + left + " ใบ · เติมที่เว็บ Slip2Go"; }
+  else if (expDays != null && expDays <= 3) { out.warn = true; out.txt = "แพ็ก Slip2Go หมดใน " + Math.max(0, expDays) + " วัน · ต่อที่เว็บ Slip2Go"; }
+  if (out.warn) return out;
+  const last = m.lastSlipAt || m.lastEventAt;
+  const ago = last ? Math.max(0, Math.round((now - last) / 60000)) : null;
+  out.txt = "ระบบปกติ" + (ago != null ? " · สลิปล่าสุด " + (ago < 60 ? ago + " นาทีก่อน" : _slWhen(last)) : "") + (left != null ? " · ตรวจได้อีก " + left + " ใบ" : "");
+  return out;
+}
+
+// ── สลิปโอนเงิน: หน้าจอ ─────────────────────────────────────
+//   view: list (แท็บ รอ/เสร็จแล้ว) · sheet (แตะแถว) · pick (เลือกลูกค้า) · skip (เหตุผลข้าม) · manual (+ สลิป) · set (ตั้งค่า)
+const SL_IC = {
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="#06A04A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+};
+const SL_SKIP = ["จัดการในหน้าบิลเองแล้ว", "ไม่ใช่ค่าบิล", "โอนผิด · จะคืนเงิน", "อื่นๆ"];
+
+function slOpen() {
+  if (typeof isOwner === "function" && !isOwner()) return;
+  if (!_sl.on) slBoot();
+  if (document.getElementById("slModal")) return;
+  _sl.ui = { tab: "wait", view: "list", day: _slYmd(_slNow()), dayIds: null, dayItems: {}, sheet: null, pend: {}, keep: {}, imgs: {}, man: null, busy: false, msg: "" };
+  const ov = document.createElement("div");
+  ov.id = "slModal"; ov.className = "bkrp-ovl";
+  ov.onclick = (e) => { if (e.target === ov) slClose(); };
+  ov.innerHTML = '<div class="bkrp-box sl-box" id="slBox"></div>';
+  document.body.appendChild(ov);
+  // ยอดหักตะกร้าต้องใช้ข้อมูลตะกร้า (โหลดเมื่อใช้จริง) → สั่งโหลดแล้ววาดใหม่เมื่อมาถึง
+  if (!window._bkFromServer) {
+    try { _lzNeed("basket"); } catch (e) {}
+    let n = 0; const tm = setInterval(() => { if (window._bkFromServer || ++n > 30 || !_sl.ui) { clearInterval(tm); _slRerender(); } }, 1000);
+  }
+  _slRender();
+}
+function slClose() {
+  const U = _sl.ui;
+  if (U && U.man) _slManFinish();
+  const m = document.getElementById("slModal"); if (m) m.remove();
+  if (U) Object.values(U.imgs || {}).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+  _sl.ui = null;
+}
+function _slToast(m, t, ms) { try { showToast(m, t || "info", ms || 2600); } catch (e) {} }
+
+function _slRender() {
+  const U = _sl.ui, box = document.getElementById("slBox");
+  if (!U || !box) return;
+  const old = box.querySelector(".bkrp-body"), top = old ? old.scrollTop : 0;
+  let h;
+  if (U.view === "set") h = _slViewSet();
+  else if (U.view === "pick") h = _slViewPick();
+  else if (U.view === "manual") h = _slViewManual();
+  else h = _slViewList();
+  if (U.sheet && U.view === "list") h += _slViewSheet();
+  box.innerHTML = h;
+  const nb = box.querySelector(".bkrp-body");
+  if (nb && top && U.view === "list") nb.scrollTop = top;
+  if (U.view === "pick") { const i = document.getElementById("slPickQ"); if (i && U.pickFocus) { i.focus(); U.pickFocus = false; } }
+  if (U.sheet) _slLoadImg(U.sheet);
+}
+function _slHead(title, left, right) {
+  return '<div class="bkrp-h sl-h">' + (left || '<button class="bkrp-x" onclick="slClose()">ปิด</button>') + "<b>" + _esc(title) + "</b>" + (right || "") + "</div>";
+}
+
+/* ---------- รายการ ---------- */
+function _slItemsWait() {
+  return Object.keys(_sl.open || {}).map(id => ({ id, it: _sl.items[id] })).filter(x => x.it && x.it.v)
+    .sort((a, b) => (b.it.v.at || 0) - (a.it.v.at || 0));
+}
+function _slViewList() {
+  const U = _sl.ui, nW = Object.keys(_sl.open || {}).length;
+  const doneList = U.dayIds ? U.dayIds.map(id => U.dayItems[id]).filter(it => it && it.s) : [];
+  const right = '<button class="sl-gear" onclick="_slGo(\'set\')" aria-label="ตั้งค่าสลิป">' + SL_IC.gear + "</button>";
+  let h = _slHead("สลิปโอนเงิน", null, right);
+  h += '<div class="sl-tabs"><button class="' + (U.tab === "wait" ? "on" : "") + '" onclick="_slTab(\'wait\')">รอ ' + nW + '</button>' +
+       '<button class="' + (U.tab === "done" ? "on" : "") + '" onclick="_slTab(\'done\')">เสร็จแล้ว' + (U.dayIds ? " " + doneList.length : "") + "</button></div>";
+  h += '<div class="bkrp-body sl-body">';
+  if (U.tab === "wait") {
+    const hl = _slHealth();
+    h += '<div class="sl-stat' + (hl.warn ? " warn" : "") + '"><i></i><span>' + _esc(hl.txt) + "</span></div>";
+    const rows = _slItemsWait().map(x => ({ id: x.id, it: x.it, st: _slState(x.it) }));
+    const ready = rows.filter(r => r.st.g === "ready"), look = rows.filter(r => r.st.g !== "ready");
+    if (!rows.length) h += '<div class="sl-empty">' + (Object.keys(_sl.open || {}).length ? "กำลังโหลด…" : "ไม่มีสลิปรอจัดการ") + "</div>";
+    if (ready.length) h += '<div class="sl-sep">พร้อมจ่าย</div><div class="sl-list">' + ready.map(_slRow).join("") + "</div>";
+    if (look.length) h += '<div class="sl-sep">ต้องดู</div><div class="sl-list">' + look.map(_slRow).join("") + "</div>";
+    h += '<div class="sl-pad"></div>';
+  } else {
+    h += _slViewDone(doneList);
+  }
+  h += "</div>";
+  if (U.tab === "wait") h += '<label class="sl-fab">' + SL_IC.plus + 'สลิป<input type="file" id="slFile" accept="image/*" multiple onchange="_slManPick(this)"></label>';
+  return h;
+}
+function _slName(it, st) {
+  const v = it.v || {};
+  if (st && st.cust) return { t: st.cust, c: "" };
+  if (st && st.unknown) return { t: "ยังไม่รู้ว่าใคร", c: "wn" };
+  return { t: v.lname || v.sName || (v.src === "manual" ? "สลิปที่เพิ่มเอง" : "ลูกค้า LINE"), c: "" };
+}
+function _slRow(r) {
+  const U = _sl.ui, it = r.it, v = it.v || {}, st = r.st, nm = _slName(it, st);
+  const amt = v.amount != null ? fmt(v.amount) : "—";
+  const vc = v.st === "badrecv" ? "bd" : (v.amount == null || st.btn === "close" ? "mu" : (st.warn ? "wn" : ""));
+  const l2 = [_slWhen(v.at)];
+  if (st.m && st.m.bills.length) {
+    l2.push("<b>" + (st.m.bills.length === 1 ? _slDayLabel(st.m.bills[0].day) : st.m.bills.length + " บิล") + "</b>");
+    if (st.m.kind === "deduct") l2.push("หักตะกร้า " + fmt(st.m.diff));
+    if (st.m.kind === "short") l2.push('<span class="wn">ขาด ' + fmt(st.m.diff) + "</span>");
+    if (st.m.kind === "over") l2.push('<span class="wn">เกิน ' + fmt(st.m.diff) + "</span>");
+  }
+  if (st.unknown && v.sName) l2.push(_esc(v.sName));
+  if (st.tag) l2.push('<span class="sl-tag ' + st.tagc + '">' + _esc(st.tag) + "</span>");
+  if (st.sub) l2.push(_esc(st.sub));
+  if (v.src === "manual") l2.push('<span class="sl-tag bl">เพิ่มเอง</span>');
+  if (v.note) l2.push('<span class="sl-note">"' + _esc(v.note) + '"</span>');
+  const sd = _slStaleDays(v.at);
+  if (sd >= 1) l2.push('<span class="wn">ค้าง ' + sd + " วัน</span>");
+  let btn;
+  if (st.btn === "pay") btn = U.pend[r.id] ? '<button class="sl-pay cd" onclick="_slPayTap(event,\'' + r.id + '\')">ยกเลิก<i></i></button>'
+    : '<button class="sl-pay' + (st.warn ? " w" : "") + '" onclick="_slPayTap(event,\'' + r.id + '\')">จ่าย</button>';
+  else if (st.btn === "pick") btn = '<button class="sl-pay g" onclick="_slPickFor(event,\'' + r.id + '\')">เลือก</button>';
+  else if (st.btn === "close") btn = '<button class="sl-pay g" onclick="_slCloseTap(event,\'' + r.id + '\')">ปิด</button>';
+  else if (st.btn === "skip") btn = '<button class="sl-pay g" onclick="_slSkipQuick(event,\'' + r.id + '\')">ข้าม</button>';
+  else btn = '<button class="sl-pay g" onclick="_slOpenSheet(\'' + r.id + '\')">ดูรูป</button>';
+  return '<div class="sl-r" onclick="_slOpenSheet(\'' + r.id + '\')"><div class="m"><div class="l1"><span class="n ' + nm.c + '">' + _esc(nm.t) +
+    '</span><span class="v ' + vc + '">' + amt + '</span></div><div class="l2">' + l2.join(" · ") + "</div></div>" + btn + "</div>";
+}
+function _slTab(t) {
+  const U = _sl.ui; if (!U) return;
+  U.tab = t; U.sheet = null;
+  if (t === "done") _slLoadDay(U.day);
+  _slRender();
+}
+function _slGo(v) { const U = _sl.ui; if (!U) return; U.view = v; U.sheet = null; _slRender(); }
+
+/* ---------- จ่าย (นับถอยหลัง 2.5 วิ ใช้ตัวนับเดียวกับปุ่มจ่ายบนบอร์ด) ---------- */
+function _slPayTap(e, id) {
+  if (e) e.stopPropagation();
+  const U = _sl.ui; if (!U) return;
+  if (U.pend[id]) { _pendingPaidCancel("slip", "q", id); return; }
+  const it = _sl.items[id]; if (!it) return;
+  const st = _slState(it);
+  if (st.btn !== "pay") { _slRender(); return; }
+  U.pend[id] = 1;
+  try { hap(8); } catch (x) {}
+  _pendingPaidStart("slip", "q", id, () => {
+    _slCommitPay(id).then(r => {
+      if (_sl.ui) delete _sl.ui.pend[id];
+      if (r.ok) { _slToast("จ่ายแล้ว " + st.cust + " · " + r.n + " บิล " + fmt(r.tot), "success", 2200); try { if (SX && SX.tapPos) SX.tapPos(); } catch (x) {} }
+      else _slToast(r.why, "warn", 3500);
+      _slRerender();
+    }).catch(err => { if (_sl.ui) delete _sl.ui.pend[id]; _slToast("จ่ายไม่สำเร็จ: " + (err && err.message || err), "error", 3500); _slRerender(); });
+  }, () => { if (_sl.ui) delete _sl.ui.pend[id]; _slRerender(); });
+  _slRender();
+}
+function _slCloseTap(e, id) {
+  if (e) e.stopPropagation();
+  const it = _sl.items[id]; if (!it) return;
+  const st = _slState(it);
+  _slClose(id, st.tag || st.sub || "").then(() => _slToast("ปิดสลิปแล้ว · เอากลับได้ในแท็บเสร็จแล้ว", "info", 2200)).catch(() => _slToast("ปิดไม่สำเร็จ", "error"));
+}
+function _slSkipQuick(e, id) {
+  if (e) e.stopPropagation();
+  _slSkip(id, "ไม่ใช่ค่าบิล").then(() => _slToast("ข้ามแล้ว · เอากลับได้ในแท็บเสร็จแล้ว", "info", 2200)).catch(() => _slToast("ข้ามไม่สำเร็จ", "error"));
+}
+
+/* ---------- แผ่นรายละเอียด ---------- */
+function _slOpenSheet(id) { const U = _sl.ui; if (!U) return; U.sheet = id; U.skipFor = null; _slRender(); }
+function _slCloseSheet() { const U = _sl.ui; if (!U) return; U.sheet = null; U.skipFor = null; _slRender(); }
+function _slGetItem(id) { return _slAny(id); }
+function _slViewSheet() {
+  const U = _sl.ui, id = U.sheet, it = _slGetItem(id);
+  if (!it || !it.v) return "";
+  const v = it.v, s = it.s || null, st = s ? null : _slState(it), nm = _slName(it, st);
+  const keep = +((_sl.set || {}).keepDays) || SL_KEEP_DEF, gone = _slStaleDays(v.at) >= keep;
+  let h = '<div class="sl-dim" onclick="_slCloseSheet()"></div><div class="sl-sheet"><div class="sl-gr"></div>';
+  h += '<div class="sl-sh-h"><b>' + _esc(nm.t) + (v.amount != null ? " · " + fmt(v.amount) : "") + '</b><span>' + _esc(_slWhen(v.at)) + "</span></div>";
+  h += '<div class="sl-sh-body">';
+  if (U.skipFor === id) {
+    h += '<div class="sl-sep">เหตุผลที่ข้าม</div><div class="sl-opts">' + SL_SKIP.map((r, i) => '<button onclick="_slSkipDo(\'' + id + "'," + i + ')">' + _esc(r) + "</button>").join("") +
+      '<button class="mu" onclick="_sl.ui.skipFor=null;_slRender()">ยกเลิก</button></div></div></div>';
+    return h;
+  }
+  if (gone) h += '<div class="sl-img gone">รูปถูกลบแล้ว (เกิน ' + keep + " วัน)<br>ข้อมูลตัวหนังสือยังอยู่ครบ</div>";
+  else if (!v.img) h += '<div class="sl-img gone">' + (v.st === "new" || v.st === "retry" ? "กำลังดึงรูป…" : "ไม่มีรูป (ไฟล์ใหญ่เกิน 3 MB)") + "</div>";
+  else h += '<div class="sl-img" id="slImg">' + (U.imgs[id] ? '<img src="' + U.imgs[id] + '" alt="รูปสลิป">' : "<span>กำลังโหลดรูป…</span>") + "</div>";
+  const meta = [];
+  if (v.sName) meta.push(["ผู้โอน", _esc(v.sName) + (v.sAcc ? ' <span class="mu">' + _esc(v.sAcc) + "</span>" : "")]);
+  if (v.lname) meta.push(["ชื่อ LINE", _esc(v.lname)]);
+  if (v.st === "ready" || v.st === "badrecv" || v.st === "dup") meta.push(["เข้าบัญชี", v.rOk ? '<span class="ok">บัญชีร้าน · ตรวจแล้ว ของจริง</span>' : '<span class="bd">ไม่ใช่บัญชีร้าน' + (v.rName ? " (" + _esc(v.rName) + ")" : "") + "</span>"]);
+  if (v.ref) meta.push(["เลขอ้างอิง", '<span class="sl-mono">' + _esc(v.ref) + "</span>"]);
+  if (v.note) meta.push(["ข้อความ", '"' + _esc(v.note) + '"']);
+  if (v.st === "notslip") meta.push(["ผลตรวจ", "ไม่พบข้อมูลสลิปธนาคารในรูปนี้"]);
+  if (v.st === "failed") meta.push(["ผลตรวจ", "ตรวจไม่สำเร็จ (" + _esc(v.code || "") + ") · ดูรูปแล้วจัดการเอง"]);
+  if (st && st.m && st.m.bills.length) meta.push(["จะจ่าย", st.m.bills.map(b => _slDayLabel(b.day) + " " + fmt(b.amt)).join(" · ") + (st.m.kind === "deduct" ? " · หักตะกร้า " + fmt(st.m.diff) : st.m.kind === "short" ? ' · <span class="wn">ขาด ' + fmt(st.m.diff) + "</span>" : st.m.kind === "over" ? ' · <span class="wn">เกิน ' + fmt(st.m.diff) + "</span>" : "")]);
+  if (s && s.state === "paid") meta.push(["จ่ายแล้ว", _esc(s.by || "") + " " + _bkRepHHMM(s.at) + " · " + (s.bills || []).length + " บิล " + fmt(s.billTot)]);
+  if (s && v.msg) meta.push(["ข้อความถึงลูกค้า", v.msg.ok ? '<span class="ok">ส่งแล้ว ' + _bkRepHHMM(v.msg.at) + "</span>" : '<span class="wn">ส่งไม่สำเร็จ</span>']);
+  if (s && (s.state === "skip" || s.state === "closed")) meta.push([s.state === "skip" ? "ข้าม" : "ปิด", _esc(s.reason || s.why || "") + " · " + _esc(s.by || "") + " " + _bkRepHHMM(s.at)]);
+  h += '<div class="sl-meta">' + meta.map(x => "<span>" + x[0] + "</span><span>" + x[1] + "</span>").join("") + "</div>";
+  const o = [];
+  if (!s) {
+    const cust = st && st.cust;
+    if (cust) o.push('<button onclick="_slOpenBill(\'' + id + '\')">เปลี่ยนบิลที่จ่าย (เปิดหน้าบิล)</button>');
+    if (v.st === "ready" || v.st === "badrecv" || v.st === "dup") o.push('<button onclick="_slPickFor(null,\'' + id + '\')">' + (cust ? "เปลี่ยนลูกค้า" : "เลือกลูกค้า") + "</button>");
+    if (st && st.btn === "close") o.push('<button onclick="_slCloseTap(null,\'' + id + '\');_slCloseSheet()">ปิดสลิปนี้</button>');
+    o.push('<button class="wn" onclick="_sl.ui.skipFor=\'' + id + '\';_slRender()">ข้ามสลิปนี้ · เลิกเตือน</button>');
+  } else if (s.state === "paid") {
+    o.push('<button class="wn" onclick="_slUndoTap(\'' + id + '\')">ย้อนการจ่าย</button>');
+  } else {
+    o.push('<button onclick="_slRestoreTap(\'' + id + '\')">เอากลับไปรอ</button>');
+  }
+  h += '<div class="sl-opts">' + o.join("") + "</div></div></div>";
+  return h;
+}
+async function _slLoadImg(id) {
+  const U = _sl.ui; if (!U || U.imgs[id] || U.imgLoading === id) return;
+  const it = _slGetItem(id); if (!it || !it.v || !it.v.img) return;
+  const keep = +((_sl.set || {}).keepDays) || SL_KEEP_DEF;
+  if (_slStaleDays(it.v.at) >= keep) return;
+  U.imgLoading = id;
+  try {
+    const r = await _slCall("/img/" + encodeURIComponent(id));
+    if (!r.ok) throw new Error(r.status === 410 ? "รูปถูกลบแล้ว" : "โหลดรูปไม่ได้ (" + r.status + ")");
+    const url = URL.createObjectURL(await r.blob());
+    if (_sl.ui === U) { U.imgs[id] = url; const el = document.getElementById("slImg"); if (el && U.sheet === id) el.innerHTML = '<img src="' + url + '" alt="รูปสลิป">'; }
+  } catch (e) {
+    const el = document.getElementById("slImg"); if (el) el.innerHTML = "<span>" + _esc(e.message || "โหลดรูปไม่ได้") + "</span>";
+  } finally { if (_sl.ui === U) U.imgLoading = null; }
+}
+function _slOpenBill(id) {
+  const it = _slGetItem(id), st = it && _slState(it);
+  if (!st || !st.cust) return;
+  slClose();
+  try { openBillModal(st.cust); } catch (e) { _slToast("เปิดหน้าบิลไม่ได้", "error"); }
+}
+function _slSkipDo(id, i) {
+  _slSkip(id, SL_SKIP[i]).then(() => { _slToast("ข้ามแล้ว · เอากลับได้ในแท็บเสร็จแล้ว", "info", 2200); _slCloseSheet(); }).catch(() => _slToast("ข้ามไม่สำเร็จ", "error"));
+}
+function _slUndoTap(id) {
+  const it = _slGetItem(id); if (!it) return;
+  const c = _slUndoCheck(it);
+  if (!c.ok) { _slToast(c.why, "warn", 4000); return; }
+  const sent = it.v && it.v.msg && it.v.msg.ok;
+  const msg = "ย้อนการจ่าย " + ((it.s && it.s.cust) || "") + " " + fmt(it.v.amount) + "?\nบิลจะกลับเป็นรอชำระ และสลิปกลับไปแท็บรอ" +
+    (sent ? "\n\nลูกค้าได้รับข้อความ \"ได้รับยอดแล้ว\" ไปแล้ว ระบบดึงข้อความคืนไม่ได้ ต้องแจ้งลูกค้าเอง" : "");
+  if (!confirm(msg)) return;
+  _slUndo(id).then(r => {
+    if (!r.ok) { _slToast(r.why, "warn", 4000); return; }
+    _slToast("ย้อนแล้ว บิลกลับเป็นรอชำระ", "info", 2200);
+    const U = _sl.ui; if (U) { delete U.dayItems[id]; U.sheet = null; _slLoadDay(U.day); }
+  }).catch(e => _slToast("ย้อนไม่สำเร็จ: " + (e && e.message || e), "error"));
+}
+function _slRestoreTap(id) {
+  _slRestore(id).then(() => { _slToast("เอากลับไปรอแล้ว", "info"); const U = _sl.ui; if (U) { U.sheet = null; _slLoadDay(U.day); } }).catch(() => _slToast("ไม่สำเร็จ", "error"));
+}
+
+/* ---------- แท็บเสร็จแล้ว ---------- */
+function _slLoadDay(ymd) {
+  const U = _sl.ui; if (!U) return;
+  U.day = ymd; U.dayIds = null; _slRender();
+  db.ref("slipq/day/" + ymd).once("value").then(s => {
+    const ids = Object.keys(s.val() || {});
+    return Promise.all(ids.map(id => db.ref("slipq/items/" + id).once("value").then(x => { if (x.val()) U.dayItems[id] = x.val(); }))).then(() => ids);
+  }).then(ids => {
+    if (_sl.ui !== U || U.day !== ymd) return;
+    U.dayIds = ids.sort((a, b) => ((U.dayItems[b] || {}).s || {}).at - ((U.dayItems[a] || {}).s || {}).at || 0);
+    _slRender();
+  }).catch(() => { if (_sl.ui === U) { U.dayIds = []; _slToast("โหลดรายการวันนั้นไม่ได้", "warn"); _slRender(); } });
+}
+function _slDayShift(n) {
+  const U = _sl.ui; if (!U) return;
+  const p = U.day.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2] + n);
+  if (d.getTime() > _slNow()) return;
+  _slLoadDay(_slYmd(d.getTime()));
+}
+function _slViewDone(list) {
+  const U = _sl.ui, p = U.day.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+  const isToday = U.day === _slYmd(_slNow());
+  const lbl = (isToday ? "วันนี้ " : "") + d.getDate() + " " + _BKRP_MN[d.getMonth()];
+  let h = '<div class="sl-sum"><div class="days"><button onclick="_slDayShift(-1)" aria-label="วันก่อน">‹</button><span>สลิปที่เข้า' + lbl + '</span><button onclick="_slDayShift(1)"' + (isToday ? " disabled" : "") + ' aria-label="วันถัดไป">›</button></div>';
+  if (!U.dayIds) return h + '<div class="sm">กำลังโหลด…</div></div>';
+  const sm = _slDaySum(list);
+  h += '<div class="big">' + fmt(sm.amt) + ' บาท</div><div class="sm">ยืนยันจ่าย ' + sm.paid + " ใบ · ข้าม/ปิด " + sm.skip + " ใบ" + (sm.diff ? " · ต่างจากยอดบิล " + fmt(sm.diff) + " บาท" : "") + "</div></div>";
+  if (!list.length) return h + '<div class="sl-empty">ยังไม่มีสลิปที่จัดการแล้วของวันนี้</div>';
+  h += '<div class="sl-list" style="margin-top:8px">' + list.map(it => {
+    const v = it.v || {}, s = it.s || {}, id = Object.keys(U.dayItems).find(k => U.dayItems[k] === it);
+    const nm = s.cust || v.lname || v.sName || "ลูกค้า";
+    const l2 = [_bkRepHHMM(s.at) + " " + _esc(s.by || "")];
+    let btn, vc = "";
+    if (s.state === "paid") {
+      l2.push((s.bills || []).length === 1 ? "บิล " + _slDayLabel(s.bills[0].day) : (s.bills || []).length + " บิล");
+      if (+s.billTot !== +v.amount) l2.push("บิล " + fmt(s.billTot) + " ต่าง " + fmt(Math.abs(s.billTot - v.amount)));
+      if (v.msg && v.msg.ok) l2.push('<span class="sl-sent">' + SL_IC.msg + "ส่งแล้ว</span>");
+      btn = '<button class="sl-pay g wn" onclick="event.stopPropagation();_slUndoTap(\'' + id + '\')">ย้อน</button>';
+    } else {
+      vc = "mu";
+      l2.push('<span class="wn">' + (s.state === "skip" ? "ข้าม" : "ปิด") + "</span>" + (s.reason || s.why ? " · " + _esc(s.reason || s.why) : ""));
+      btn = '<button class="sl-pay g" onclick="event.stopPropagation();_slRestoreTap(\'' + id + '\')">เอากลับ</button>';
+    }
+    if (v.src === "manual") l2.push('<span class="sl-tag bl">เพิ่มเอง</span>');
+    return '<div class="sl-r" onclick="_slOpenSheet(\'' + id + '\')"><div class="m"><div class="l1"><span class="n">' + _esc(nm) + '</span><span class="v ' + vc + '">' +
+      (v.amount != null ? fmt(v.amount) : "—") + '</span></div><div class="l2">' + l2.join(" · ") + "</div></div>" + btn + "</div>";
+  }).join("") + "</div>";
+  return h;
+}
+
+/* ---------- เลือกลูกค้า ---------- */
+function _slPickFor(e, id, manIdx) {
+  if (e) e.stopPropagation();
+  const U = _sl.ui; if (!U) return;
+  U.pickId = id; U.pickMan = manIdx == null ? null : manIdx; U.pickBack = U.view; U.pickQ = ""; U.view = "pick"; U.pickFocus = true; U.sheet = null;
+  _slRender();
+}
+function _slPickNames() {
+  const owe = {};
+  Object.keys(allDays || {}).forEach(d => GROUPS.forEach(g => Object.values((allDays[d] || {})[g.key] || {}).forEach(it => {
+    const n = String((it && it.name) || "").trim();
+    if (n && it.status === "รอชำระ" && !it.ppOf) owe[n] = (owe[n] || 0) + (+it.amount || 0);
+  })));
+  const rest = {};
+  try { Object.values(cmCustomers || {}).forEach(c => { const n = String((c && c.name) || "").trim(); if (n && !owe[n]) rest[n] = 1; }); } catch (e) {}
+  return { owe, rest: Object.keys(rest) };
+}
+function _slViewPick() {
+  const U = _sl.ui, it = U.pickMan != null ? (U.man && U.man.rows[U.pickMan]) : _sl.items[U.pickId];
+  const v = it ? (it.v || it) : {};
+  const back = '<button class="bkrp-x" onclick="_slPickBack()">กลับ</button>';
+  let h = _slHead("เลือกลูกค้า", back) + '<div class="bkrp-body sl-body"><div class="sl-pk-top">';
+  h += '<div class="sl-pk-src">' + (v.amount != null ? "<b>" + fmt(v.amount) + " บาท</b> · " : "") + "ผู้โอน: " + _esc(v.sName || "-") + (v.lname ? " · LINE: " + _esc(v.lname) : "") + "</div>";
+  h += '<input id="slPickQ" type="search" placeholder="ค้นหาชื่อ" autocomplete="off" value="' + _esc(U.pickQ || "") + '" oninput="_sl.ui.pickQ=this.value;_slPickList()">';
+  h += '<div class="sl-pk-note">เลือกแล้วระบบจำไว้ สลิปครั้งต่อไปของคนนี้เลือกให้เอง</div></div><div id="slPickList">' + _slPickListHtml() + "</div></div>";
+  return h;
+}
+function _slPickListHtml() {
+  const U = _sl.ui, q = String(U.pickQ || "").trim().toLowerCase(), nm = _slPickNames();
+  const f = n => !q || n.toLowerCase().includes(q);
+  const a = Object.keys(nm.owe).filter(f).sort((x, y) => nm.owe[y] - nm.owe[x]);
+  const b = nm.rest.filter(f).sort((x, y) => x.localeCompare(y, "th"));
+  let h = "";
+  if (a.length) h += '<div class="sl-sep">มีบิลค้าง</div><div class="sl-list">' + a.map(n => '<button class="sl-pk" onclick="_slPickDo(this.dataset.n)" data-n="' + _esc(n) + '"><span>' + _esc(n) + "</span><b>" + fmt(nm.owe[n]) + "</b></button>").join("") + "</div>";
+  if (b.length) h += '<div class="sl-sep">ลูกค้าอื่น</div><div class="sl-list">' + b.slice(0, 80).map(n => '<button class="sl-pk" onclick="_slPickDo(this.dataset.n)" data-n="' + _esc(n) + '"><span>' + _esc(n) + "</span></button>").join("") + "</div>";
+  if (!a.length && !b.length) h += '<div class="sl-empty">ไม่พบชื่อนี้</div>';
+  return h;
+}
+function _slPickList() { const el = document.getElementById("slPickList"); if (el) el.innerHTML = _slPickListHtml(); }
+function _slPickBack() { const U = _sl.ui; if (!U) return; U.view = U.pickBack || "list"; _slRender(); }
+function _slPickDo(name) {
+  const U = _sl.ui; if (!U || !name) return;
+  if (U.pickMan != null && U.man) {
+    const row = U.man.rows[U.pickMan];
+    row.cust = name;
+    _slSetCust(row.id, name, { v: { uid: null, sName: row.sName } }).catch(() => {});
+    U.view = "manual"; _slRender(); return;
+  }
+  const id = U.pickId;
+  _slSetCust(id, name).then(() => { _slToast("จำแล้ว: สลิปของคนนี้คือ " + name, "info", 2200); }).catch(() => _slToast("บันทึกไม่สำเร็จ", "error"));
+  U.view = "list"; U.sheet = id; _slRender();
+}
+
+/* ---------- + สลิป (เพิ่มเองหลายรูป) ---------- */
+async function _slManPick(inp) {
+  const U = _sl.ui; if (!U) return;
+  const files = Array.prototype.slice.call(inp.files || []).filter(f => /^image\//.test(f.type || "image/"));
+  inp.value = "";
+  if (!files.length) return;
+  U.man = { n: files.length, rows: [], busy: true, err: "" };
+  U.view = "manual"; _slRender();
+  try {
+    for (let i = 0; i < files.length; i += 10) {
+      const fd = new FormData();
+      fd.append("by", _slWho());
+      files.slice(i, i + 10).forEach(f => fd.append("file", f, f.name || "slip.jpg"));
+      const r = await _slCall("/manual", { method: "POST", body: fd });
+      if (!r.ok) throw new Error(r.status === 401 ? "ตัวรับสลิปไม่รับโทเคน ลองออกจากแอปแล้วเข้าใหม่" : "ตัวรับสลิปตอบ " + r.status);
+      const j = await r.json();
+      (j.items || []).forEach(x => U.man.rows.push(Object.assign({ cust: _slManCust(x) }, x)));
+      if (_sl.ui === U) _slRender();
+    }
+  } catch (e) {
+    U.man.err = (e && e.message) || "ส่งรูปไม่สำเร็จ";
+  }
+  U.man.busy = false;
+  if (_sl.ui === U) _slRender();
+}
+function _slManCust(x) {
+  if (x.st !== "ready" && x.st !== "badrecv") return null;
+  if (x.sName && _sl.map.n[_slKey(x.sName)]) return _sl.map.n[_slKey(x.sName)];
+  const sn = String(x.sName || "").trim();
+  return sn && _slOpenBills(sn).length ? sn : null;
+}
+function _slViewManual() {
+  const U = _sl.ui, M = U.man || { rows: [] };
+  const left = M.busy ? '<span class="bkrp-x mu">ตรวจอยู่</span>' : '<button class="bkrp-x" onclick="_slManDone()">เสร็จ</button>';
+  let h = _slHead("เพิ่มสลิป " + M.n + " รูป", left) + '<div class="bkrp-body sl-body">';
+  if (M.busy) h += '<div class="sl-stat"><i></i><span>กำลังตรวจ ' + M.rows.length + "/" + M.n + " รูป · ห้ามปิดแอป</span></div>";
+  if (M.err) h += '<div class="bkli-err" style="margin:10px 14px 0">' + _esc(M.err) + "</div>";
+  h += '<div class="sl-list" style="margin-top:8px">' + M.rows.map((x, i) => {
+    let right, sub;
+    if (x.st === "ready" || x.st === "badrecv") {
+      sub = (x.cust ? '<span class="ok">' + _esc(x.cust) + "</span>" + (_sl.map.n[_slKey(x.sName)] ? ' <span class="mu">· จำจากครั้งก่อน</span>' : "") : "ผู้โอน: " + _esc(x.sName || "-")) +
+        (x.st === "badrecv" ? ' · <span class="sl-tag rd">บัญชีผู้รับไม่ตรง</span>' : "");
+      right = x.cust ? '<span class="ok b">พร้อม</span>' : '<button class="sl-link" onclick="_slPickFor(null,\'' + x.id + "'," + i + ')">เลือกลูกค้า</button>';
+    } else if (x.st === "notslip") { sub = '<span class="mu">ไม่ใส่คิว</span>'; right = '<span class="mu">ตัดออก</span>'; }
+    else if (x.st === "same") { sub = '<span class="mu">รูปนี้เคยส่งแล้ว</span>'; right = '<span class="mu">ข้าม</span>'; }
+    else if (x.st === "dup") { sub = '<span class="sl-tag rd">สลิปซ้ำ</span> เคยตรวจแล้ว'; right = '<span class="mu">ตัดออก</span>'; }
+    else { sub = '<span class="sl-tag or">' + (x.st === "retry" ? "รอตรวจ" : "ตรวจไม่สำเร็จ") + "</span> อยู่ในกลุ่มต้องดู"; right = ""; }
+    const amt = x.amount != null ? "<b>" + fmt(x.amount) + "</b>" + (x.dt ? " · " + _slDtLabel(x.dt) : "") : '<b class="mu">' + (x.st === "notslip" ? "ไม่ใช่สลิป" : _esc(x.name || "รูป")) + "</b>";
+    return '<div class="sl-mr"><div class="m">' + amt + "<br>" + sub + "</div>" + right + "</div>";
+  }).join("") + "</div>";
+  const n = M.rows.filter(x => ["ready", "badrecv", "retry", "failed"].includes(x.st)).length;
+  if (!M.busy && M.rows.length) h += '<button class="sl-btn pri" onclick="_slManDone()">ใส่คิว ' + n + " ใบ</button>" +
+    '<div class="sl-pk-note" style="text-align:center">ใบที่ยังไม่เลือกลูกค้า เข้ากลุ่ม "ต้องดู" ให้เลือกทีหลังได้</div>';
+  return h + "</div>";
+}
+function _slDtLabel(dt) { const d = new Date(dt); return isNaN(d) ? "" : d.getDate() + " " + _BKRP_MN[d.getMonth()] + " " + _bkRepHHMM(d.getTime()); }
+// ปิดหน้าเพิ่มเอง: รูปที่ไม่ใช่สลิป/สลิปซ้ำ ปิดทิ้ง ไม่ค้างในคิว
+function _slManFinish() {
+  const U = _sl.ui; if (!U || !U.man) return;
+  U.man.rows.forEach(x => { if (x.id && (x.st === "notslip" || x.st === "dup")) _slClose(x.id, x.st === "dup" ? "สลิปซ้ำ (เพิ่มเอง)" : "ไม่ใช่สลิป (เพิ่มเอง)").catch(() => {}); });
+  U.man = null;
+}
+function _slManDone() { const U = _sl.ui; if (!U || (U.man && U.man.busy)) return; _slManFinish(); U.view = "list"; U.tab = "wait"; _slRender(); }
+
+/* ---------- ตั้งค่า ---------- */
+function _slViewSet() {
+  const S = _sl.set || {}, M = _sl.meta || {}, hl = _slHealth();
+  const back = '<button class="bkrp-x" onclick="_slGo(\'list\')">กลับ</button>';
+  const tg = (k, on, lb, sub) => '<div class="sl-sr"><span>' + lb + (sub ? '<br><small>' + sub + "</small>" : "") + '</span><button class="sl-tg' + (on ? " on" : "") + '" onclick="_slSetFlag(\'' + k + "'," + (!on) + ')" aria-label="' + lb + '"></button></div>';
+  let h = _slHead("ตั้งค่าสลิป", back) + '<div class="bkrp-body sl-body">';
+  h += '<div class="sl-stat' + (hl.warn ? " warn" : "") + '"><i></i><span>' + _esc(hl.txt) + "</span></div>";
+  h += '<div class="sl-card">' + tg("soundOn", S.soundOn !== false, "เสียงเมื่อสลิปเข้า", "ดังเฉพาะตอนเปิดแอปอยู่") +
+    tg("msgOn", S.msgOn !== false, "ส่งข้อความยืนยันให้ลูกค้า", "ส่งหลังกดจ่าย เฉพาะสลิปจาก OA · หักโควตาข้อความ OA") + "</div>";
+  const tpl = S.msgTpl || SL_TPL_DEF, ex = tpl.replace(/\{ยอด\}/g, "3,760");
+  h += '<div class="sl-sep">ข้อความที่ลูกค้าเห็นใน LINE</div><div class="sl-chat"><div class="sl-bub">' + _esc(ex) + "</div></div>";
+  h += '<div class="sl-card"><div class="sl-sr col"><span>ข้อความที่ใช้ <small>(พิมพ์ {ยอด} ตรงที่ให้ใส่ยอดเงิน)</small></span><textarea id="slTpl" rows="2" maxlength="300">' + _esc(tpl) + '</textarea><button class="sl-btn sec sm" onclick="_slSaveTpl()">บันทึกข้อความ</button></div></div>';
+  h += '<div class="sl-sep">แจ้งเตือนตอนปิดแอป (เครื่องนี้)</div><div class="sl-card"><div class="sl-sr col"><span id="slPushTxt">' + _esc(_slPushText()) + '</span><button class="sl-btn sec sm" onclick="_slPushOn()">เปิดแจ้งเตือนบนเครื่องนี้</button></div></div>';
+  const ns = M.nonSlip && M.nonSlip.ym === _slYmd(_slNow()).slice(0, 7) ? +M.nonSlip.n || 0 : 0;
+  const gb = (+M.r2Bytes || 0) / 1073741824, pct = Math.min(100, gb / 10 * 100);
+  h += '<div class="sl-card"><div class="sl-sr"><span>เก็บรูปสลิป</span><b>' + (+S.keepDays || SL_KEEP_DEF) + ' วัน</b></div>' +
+    '<div class="sl-sr"><span>รูปที่ไม่ใช่สลิป เดือนนี้</span><span class="nw">' + ns + " รูป · " + (ns * 0.5) + " โทเคน</span></div>" +
+    '<div class="sl-sr"><span>พื้นที่รูปสลิป</span><span class="nw">' + gb.toFixed(gb < 1 ? 2 : 1) + ' / 10 GB</span></div><div class="sl-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+    (gb > 8 ? '<div class="sl-pk-note wn">ใกล้เต็มพื้นที่ฟรี ลดวันเก็บรูปลง หรือเตรียมจ่ายค่าพื้นที่ส่วนเกิน</div>' : "") + "</div>";
+  h += '<div class="sl-pk-note">ลบรูปเก่าอัตโนมัติทุกคืน ข้อมูลตัวหนังสือเก็บตลอด · ตัวรับสลิป: ' + _esc(_slWorker().replace(/^https?:\/\//, "")) + "</div>";
+  return h + "</div>";
+}
+function _slSetFlag(k, on) { db.ref("slipq/settings/" + k).set(!!on).catch(() => _slToast("บันทึกไม่สำเร็จ", "error")); }
+function _slSaveTpl() {
+  const t = String((document.getElementById("slTpl") || {}).value || "").trim();
+  if (!t) { _slToast("ข้อความว่างไม่ได้", "warn"); return; }
+  db.ref("slipq/settings/msgTpl").set(t.slice(0, 300)).then(() => _slToast("บันทึกข้อความแล้ว", "success")).catch(() => _slToast("บันทึกไม่สำเร็จ", "error"));
+}
+function _slPushText() {
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined")
+      return "เครื่องนี้ยังเปิดแจ้งเตือนไม่ได้ · ไอโฟนต้องเปิดแอปจากไอคอนบนหน้าจอโฮม (iOS 16.4 ขึ้นไป)";
+    if (Notification.permission === "denied") return "เครื่องนี้ปิดการแจ้งเตือนของแอปไว้ · เปิดได้ที่ ตั้งค่า > การแจ้งเตือน";
+    let on = false; try { on = localStorage.getItem("slPushOn") === "1"; } catch (e) {}
+    return on && Notification.permission === "granted" ? "เปิดอยู่ · สลิปใหม่จะเด้งแม้ปิดแอป" : "ยังไม่เปิด";
+  } catch (e) { return "ยังไม่เปิด"; }
+}
+function _slB64ToU8(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function _slPushOn() {
+  const el = () => document.getElementById("slPushTxt"), say = t => { const e = el(); if (e) e.textContent = t; };
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined") { say(_slPushText()); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { say("ไม่ได้อนุญาตการแจ้งเตือน · เปิดได้ที่ ตั้งค่า > การแจ้งเตือน"); return; }
+    say("กำลังเปิด…");
+    const reg = await navigator.serviceWorker.ready;
+    const k = await fetch(_slWorker() + "/vapid").then(r => r.json());
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: _slB64ToU8(k.key) });
+    const r = await _slCall("/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: sub.toJSON(), who: _slWho() }) });
+    if (!r.ok) throw new Error("ตัวรับสลิปตอบ " + r.status);
+    try { localStorage.setItem("slPushOn", "1"); } catch (e) {}
+    say("เปิดอยู่ · สลิปใหม่จะเด้งแม้ปิดแอป");
+  } catch (e) { say("เปิดไม่สำเร็จ: " + ((e && e.message) || e)); }
+}
+window.slOpen = slOpen; window.slClose = slClose; window.slBoot = slBoot;
+
 function _esc(x) { return (typeof _htmlEsc === "function") ? _htmlEsc(x) : String(x == null ? "" : x); }
 
 // ═══ V5.73: เปิด/ปิดสิทธิ์ให้ลูกน้องกรอกตะกร้าของคนตัดคนนี้ ═══
@@ -15915,6 +17369,15 @@ function bkRenderMatrix(type) {
     pullBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>ดึงจากแอปขาย';
     pullBtn.onclick = () => bpOpen();
     _footRow.appendChild(pullBtn);
+    // V5.101: เทียบไลน์ (เจ้าของเท่านั้น)
+    if (typeof isOwner === "function" && isOwner()) {
+      const lineBtn = document.createElement("button");
+      lineBtn.className = "bk-line-btn";
+      lineBtn.id = "bkLineBtn";
+      lineBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>เทียบไลน์';
+      lineBtn.onclick = () => bkLiOpen();
+      _footRow.appendChild(lineBtn);
+    }
   }
   const addBtn = document.createElement("button");
   addBtn.className = "bk-add-btn";
@@ -28949,7 +30412,7 @@ window.bpOpen = bpOpen; window.bpClose = bpClose; window._bpLoad = _bpLoad; wind
 //   โควต้า: แอปขายเช็กทุก 3 นาทีเฉพาะตอนเปิดแอปอยู่ ถามแค่ "มีวันไหนเปลี่ยนไหม" ไม่เปลี่ยน = ไม่โหลดอะไร
 // ══════════════════════════════════════════════════════════════
 var _nf = { on: false, day: null, salesKey: null, data: null, mem: null, memAt: 0, map: null, lastAt: 0, mode: "q",
-            checking: false, lastCheck: 0, keys: { del: [], out: [], in: [] }, last: -1, open: false, busy: false, tm: 0,
+            checking: false, lastCheck: 0, keys: { del: [], out: [], in: [], slip: [] }, last: -1, open: false, busy: false, tm: 0,
             prev: {}, armed: false, armT: 0, okOnce: false, lastRing: 0, ac: null, out: null, live: null, liveKey: null };
 const NF_EVERY = 180000, NF_SEEN = "nf:seen";
 const NF_IC = {
@@ -28960,6 +30423,9 @@ const NF_IC = {
   in: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-1.6 8.4A2 2 0 0 1 16.4 20H7.6a2 2 0 0 1-2-1.6L4 10z"/><path d="M12 7.5V3M9.5 5L12 7.5 14.5 5"/></svg>'
 };
 const NF_CATS = [{ k: "del", t: "รายการจัดส่ง" }, { k: "out", t: "ตะกร้าออกไป" }, { k: "in", t: "ตะกร้าเก็บมา" }];
+// V5.102: สลิปโอนเงิน — ฟองบนสุด เห็นเฉพาะเจ้าของ
+NF_IC.slip = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>';
+function _nfCats() { return (typeof isOwner === "function" && isOwner()) ? [{ k: "slip", t: "สลิปโอนเงิน" }].concat(NF_CATS) : NF_CATS; }
 const NF_EASE = "cubic-bezier(.32,.72,0,1)";   // แบบ iOS: ออกตัวไว แล้วค่อยๆ เข้าที่
 function _nfRM() { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
 function _nfTodayKey() {
@@ -28976,6 +30442,7 @@ function _nfCounts() {
   const r = {}; const ins = {};
   _nfUnseen("in").forEach(k => { const p = k.split("|"); ins[p[0] + p[1] + p[2]] = 1; });   // นับเป็นรอบที่ส่งมา
   r.del = _nfUnseen("del").length; r.out = _nfUnseen("out").length; r.in = Object.keys(ins).length;
+  r.slip = (typeof isOwner === "function" && isOwner()) ? _nfUnseen("slip").length : 0;   // V5.102
   return r;
 }
 
@@ -29126,10 +30593,12 @@ function _nfEnsureDom() {
 function _nfPaint() {
   if (!_nf.on) return;
   _nfEnsureDom();
-  const t = document.getElementById("nfTrg"), c = _nfCounts(), sum = c.del + c.out + c.in, cnt = t.querySelector(".nf-cnt");
+  const t = document.getElementById("nfTrg"), c = _nfCounts(), sum = c.del + c.out + c.in + (c.slip || 0), cnt = t.querySelector(".nf-cnt");
   // V5.99: ของใหม่ = มีรายการที่เมื่อกี้ยังไม่เคยเห็น (นับเป็นรายการ ไม่ใช่แค่ตัวเลขเพิ่ม) → ร้องเสียงเตือน
   const cur = {}; let fresh = false;
-  NF_CATS.forEach(x => _nfUnseen(x.k).forEach(k => { const id = x.k + "#" + k; cur[id] = 1; if (!_nf.prev[id]) fresh = true; }));
+  // V5.102: ปิดเสียงสลิปในตั้งค่า = สลิปใหม่ไม่ร้อง (ตัวเลขยังขึ้น)
+  const _slMute = !!(typeof _sl !== "undefined" && _sl.set && _sl.set.soundOn === false);
+  _nfCats().forEach(x => _nfUnseen(x.k).forEach(k => { const id = x.k + "#" + k; cur[id] = 1; if (!_nf.prev[id] && !(_slMute && x.k === "slip")) fresh = true; }));
   _nf.prev = cur;
   if (fresh && _nf.armed) _nfChime();
   if (sum !== _nf.last) {
@@ -29214,13 +30683,13 @@ function _nfLive() {
 }
 function _nfFanHtml() {
   const c = _nfCounts();
-  return NF_CATS.map(x => '<div class="nf-it' + (c[x.k] ? "" : " nf-zero") + '" data-k="' + x.k + '"><div class="nf-bub nf-lg">' + NF_IC[x.k] +
+  return _nfCats().map(x => '<div class="nf-it' + (c[x.k] ? "" : " nf-zero") + '" data-k="' + x.k + '"><div class="nf-bub nf-lg">' + NF_IC[x.k] +
     (c[x.k] ? '<span class="nf-n">' + c[x.k] + '</span>' : '') + '</div><div class="nf-lb nf-lg"><span>' + x.t + '</span></div></div>').join("");
 }
 function _nfPlace(keep) {
   const t = document.getElementById("nfTrg"), fan = document.getElementById("nfFan");
   if (!t || !fan) return;
-  const tr = t.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2, R = 108, ANG = [238, 180, 122];
+  const tr = t.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2, n4 = fan.querySelectorAll(".nf-it").length > 3, R = n4 ? 130 : 108, ANG = n4 ? [227.6, 194.2, 165.8, 132.4] : [238, 180, 122];   // V5.102: 4 ฟอง เว้นแนวตั้งฟองละ 64px ไม่ทับกัน
   fan.querySelectorAll(".nf-it").forEach((it, i) => {
     if (keep && it === keep) return;
     const a = ANG[i] * Math.PI / 180, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
@@ -29268,6 +30737,7 @@ function _nfCloseLayer() { if (_nf.open) { _nfSetOpen(false); return true; } ret
 // ── ไปหน้านั้นแบบนุ่มนวล ──
 const _nfWait = ms => new Promise(r => setTimeout(r, ms));
 async function _nfPage(cat) {
+  if (cat === "slip") return;   // V5.102: หน้าสลิปเปิดทับหน้าไหนก็ได้
   const RM = _nfRM(), tab = cat === "del" ? "board" : "basket", today = _nf.day || _nfTodayKey();
   // V5.99: วันนี้ยังไม่ถูกเปิด → เปิดให้เงียบๆ (ทางเดียวกับ "ไปวันนี้แทน") ไม่งั้นแผ่นดึงจัดส่งเด้งเตือน "ยังไม่ได้เปิดวัน"
   if (cat === "del" && !(allDays && allDays[today]) && !(allClosed && allClosed[today])) { try { _createTodaySilent(); } catch (e) {} }
@@ -29344,13 +30814,14 @@ async function _nfGo(cat, it) {
     }
     // 2) เปลี่ยนหน้า (ถ้าต้อง)
     await _nfPage(cat);
-    if (cat !== "del" && !window._bkFromServer) {
+    if (cat !== "del" && cat !== "slip" && !window._bkFromServer) {
       try { _lzNeed("basket"); } catch (e) {}
       for (let i = 0; i < 40 && !window._bkFromServer; i++) await _nfWait(200);
     }
     // 3) เปิดแผ่น แล้วขยายออกจากฟอง
     let box = null;
-    if (cat === "del") { spOpen(); box = document.querySelector("#spModal .sp-sh"); }
+    if (cat === "slip") { slOpen(); box = document.querySelector("#slModal .bkrp-box"); }
+    else if (cat === "del") { spOpen(); box = document.querySelector("#spModal .sp-sh"); }
     else if (cat === "out") { bpOpen(); box = document.querySelector("#bpModal .sp-sh"); }
     else { bkRepOpen(); box = document.querySelector("#bkRepModal .bkrp-box"); }
     if (box) _nfReveal(box.parentElement, box, br);
@@ -29385,6 +30856,7 @@ function _nfStart() {
   _nfUnlockAudio();
   window.addEventListener("resize", () => { if (_nf.open) _nfSetOpen(false); });
   _nfRecalc();
+  try { slBoot(); } catch (e) { console.warn("[สลิป] เริ่มไม่ได้", e); }   // V5.102 (เจ้าของเท่านั้น)
 }
 window._nfStart = _nfStart; window._nfCheck = _nfCheck; window._nfRecalc = _nfRecalc;
 

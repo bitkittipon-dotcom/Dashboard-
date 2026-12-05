@@ -1,157 +1,108 @@
-/* ═══════════════════════════════════════════════════════════════
-   ทศพร ผลไม้ — Service Worker  (v2)
-   คู่กับ index.html · วางไว้โฟลเดอร์เดียวกับ index.html
+/* ทศพร · Service Worker (build 1153)
+ * ไฟล์นี้ต้องอยู่โฟลเดอร์เดียวกับ index.html บน GitHub
+ *
+ * หลักการ
+ *  1) หน้าแอป (index.html): ดึงจากเน็ตก่อนเสมอ → ได้เวอร์ชันล่าสุดทุกครั้งที่เน็ตปกติ
+ *     - เน็ตช้าเกิน 4 วิ หรือไม่มีเน็ต → เปิดจากสำเนาล่าสุดในเครื่องแทน (แล้วอัปเดตสำเนาเมื่อเน็ตกลับมา)
+ *  2) ไลบรารี/ฟอนต์จาก CDN (ชื่อไฟล์มีเลขเวอร์ชันตายตัว) → ใช้จากเครื่องก่อน ไม่ต้องโหลดซ้ำ
+ *  3) ข้อมูลคลาวด์ (Supabase) และทุกอย่างที่ไม่ใช่ GET → ไม่แตะเลย วิ่งตรงเหมือนเดิม
+ *  4) (build 1153) แจ้งเตือนสลิปใหม่ตอนปิดแอป: รับ push จากตัวรับสลิป แล้วแตะแจ้งเตือนเปิดหน้าสลิป
+ */
+const VER = 'v1153';
+const PAGE_CACHE = 'tsp-page';          // สำเนาหน้าแอป (ใบเดียว ทับของเก่าเสมอ)
+const LIB_CACHE = 'tsp-lib-' + VER;     // ไลบรารี CDN
+const PAGE_TIMEOUT_MS = 4000;
+const LIB_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com'];
 
-   หลักการ:
-     · ตัวแอป (index.html) → เสิร์ฟจากเครื่องทันที ไม่รอเน็ต
-       แล้วไปดึงตัวใหม่มาเก็บทับเบื้องหลัง (stale-while-revalidate)
-       เปิดครั้งถัดไปได้ตัวใหม่ · ระบบเช็คเวอร์ชันในแอปจะเตือนให้รีเฟรชเอง
-     · Firebase SDK → เก็บล่วงหน้าตั้งแต่ติดตั้ง
-       เพราะถ้า 3 ไฟล์นี้โหลดไม่ได้ แอปจะขึ้นจอ "โหลด Firebase ไม่ได้" แล้วจบเลย
-       เก็บแต่ index.html อย่างเดียวจึงไม่พอ ออฟไลน์ก็ยังเปิดไม่ได้อยู่ดี
-     · ไฟล์ CDN อื่น (Chart.js, html2canvas, ฟอนต์) → เก็บตอนใช้จริง
-     · ข้อมูลสด (Firebase RTDB / Auth / api.anthropic.com) → ไม่แตะเลย
-   ═══════════════════════════════════════════════════════════════ */
+self.addEventListener('install', () => { self.skipWaiting(); });
 
-const SW_VERSION  = "v2";
-const SHELL_CACHE = `tospon-shell-${SW_VERSION}`;   // ตัวแอป
-const ASSET_CACHE = `tospon-asset-${SW_VERSION}`;   // ไฟล์ CDN
-
-/* เก็บล่วงหน้าตอนติดตั้ง — เฉพาะ Firebase SDK (ไม่กี่ร้อย KB)
-   ไม่เก็บ index.html ตอนนี้ (ใหญ่ 1 MB) — ปล่อยให้เก็บตอนเปิดจริงครั้งแรก */
-const PRECACHE = [
-  "https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js",
-  "https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js",
-];
-
-/* โดเมนที่เก็บไว้ในเครื่องได้ — ทุก URL ล็อกเลขเวอร์ชันไว้แล้ว ไม่เปลี่ยนกลางทาง */
-const ASSET_HOSTS = [
-  "www.gstatic.com",        // firebasejs 9.23.0
-  "cdnjs.cloudflare.com",   // Chart.js 4.4.1, html2canvas 1.4.1
-  "fonts.googleapis.com",   // ไฟล์ CSS ของฟอนต์
-  "fonts.gstatic.com",      // ตัวฟอนต์
-];
-
-/* ห้ามแตะเด็ดขาด — เป็นข้อมูลสด ถ้าเก็บไว้จะได้ยอดเงินเก่า
-   (RTDB ส่วนใหญ่คุยผ่าน WebSocket ซึ่ง SW ดักไม่ได้อยู่แล้ว
-    แต่บางเครือข่ายมันถอยไปใช้ long-polling ที่ดักได้ — กันไว้ให้ครบ) */
-const NEVER_TOUCH = [
-  "firebasedatabase.app",
-  "firebaseio.com",
-  "identitytoolkit",
-  "securetoken",
-  "api.anthropic.com",
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    try {
-      const c = await caches.open(ASSET_CACHE);
-      // ทีละไฟล์ ไม่ใช่ addAll — ถ้าตัวใดตัวหนึ่งพลาด ตัวอื่นยังเก็บได้
-      await Promise.all(PRECACHE.map(async u => {
-        try {
-          const res = await fetch(u, { mode: "no-cors" });
-          if (res && (res.ok || res.type === "opaque")) await c.put(u, res.clone());
-        } catch (e) { /* เน็ตไม่ดีตอนนี้ — เดี๋ยวเก็บตอนใช้จริง */ }
-      }));
-    } catch (e) { /* เก็บไม่ได้ก็ไม่เป็นไร ห้ามทำให้ install ล้ม */ }
-    await self.skipWaiting();
-  })());
-});
-
-self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    const keep = [SHELL_CACHE, ASSET_CACHE];
-    const names = await caches.keys();
-    await Promise.all(names.map(n => keep.includes(n) ? null : caches.delete(n)));
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith('tsp-lib-') && k !== LIB_CACHE).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
 
-/* __swReset() ในแอปส่งข้อความ "clearShell" มาที่นี่
-   ล้าง cache อย่างเดียว ไม่ถอน SW ออก — รีเฟรชรอบหน้าจะไปเอาของใหม่จากเน็ตตรงๆ
-   แล้ว SW ก็ยังทำงานเก็บของให้ต่อเหมือนเดิม */
-self.addEventListener("message", event => {
-  if (event.data !== "clearShell") return;
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names.map(n => caches.delete(n)));
+function pageKey(url) { const u = new URL(url); u.search = ''; u.hash = ''; return u.href; }
+
+async function fromNetworkPage(req) {
+  const res = await fetch(req, { cache: 'no-store' });
+  if (res && res.ok && res.type === 'basic') {
+    const c = await caches.open(PAGE_CACHE);
+    await c.put(pageKey(req.url), res.clone());
+  }
+  return res;
+}
+
+async function cachedPage(req) {
+  const c = await caches.open(PAGE_CACHE);
+  return (await c.match(pageKey(req.url))) || (await c.match(new URL('./', self.registration.scope).href))
+      || (await c.match(new URL('./index.html', self.registration.scope).href)) || null;
+}
+
+async function handlePage(e) {
+  const net = fromNetworkPage(e.request);
+  e.waitUntil(net.then(() => {}, () => {}));          // เน็ตตอบช้า → ให้โหลดต่อเบื้องหลังเพื่ออัปเดตสำเนา
+  const timeout = new Promise(r => setTimeout(() => r('timeout'), PAGE_TIMEOUT_MS));
+  try {
+    const first = await Promise.race([net, timeout]);
+    if (first !== 'timeout') return first;              // เน็ตตอบทัน (รวมกรณีเซิร์ฟเวอร์ตอบ error) → ใช้ของจากเน็ต
+    const c = await cachedPage(e.request);
+    return c || await net;                              // ยังไม่มีสำเนา → รอเน็ตต่อ
+  } catch (err) {
+    const c = await cachedPage(e.request);              // ไม่มีเน็ต
+    if (c) return c;
+    throw err;
+  }
+}
+
+async function handleLib(req) {
+  const c = await caches.open(LIB_CACHE);
+  const hit = await c.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()).catch(() => {});
+  return res;
+}
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (req.mode === 'navigate' && url.origin === self.location.origin) { e.respondWith(handlePage(e)); return; }
+  if (LIB_HOSTS.includes(url.hostname)) { e.respondWith(handleLib(req)); return; }
+  // อย่างอื่น (Supabase, รูป, API) → ปล่อยผ่าน ไม่แคช
+});
+
+/* ---- แจ้งเตือนสลิปใหม่ (build 1153) ---- */
+self.addEventListener('push', (e) => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { body: e.data ? e.data.text() : '' }; }
+  const title = m.title || 'สลิปใหม่';
+  e.waitUntil((async () => {
+    await self.registration.showNotification(title, {
+      body: m.body || 'มีสลิปโอนเงินเข้ามา',
+      tag: m.tag || 'slip',
+      data: { url: new URL('./?slip=1', self.registration.scope).href }
+    });
+    // แอปเปิดอยู่ → บอกให้ดังเสียงและอัปเดตตัวเลข
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    list.forEach(c => c.postMessage({ type: 'slip-push', msg: m }));
   })());
 });
 
-const isAsset = url => ASSET_HOSTS.includes(url.hostname);
-const isForbidden = url => NEVER_TOUCH.some(k => url.href.includes(k));
-
-self.addEventListener("fetch", event => {
-  const req = event.request;
-
-  // แตะเฉพาะ GET — POST/PUT ต้องผ่านตรงๆ
-  if (req.method !== "GET") return;
-
-  let url;
-  try { url = new URL(req.url); } catch (e) { return; }
-  if (url.protocol !== "http:" && url.protocol !== "https:") return;
-  if (isForbidden(url)) return;
-
-  const sameOrigin = url.origin === self.location.origin;
-
-  // ── ตัวแอปและไฟล์ในโฟลเดอร์เดียวกัน: เสิร์ฟของเก่าทันที + ดึงใหม่เบื้องหลัง ──
-  if (sameOrigin) {
-    event.respondWith((async () => {
-      const cache = await caches.open(SHELL_CACHE);
-      const cached = await cache.match(req, { ignoreSearch: true });
-
-      // ดึงตัวใหม่มาเก็บทับ — .catch กันไม่ให้ reject หลุดออกไป
-      const fresh = fetch(req).then(res => {
-        if (res && res.ok && res.type === "basic") {
-          cache.put(req, res.clone()).catch(() => {});
-        }
-        return res;
-      }).catch(() => null);
-
-      if (cached) {
-        event.waitUntil(fresh);   // ให้ SW อยู่ต่อจนดึงเสร็จ
-        return cached;            // เสิร์ฟจากเครื่องทันที ไม่รอเน็ต
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || new URL('./?slip=1', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of list) {
+      if (new URL(c.url).origin === self.location.origin) {
+        c.postMessage({ type: 'slip-open' });
+        return c.focus();
       }
-
-      const res = await fresh;
-      if (res) return res;
-
-      // ไม่มีทั้งเน็ตทั้งของเก่า
-      if (req.mode === "navigate") {
-        return new Response(
-          "<meta charset='utf-8'><div style='padding:40px;text-align:center;font-family:sans-serif'>" +
-          "<h3>เปิดแอปไม่ได้</h3><p>ยังไม่เคยเปิดตอนมีเน็ต จึงไม่มีตัวแอปเก็บไว้ในเครื่อง</p></div>",
-          { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
-        );
-      }
-      return Response.error();
-    })());
-    return;
-  }
-
-  // ── ไฟล์ CDN: ของที่เก็บไว้ก่อน ──
-  if (isAsset(url)) {
-    event.respondWith((async () => {
-      const hit = await caches.match(req, { ignoreVary: true });
-      if (hit) return hit;
-      try {
-        const res = await fetch(req);
-        // opaque (status 0) เก็บได้ ใช้ซ้ำได้ปกติ — สคริปต์ CDN เป็นแบบนี้
-        if (res && (res.ok || res.type === "opaque")) {
-          const c = await caches.open(ASSET_CACHE);
-          c.put(req, res.clone()).catch(() => {});
-        }
-        return res;
-      } catch (e) {
-        const alt = await caches.match(req.url.split("?")[0], { ignoreVary: true });
-        if (alt) return alt;
-        throw e;
-      }
-    })());
-    return;
-  }
-
-  // นอกเหนือจากนี้ ไม่ respondWith = ปล่อยผ่านตามปกติ
+    }
+    return self.clients.openWindow(target);
+  })());
 });
