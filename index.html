@@ -387,13 +387,6 @@ input:focus, textarea:focus, select:focus {
 }
 @keyframes hamDot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
 
-/* ═══ EDGE SWIPE HANDLE (left edge) — works on all pages ═══ */
-/* V5.55: ย้ายมาขอบขวา — ขอบซ้ายเป็นท่าย้อนกลับของ iOS/Android แย่งกันไม่ได้ */
-.edge-swipe-zone { position: fixed; right: 0; top: 0; bottom: 60px; width: 22px; z-index: 250; touch-action: pan-y; }
-.edge-handle { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 251; width: 4px; height: 48px; background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%); border-radius: 5px 0 0 5px; opacity: 0.4; pointer-events: none; transition: opacity .3s, width .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, transform .3s cubic-bezier(.34,1.56,.64,1); box-shadow: 0 2px 8px rgba(245,158,11,0.25); animation: handleBreath 3.5s ease-in-out infinite; }
-@keyframes handleBreath { 0%,100% { transform: translateY(-50%) scaleY(1); opacity: 0.4; } 50% { transform: translateY(-50%) scaleY(1.1); opacity: 0.7; } }
-.edge-handle.active { opacity: 1; width: 6px; box-shadow: 0 4px 16px rgba(245,158,11,0.6); animation: none; }
-.edge-handle.hidden { opacity: 0 !important; pointer-events: none; }
 /* ═══ V5.97: ปุ่มแจ้งของใหม่ (แบบ ข1 กระจกใส · พัดโค้ง) ═══
    ชั้น 1 พื้นโปร่งมาก + เบลอนิด + ดันสีด้านหลัง · ชั้น 2 แสงสะท้อนมุมบน · ชั้น 3 ขอบแก้วไล่แสง
    ขยับด้วย transform/opacity เป็นหลัก (ลื่นบน iPhone) */
@@ -439,14 +432,6 @@ body.nf-open .nf-it { opacity: 1; pointer-events: auto; }
 .nf-ghost { position: fixed; z-index: 9600; border-radius: 50%; pointer-events: none; }
 .nf-ghost svg { width: 24px; height: 24px; position: relative; z-index: 1; }
 
-/* hide handle on board page (has explicit hamburger btn) */
-body.tab-board .edge-handle { opacity: 0.18 !important; }
-body.tab-board .edge-handle.active { opacity: 1 !important; }
-
-/* Hint pulse for first-time users */
-.edge-hint-bubble { position: fixed; right: 14px; top: 50%; transform: translate(0, -50%) scale(0.6); background: #18181B; color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 600; box-shadow: 0 6px 24px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transition: all .4s cubic-bezier(.34,1.56,.64,1); z-index: 252; white-space: nowrap; }
-.edge-hint-bubble::before { content: ""; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-left-color: #18181B; }
-.edge-hint-bubble.show { opacity: 1; transform: translate(-8px, -50%) scale(1); }
 
 /* ═══ NAV BOTTOM SHEET ═══ */
 .nav-sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0); backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px); z-index: 700; pointer-events: none; transition: background .3s, backdrop-filter .3s; }
@@ -4495,11 +4480,6 @@ tr:last-child td { border-bottom: none; }
   </div>
 </div>
 
-<!-- ═══ EDGE SWIPE HANDLE ═══ -->
-<div class="edge-swipe-zone" id="edgeSwipeZone"></div>
-<div class="edge-handle" id="edgeHandle"></div>
-<div class="edge-hint-bubble" id="edgeHintBubble">ปัดจากขอบเพื่อเปิดเมนู →</div>
-
 <!-- ═══ NAV BOTTOM SHEET ═══ -->
 <div class="nav-sheet-overlay" id="navSheetOverlay" onclick="closeNavSheet()"></div>
 <div class="nav-sheet" id="navSheet">
@@ -6262,8 +6242,8 @@ input[name="cust-name-no-fill"]:-webkit-autofill {
 <!-- Chart.js + html2canvas: lazy-loaded on demand (saves ~410 KB on first paint) -->
 <script>
 // ═══ V4.38 (B.4): APP_VERSION — single source of truth ═══
-window.APP_VERSION = "V5.102";
-window.APP_VERSION_STRING = "V5.102"; // alias for compatibility
+window.APP_VERSION = "V5.103";
+window.APP_VERSION_STRING = "V5.103"; // alias for compatibility
 
 // ═══════════════════════════════════════════════════════════════════
 // V5.49: ดักคำเตือน "ไม่มี index" ของ Firebase
@@ -24794,7 +24774,7 @@ function _dayHudShow(dayKey) {
     tTime=Date.now(); locked=false; lockAxis="";
     // V4.9: ถ้าเริ่มสัมผัสใน day-tabs strip (.day-tabs-row2 / .day-tab / .add-day-btn)
     //       → skip swipe-change-day เพราะ user แค่ scroll horizontal เพื่อดูวันที่ ไม่ใช่จะเปลี่ยนวัน
-    skipSwipe = false;
+    skipSwipe = tx >= window.innerWidth - 24;   // V5.103: เริ่มจากขอบขวา = ท่าเรียกปุ่มฟอง ไม่ใช่เปลี่ยนวัน
     const t = e.target;
     if (t && typeof t.closest === "function") {
       if (t.closest(".day-tabs-row2") || t.closest(".day-tabs-row1") || t.closest(".day-tab") || t.closest(".add-day-btn")) {
@@ -30607,7 +30587,21 @@ function _nfPaint() {
     _nf.last = sum;
   }
   t.setAttribute("aria-label", "ของใหม่ " + sum + " รายการ");
-  if (!_nf.open && !_nf.busy) t.classList.toggle("nf-none", !sum);
+  if (!_nf.open && !_nf.busy) t.classList.toggle("nf-none", !sum && !(_nf.peekUntil > Date.now()));   // V5.103: เพิ่งปัดเรียก = ยังไม่ซ่อน
+}
+// V5.103: ปัดจากขอบขวา → ปุ่มฟองโผล่ 6 วินาที (มีของใหม่อยู่แล้ว = ปุ่มโผล่อยู่แล้ว ไม่ต้องทำอะไร)
+function _nfPeek() {
+  if (!_nf.on || _nf.busy || _nf.open) return;
+  _nfEnsureDom();
+  const t = document.getElementById("nfTrg"); if (!t || !t.classList.contains("nf-none")) return;
+  _nf.peekUntil = Date.now() + 6000;
+  t.classList.remove("nf-none");
+  try { hap(8); } catch (e) {}
+  clearTimeout(_nf.peekT); _nf.peekT = setTimeout(_nfPeekEnd, 6000);
+}
+function _nfPeekEnd() {
+  if (_nf.open || _nf.busy) { _nf.peekT = setTimeout(_nfPeekEnd, 1500); return; }   // กำลังเปิดพัด/เปลี่ยนหน้า → รอให้เสร็จก่อนค่อยซ่อน
+  _nf.peekUntil = 0; _nfPaint();
 }
 // ── เสียงเตือน "หยดน้ำ" (V5.99) · สร้างสดจากเครื่อง ไม่ใช้ไฟล์/เน็ต ──
 //   ดังเต็มที่ ใช้ตัวจำกัดเสียงกันแตกพร่า · ดังเฉพาะตอนเปิดแอปค้างหน้าจอ (iOS ไม่ให้เว็บส่งเสียงตอนล็อกจอ)
@@ -30803,6 +30797,7 @@ async function _nfGo(cat, it) {
       const lb = it.querySelector(".nf-lb"); if (lb) lb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" });
     }
     _nfSetOpen(false, it);
+    _nf.peekUntil = 0;   // V5.103
     if (t) t.classList.add("nf-none");
     // ฟองเงา (อยู่บนสุด) ไว้เชื่อมฟองกับแผ่น
     if (br && !RM) {
@@ -31370,9 +31365,6 @@ function openNavSheet() {
   sh.classList.add("open");
   SX.sheetOpen();
   hap(10);
-  // hide edge handle while open
-  const eh = document.getElementById("edgeHandle");
-  if (eh) eh.classList.add("hidden");
 }
 
 function closeNavSheet() {
@@ -31384,8 +31376,6 @@ function closeNavSheet() {
   // reset any drag transform
   sh.style.transform = "";
   SX.sheetClose();
-  const eh = document.getElementById("edgeHandle");
-  if (eh) eh.classList.remove("hidden");
 }
 
 function navSheetSyncActive() {
@@ -31469,90 +31459,29 @@ function navSheetSwitch(tab) {
   window.addEventListener("mouseup", onUp);
 })();
 
-// ── Edge Swipe (left edge → open sheet) ────────────────────────
-(function bindEdgeSwipe(){
-  const zone = document.getElementById("edgeSwipeZone");
-  const handle = document.getElementById("edgeHandle");
-  if (!zone) return;
-  let startX = 0, startY = 0, dx = 0, dy = 0, tracking = false;
-  const TRIGGER = 38; // pixels needed to open
-
-  function onStart(e){
-    const t = e.touches ? e.touches[0] : e;
-    startX = t.clientX; startY = t.clientY; dx = 0; dy = 0;
-    tracking = true;
-    if (handle) handle.classList.add("active");
-  }
-  function onMove(e){
-    if (!tracking) return;
-    const t = e.touches ? e.touches[0] : e;
-    // V5.55: โซนอยู่ขอบขวา นิ้วจึงลากเข้าหาซ้าย — กลับเครื่องหมายให้ dx เป็นบวกเหมือนเดิม
-    dx = startX - t.clientX;
-    dy = Math.abs(t.clientY - startY);
-    // ที่จับยืดตามนิ้ว (ไปทางซ้าย)
-    if (handle && dx > 0) {
-      const scale = 1 + Math.min(dx / 80, 0.6);
-      handle.style.transform = `translate(${-Math.min(dx*0.4, 24)}px, -50%) scaleX(${scale})`;
-    }
-  }
-  function onEnd(){
-    if (!tracking) return;
-    tracking = false;
-    if (handle) {
-      handle.classList.remove("active");
-      handle.style.transform = "";
-    }
-    // V5.59: จำไว้ว่าเพิ่งปัดไป เพื่อกัน click ของที่จับยิงซ้ำตามมา
-    if (dx > 6) window._edgeSwipedAt = Date.now();
-    if (dx > TRIGGER && dy < 60) {
-      openNavSheet();
-    }
-    dx = 0; dy = 0;
-  }
-  zone.addEventListener("touchstart", onStart, { passive: true });
-  zone.addEventListener("touchmove",  onMove,  { passive: true });
-  zone.addEventListener("touchend",   onEnd);
-  zone.addEventListener("mousedown",  onStart);
-  zone.addEventListener("mousemove",  onMove);
-  window.addEventListener("mouseup",  onEnd);
-
-  // ═══ V5.59: ที่จับสีส้มต้องรับการปัดด้วย ═══
-  // มันตั้ง pointer-events:auto ทับ CSS ไว้ (เพื่อให้แตะแล้วเปิดเมนูได้)
-  // แต่เดิมมีแค่ตัวจัดการ click — นิ้วที่เริ่มปัดตรงที่จับจึงไม่ถึงโซนปัดเลย
-  // วัดจริงบนจอ 844: ที่จับกินช่วง y 396–448 ซึ่งเป็นตรงที่นิ้วโป้งวางพอดี
-  //                  ปัดตรงนั้น 5 จุดจาก 14 จุดที่ทดสอบ ไม่มีอะไรเกิดขึ้นเลย
-  // ตอนนี้ผูกชุดเดียวกันเข้ากับที่จับ แล้วกัน click ซ้ำหลังปัด
-  if (handle) {
-    handle.style.pointerEvents = "auto";
-    handle.style.cursor = "pointer";
-    handle.addEventListener("touchstart", onStart, { passive: true });
-    handle.addEventListener("touchmove",  onMove,  { passive: true });
-    handle.addEventListener("touchend",   onEnd);
-    handle.addEventListener("mousedown",  onStart);
-    handle.addEventListener("mousemove",  onMove);
-    // แตะเฉยๆ (ไม่ได้ลาก) ยังเปิดเมนูได้เหมือนเดิม
-    // แต่ถ้าเพิ่งปัดไป อย่าเปิดซ้ำ ไม่งั้นเมนูจะเปิดแล้วปิดทันที
-    handle.addEventListener("click", function () {
-      if (Date.now() - (window._edgeSwipedAt || 0) < 600) return;
-      openNavSheet();
-    });
-  }
-})();
-
-// ── First-time hint bubble ─────────────────────────────────────
-(function showFirstHint(){
-  try {
-    if (localStorage.getItem("v55_edge_hint_right")) return;
-    setTimeout(() => {
-      const b = document.getElementById("edgeHintBubble");
-      if (!b) return;
-      b.classList.add("show");
-      setTimeout(() => {
-        b.classList.remove("show");
-        localStorage.setItem("v55_edge_hint_right", "1");
-      }, 3800);
-    }, 1500);
-  } catch(e){}
+// ═══ V5.103: ปัดจากขอบขวา → เรียกปุ่มฟองแจ้งเตือนขึ้นมา ═══
+//   เดิมปุ่มจะโผล่เองเฉพาะตอนมีรายการใหม่ ไม่มีรายการ = ไม่มีทางเปิดหน้าสลิป/ดูฟองเลย
+//   ตอนนี้ปัดนิ้วจากขอบขวาสุดเข้ามา ปุ่มลอยออกมา 6 วินาทีแล้วหายเอง (แตะแล้วค้างจนกว่าจะปิดพัด)
+//   ไม่ใช้แผ่นโปร่งทับขอบจอ → ไม่บังปุ่มข้างใต้ · ลบท่าปัดขอบขวาเปิดเมนูของเดิมแล้ว (เมนูเปิดจากปุ่มสามขีดเหมือนเดิม)
+(function bindNfEdgePeek(){
+  const EDGE = 24, TRIGGER = 38, MAXDY = 60;
+  let sx = 0, sy = 0, on = false, done = false;
+  const inEdge = x => x >= window.innerWidth - EDGE;
+  const start = (x, y) => { if (!inEdge(x)) { on = false; return; } sx = x; sy = y; on = true; done = false; };
+  const move = (x, y) => {
+    if (!on || done) return;
+    const dx = sx - x, dy = Math.abs(y - sy);
+    if (dy > MAXDY) { on = false; return; }
+    if (dx > TRIGGER) { done = true; try { _nfPeek(); } catch (e) {} }
+  };
+  document.addEventListener("touchstart", e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); else on = false; }, { passive: true });
+  document.addEventListener("touchmove", e => { if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  document.addEventListener("touchend", () => { on = false; }, { passive: true });
+  document.addEventListener("touchcancel", () => { on = false; }, { passive: true });
+  // เมาส์ (คอม): ลากจากขอบขวา
+  document.addEventListener("mousedown", e => start(e.clientX, e.clientY));
+  document.addEventListener("mousemove", e => { if (e.buttons) move(e.clientX, e.clientY); });
+  document.addEventListener("mouseup", () => { on = false; });
 })();
 
 // ── Keyboard shortcuts ─────────────────────────────────────────
