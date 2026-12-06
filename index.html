@@ -6284,8 +6284,8 @@ input[name="cust-name-no-fill"]:-webkit-autofill {
 <!-- Chart.js + html2canvas: lazy-loaded on demand (saves ~410 KB on first paint) -->
 <script>
 // ═══ V4.38 (B.4): APP_VERSION — single source of truth ═══
-window.APP_VERSION = "V5.107";
-window.APP_VERSION_STRING = "V5.107"; // alias for compatibility
+window.APP_VERSION = "V5.108";
+window.APP_VERSION_STRING = "V5.108"; // alias for compatibility
 
 // ═══════════════════════════════════════════════════════════════════
 // V5.49: ดักคำเตือน "ไม่มี index" ของ Firebase
@@ -16298,8 +16298,11 @@ function _slMemo(it) { const o = _slOcr(it); return o && o.memo ? String(o.memo)
 // รูปที่ AI ดูแล้วไม่ใช่สลิป (ไม่มียอด) และเจ้าของยังไม่ได้ใส่ยอดเอง → กลุ่ม "รูปอื่นๆ" ไม่นับในตัวเลขรอ
 // V5.107 · ผลตรวจที่ "ไม่มีข้อมูลสลิปเลย" (ไม่มียอด ไม่มีเลขอ้างอิง ไม่มีผู้โอน) เช่น รูปบิล/แคปแชทที่มี QR รับเงินของร้าน
 //   Slip2Go ตอบรหัสผู้รับไม่ตรงมาโดยไม่มีข้อมูล → ไม่ใช่การโอนจริง ห้ามขึ้นป้ายแดง "ไม่ใช่บัญชีร้าน"
-function _slNoData(it) { const v = (it && it.v) || {}; return (v.st === "ready" || v.st === "badrecv") && v.amount == null && !v.ref && !v.sName; }   // สลิปซ้ำไม่นับ: ป้าย "ห้ามจ่ายซ้ำ" ปลอดภัยกว่าเสมอ
-function _slOther(it) { const v = (it && it.v) || {}, o = _slOcr(it); if (_slMan(it)) return false; if (_slNoData(it)) return !(o && o.a != null); return v.st === "notslip" && !!o && o.slip === false && o.a == null; }
+function _slNoData(it) { const v = (it && it.v) || {}; return (v.st === "ready" || v.st === "badrecv" || v.st === "dup") && v.amount == null && !v.ref && !v.sName; }
+// V5.108 · "ซ้ำ" ที่ไม่มีข้อมูลเลย = QR รับเงินของร้านบนรูปบิล (เหมือนกันทุกบิล) → ใบแรกไม่ซ้ำ ใบต่อๆ ไป Slip2Go ตอบว่าซ้ำ · ไม่ใช่สลิปซ้ำจริง
+//   จ่ายไม่ได้ (ไม่มีกล่องใส่ยอดเอง) จึงไม่มีทางจ่ายซ้ำ · สลิปซ้ำจริงที่มียอด/เลขอ้างอิง ยังขึ้น "สลิปซ้ำ" สีแดงเหมือนเดิม
+function _slNoDup(it) { return !!it && !!it.v && it.v.st === "dup" && _slNoData(it); }
+function _slOther(it) { const v = (it && it.v) || {}, o = _slOcr(it); if (_slMan(it)) return false; if (_slNoDup(it)) return true; if (_slNoData(it)) return !(o && o.a != null); return v.st === "notslip" && !!o && o.slip === false && o.a == null; }
 const _SL_TM = { "ม.ค.": 1, "ก.พ.": 2, "มี.ค.": 3, "เม.ย.": 4, "พ.ค.": 5, "มิ.ย.": 6, "ก.ค.": 7, "ส.ค.": 8, "ก.ย.": 9, "ต.ค.": 10, "พ.ย.": 11, "ธ.ค.": 12 };
 // วันที่บนสลิปที่อ่านได้ → เวลา (ms) · อ่านไม่ออก = null
 function _slOcrDate(o) {
@@ -16889,7 +16892,7 @@ function _slViewSheet() {
   const meta = [];
   if (v.sName) meta.push(["ผู้โอน", _esc(v.sName) + (v.sAcc ? ' <span class="mu">' + _esc(v.sAcc) + "</span>" : "")]);
   if (v.lname) meta.push(["ชื่อ LINE", _esc(v.lname)]);
-  if (_slNoData(it)) meta.push(["ผลตรวจ", '<span class="mu">ไม่พบข้อมูลสลิปในรูปนี้ (ไม่มียอด ไม่มีเลขอ้างอิง)</span>']);
+  if (_slNoData(it)) meta.push(["ผลตรวจ", '<span class="mu">ไม่พบข้อมูลสลิปในรูปนี้ (ไม่มียอด ไม่มีเลขอ้างอิง)' + (_slNoDup(it) ? " · QR ซ้ำกับรูปที่เคยตรวจ" : "") + "</span>"]);
   else if (v.st === "ready" || v.st === "badrecv" || v.st === "dup") meta.push(["เข้าบัญชี", v.rOk ? '<span class="ok">บัญชีร้าน · ตรวจแล้ว ของจริง</span>' : '<span class="bd">ไม่ใช่บัญชีร้าน' + (v.rName ? " (" + _esc(v.rName) + ")" : "") + "</span>"]);
   if (v.ref) meta.push(["เลขอ้างอิง", '<span class="sl-mono">' + _esc(v.ref) + "</span>"]);
   if (v.note) meta.push(["ข้อความ", '"' + _esc(v.note) + '"']);
@@ -16906,7 +16909,7 @@ function _slViewSheet() {
   if (s && v.msg) meta.push(["ข้อความถึงลูกค้า", v.msg.ok ? '<span class="ok">ส่งแล้ว ' + _bkRepHHMM(v.msg.at) + "</span>" : '<span class="wn">ส่งไม่สำเร็จ</span>']);
   if (s && (s.state === "skip" || s.state === "closed")) meta.push([s.state === "skip" ? "ข้าม" : "ปิด", _esc(s.reason || s.why || "") + " · " + _esc(s.by || "") + " " + _bkRepHHMM(s.at)]);
   h += '<div class="sl-meta">' + meta.map(x => "<span>" + x[0] + "</span><span>" + x[1] + "</span>").join("") + "</div>";
-  if (!s && (v.st === "notslip" || v.st === "failed" || _slNoData(it)) && !man) h += _slNoQrBox(id, it);
+  if (!s && (v.st === "notslip" || v.st === "failed" || (_slNoData(it) && !_slNoDup(it))) && !man) h += _slNoQrBox(id, it);
   const o = [];
   if (!s) {
     const cust = st && st.cust;
@@ -17065,7 +17068,7 @@ function _slSttHtml(it, st) {
   else if (k === "skip") { t = s.state === "skip" ? "ข้ามแล้ว" : "ปิดแล้ว"; sub = _esc(s.reason || s.why || ""); }
   else if (k === "wait") { c = "yl"; sub = "ระบบกำลังตรวจกับธนาคาร ลองใหม่เองทุก 5 นาที"; }
   else if (k === "dup") { c = "rd"; sub = "เลขอ้างอิงนี้เคยเข้ามาแล้ว ห้ามจ่ายซ้ำ"; }
-  else if (k === "noqr" && _slNoData(it)) { t = "ไม่พบข้อมูลสลิป"; sub = "ตรวจแล้วรูปนี้ไม่มียอด/เลขอ้างอิง เช่น รูปบิลหรือแคปแชท · ถ้าเป็นสลิปจริง ใส่ข้อมูลด้านล่าง"; }
+  else if (k === "noqr" && _slNoData(it)) { t = "ไม่พบข้อมูลสลิป"; sub = _slNoDup(it) ? "ไม่ใช่สลิปโอนเงิน · น่าจะเป็นรูปบิลของร้าน (QR รับเงินเหมือนกันทุกบิล ระบบจึงว่าซ้ำ) · ข้ามได้เลย" : "ตรวจแล้วรูปนี้ไม่มียอด/เลขอ้างอิง เช่น รูปบิลหรือแคปแชท · ถ้าเป็นสลิปจริง ใส่ข้อมูลด้านล่าง"; }
   else if (k === "noqr") { sub = "ยังไม่รู้ว่าเป็นสลิปหรือรูปอื่น · ถ้าเป็นสลิป ใส่ข้อมูลด้านล่าง"; }
   else if (k === "bad") { c = "rd"; t = v.st === "badrecv" ? "บัญชีผู้รับไม่ตรง" : "ตรวจไม่สำเร็จ"; sub = v.st === "badrecv" ? "ธนาคารยืนยันว่าโอนจริง แต่ไม่ได้เข้าบัญชีร้าน" : "ดูรูปแล้วจัดการเอง"; }
   else {
