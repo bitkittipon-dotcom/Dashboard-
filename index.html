@@ -2378,6 +2378,21 @@ tr:last-child td { border-bottom: none; }
 .sl-sr.col { flex-direction: column; align-items: stretch; }
 .sl-sr textarea { width: 100%; box-sizing: border-box; border: 1px solid #D9D9DE; border-radius: 10px; padding: 8px 10px; font-family: inherit; font-size: 16px; resize: vertical; }
 .sl-sr .nw { white-space: nowrap; }
+/* V5.104 สลิปไม่มี QR: ตรวจด้วยเลขที่รายการ / ตรวจเองแล้ว */
+.sl-nq { margin: 2px 12px 10px; border: 1px solid #F2D9A8; background: #FFFBF2; border-radius: 12px; padding: 10px 12px 12px; }
+.sl-nq h4 { margin: 0 0 2px; font-size: 13.5px; color: #92400E; }
+.sl-nq p { margin: 0 0 8px; font-size: 12px; color: #78716C; line-height: 1.5; }
+.sl-nq .row { display: flex; gap: 6px; }
+.sl-nq select, .sl-nq input[type=text], .sl-nq input[type=number] { min-width: 0; border: 1px solid #D9D9DE; border-radius: 10px; padding: 9px 10px; font-family: inherit; font-size: 16px; background: #fff; box-sizing: border-box; color: #1C1917; }
+.sl-nq select { flex: 0 0 38%; } .sl-nq .row input { flex: 1; }
+.sl-nq .ref { text-transform: uppercase; font-family: ui-monospace, Menlo, monospace; letter-spacing: .3px; }
+.sl-nq .msg { margin-top: 8px; font-size: 12.5px; line-height: 1.5; border-radius: 8px; padding: 7px 9px; }
+.sl-nq .msg.bad { background: #FEE2E2; color: #991B1B; } .sl-nq .msg.ok { background: #DCFCE7; color: #166534; } .sl-nq .msg.mu { background: #F2F2F7; color: #57534E; }
+.sl-nq .or { text-align: center; font-size: 11.5px; color: #A8A29E; margin: 10px 0 6px; }
+.sl-nq label.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #44504B; margin-top: 8px; line-height: 1.45; }
+.sl-nq label.chk input { width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; }
+.sl-btn:disabled { opacity: .45; }
+.sl-r .l2 .hint { color: #B45309; }
 .sl-tg { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #D6D3D1; position: relative; flex: 0 0 auto; padding: 0; }
 .sl-tg::after { content: ""; position: absolute; left: 2px; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .18s; }
 .sl-tg.on { background: #16A34A; } .sl-tg.on::after { left: 20px; }
@@ -6242,8 +6257,8 @@ input[name="cust-name-no-fill"]:-webkit-autofill {
 <!-- Chart.js + html2canvas: lazy-loaded on demand (saves ~410 KB on first paint) -->
 <script>
 // ═══ V4.38 (B.4): APP_VERSION — single source of truth ═══
-window.APP_VERSION = "V5.103";
-window.APP_VERSION_STRING = "V5.103"; // alias for compatibility
+window.APP_VERSION = "V5.104";
+window.APP_VERSION_STRING = "V5.104"; // alias for compatibility
 
 // ═══════════════════════════════════════════════════════════════════
 // V5.49: ดักคำเตือน "ไม่มี index" ของ Firebase
@@ -16241,35 +16256,57 @@ function _slMatch(amount, bills, ded) {
   return { kind: "over", bills: bills.slice(), tot: sum, diff: a - sum };
 }
 // ลูกค้าของสลิป: ที่เจ้าของเลือกให้ใบนี้ → LINE ที่จำไว้ → ชื่อผู้โอนที่จำไว้ → ชื่อผู้โอนตรงกับชื่อบิล
-function _slCust(it) {
-  const v = it.v || {}, s = it.s || {};
-  if (s.cust) return s.cust;
-  if (v.uid && _sl.map.u && _sl.map.u[_slKey(v.uid)]) return _sl.map.u[_slKey(v.uid)];
-  if (v.sName && _sl.map.n && _sl.map.n[_slKey(v.sName)]) return _sl.map.n[_slKey(v.sName)];
-  const sn = String(v.sName || "").trim();
-  if (sn && _slOpenBills(sn).length) return sn;
-  return null;
+// ยอดของสลิป: ธนาคารยืนยัน (v.amount) ก่อนเสมอ · ไม่มีจึงใช้ยอดที่เจ้าของตรวจเองแล้วใส่ (o.man)
+function _slMan(it) { const m = it && it.o && it.o.man; return m && +m.amount > 0 ? m : null; }
+function _slAmt(it) { const v = (it && it.v) || {}; if (v.amount != null) return v.amount; const m = _slMan(it); return m ? +m.amount : null; }
+// บัญชีนี้ตั้งให้ถามทุกครั้งไหม (จ่ายแทนหลายคน)
+function _slAsk(it) {
+  const v = (it && it.v) || {};
+  return !!((v.uid && _sl.map.u[_slKey(v.uid)] === SL_ASK) || (v.sName && _sl.map.n[_slKey(v.sName)] === SL_ASK));
 }
+// ลูกค้าของสลิป + รู้มาจากไหน
+//   pin = เลือกให้ใบนี้เอง · line = จำจากบัญชี LINE · bank = เดาจากชื่อบัญชีผู้โอน · name = ชื่อผู้โอนตรงชื่อลูกค้า
+function _slCustWhy(it) {
+  const v = it.v || {}, s = it.s || {}, o = it.o || {};
+  if (s.cust) return { c: s.cust, how: "pin" };
+  if (o.cust) return { c: o.cust, how: "pin" };
+  const mu = v.uid ? _sl.map.u[_slKey(v.uid)] : null;
+  if (mu === SL_ASK) return { c: null, how: "ask" };
+  if (mu) return { c: mu, how: "line" };
+  const mn = v.sName ? _sl.map.n[_slKey(v.sName)] : null;
+  if (mn === SL_ASK) return { c: null, how: "ask" };
+  if (mn) return { c: mn, how: "bank" };
+  const sn = String(v.sName || "").trim();
+  if (sn && _slOpenBills(sn).length) return { c: sn, how: "name" };
+  return { c: null, how: null };
+}
+function _slCust(it) { return _slCustWhy(it).c; }
 // สถานะที่แสดงของแต่ละแถว
 //   g: ready (พร้อมจ่าย) | look (ต้องดู) · btn: pay | pick | close | skip | view
 function _slState(it) {
   const v = it.v || {}, now = _slNow();
   const r = { g: "look", btn: "view", tag: "", tagc: "", cust: null, m: null, warn: false };
-  if (v.st === "new" || v.st === "retry") { r.tag = "รอตรวจ"; r.tagc = "or"; r.sub = "ระบบลองใหม่เอง"; return r; }
-  if (v.st === "failed") { r.tag = "ตรวจไม่สำเร็จ"; r.tagc = "or"; return r; }
-  if (v.st === "notslip") { r.tag = "ไม่ใช่สลิปธนาคาร"; r.tagc = "gy"; r.btn = "skip"; return r; }
-  if (v.st === "badrecv") { r.tag = "บัญชีผู้รับไม่ตรง"; r.tagc = "rd"; r.cust = _slCust(it); return r; }
+  const cw = _slCustWhy(it);
+  r.how = cw.how; r.ask = _slAsk(it);   // ค่าของบัญชี ไม่ขึ้นกับว่าใบนี้เลือกลูกค้าไว้แล้วหรือยัง
+  const man = (v.st === "notslip" || v.st === "failed") && _slMan(it);
+  // ชื่อที่เจ้าของจับคู่ไว้ ใช้กับทุกสถานะ (ไม่ใช่แค่สลิปที่ตรวจผ่าน)
+  if (v.st === "new" || v.st === "retry") { r.tag = "รอตรวจ"; r.tagc = "or"; r.sub = "ระบบลองใหม่เอง"; r.cust = cw.c; return r; }
+  if (v.st === "failed" && !man) { r.tag = "ตรวจไม่สำเร็จ"; r.tagc = "or"; r.cust = cw.c; return r; }
+  // ไม่พบ QR: อาจเป็นรูปทั่วไป หรือสลิปที่ไม่มี QR (เช่น K BIZ) → ต้องเปิดดู ไม่มีปุ่มข้ามด่วน
+  if (v.st === "notslip" && !man) { r.tag = "ไม่พบ QR"; r.tagc = "gy"; r.cust = cw.c; return r; }
+  if (v.st === "badrecv") { r.tag = "บัญชีผู้รับไม่ตรง"; r.tagc = "rd"; r.cust = cw.c; return r; }
   if (v.st === "dup") {
     const o = v.dupOf && _sl.items[v.dupOf];
     r.tag = "สลิปซ้ำ"; r.tagc = "rd"; r.btn = "close"; r.cust = _slCust(it);
     r.sub = o && o.v ? "ใบเดิม " + _slWhen(o.v.at) : "เคยตรวจแล้ว";
     return r;
   }
-  if (v.st !== "ready") { r.tag = "ตรวจไม่สำเร็จ"; r.tagc = "or"; return r; }
-  r.cust = _slCust(it);
+  if (v.st !== "ready" && !man) { r.tag = "ตรวจไม่สำเร็จ"; r.tagc = "or"; r.cust = cw.c; return r; }
+  if (man) r.man = true;
+  r.cust = cw.c;
   if (!r.cust) { r.btn = "pick"; r.unknown = true; return r; }
   if (typeof ppIsMode === "function" && ppIsMode(r.cust)) { r.tag = "ผ่อนจ่าย · ทำในหน้าบิล"; r.tagc = "bl"; return r; }
-  const bills = _slOpenBills(r.cust), m = _slMatch(v.amount, bills, _slDeduct(r.cust));
+  const bills = _slOpenBills(r.cust), m = _slMatch(_slAmt(it), bills, _slDeduct(r.cust));
   r.m = m;
   if (m.kind === "none") {
     const pa = _slPaidAfter(r.cust, v.at || 0);
@@ -16370,10 +16407,10 @@ async function _slCommitPay(id) {
     up[b.path + "/paidAt"] = now;
     bills.push({ p: b.path, amt: b.amt, day: b.day });
   }
-  up["slipq/items/" + id + "/s"] = { state: "paid", by: _slWho(), at: now, cust: st.cust, bills, billTot: st.m.tot, kind: st.m.kind, diff: st.m.diff };
+  up["slipq/items/" + id + "/s"] = Object.assign({ state: "paid", by: _slWho(), at: now, cust: st.cust, bills, billTot: st.m.tot, kind: st.m.kind, diff: st.m.diff }, st.man ? { man: true } : {});
   up["slipq/open/" + id] = null;
-  if (it.v.uid) up["slipq/map/u/" + _slKey(it.v.uid)] = st.cust;
-  if (it.v.sName) up["slipq/map/n/" + _slKey(it.v.sName)] = st.cust;
+  if (it.v.uid && _sl.map.u[_slKey(it.v.uid)] !== SL_ASK) up["slipq/map/u/" + _slKey(it.v.uid)] = st.cust;
+  if (it.v.sName && _sl.map.n[_slKey(it.v.sName)] !== SL_ASK) up["slipq/map/n/" + _slKey(it.v.sName)] = st.cust;
   await db.ref().update(up);
   st.m.bills.forEach(b => { const x = allDays[b.day] && allDays[b.day][b.gk] && allDays[b.day][b.gk][b.key]; if (x) { x.status = "ชำระแล้ว"; x.paidAt = now; } });
   try { if (activeTab === "board") renderBoard(); if (activeTab === "unpaid") renderUnpaid(); } catch (e) {}
@@ -16425,12 +16462,23 @@ function _slSkip(id, reason) { return _slSetS(id, { state: "skip", reason: reaso
 function _slClose(id, why) { return _slSetS(id, { state: "closed", why: why || "", by: _slWho(), at: _slNow() }); }
 function _slRestore(id) { return _slSetS(id, null); }
 // จำลูกค้าให้ LINE/ชื่อผู้โอนของสลิปนี้
+//   ลูกค้าที่เลือก "ติดกับใบนี้" (o/cust) → เปลี่ยนลูกค้าของใบหนึ่ง ไม่ไปเปลี่ยนชื่อใบอื่นที่ยังค้าง
+//   บัญชีที่ตั้ง "ถามทุกครั้ง" ไม่จำ (จ่ายแทนหลายคน)
+//   (เดิมใบที่ไม่มี LINE/ชื่อผู้โอน เขียน s/cust ทำให้แผ่นรายละเอียดเข้าใจว่าจัดการแล้ว)
 async function _slSetCust(id, name, itOverride) {
   const it = itOverride || _sl.items[id]; if (!it || !it.v) return;
   const up = {};
-  if (it.v.uid) up["slipq/map/u/" + _slKey(it.v.uid)] = name;
-  if (it.v.sName) up["slipq/map/n/" + _slKey(it.v.sName)] = name;
-  if (!it.v.uid && !it.v.sName) up["slipq/items/" + id + "/s/cust"] = name;
+  if (it.v.uid && _sl.map.u[_slKey(it.v.uid)] !== SL_ASK) up["slipq/map/u/" + _slKey(it.v.uid)] = name;
+  if (it.v.sName && _sl.map.n[_slKey(it.v.sName)] !== SL_ASK) up["slipq/map/n/" + _slKey(it.v.sName)] = name;
+  if (id) up["slipq/items/" + id + "/o/cust"] = name;
+  if (Object.keys(up).length) await db.ref().update(up);
+}
+// ตั้ง/เลิก "ถามทุกครั้ง" ให้บัญชี LINE + ชื่อบัญชีผู้โอนของสลิปนี้
+async function _slAskSet(id, on) {
+  const it = _slAny(id); if (!it || !it.v) return;
+  const up = {};
+  if (it.v.uid) up["slipq/map/u/" + _slKey(it.v.uid)] = on ? SL_ASK : null;
+  if (it.v.sName) up["slipq/map/n/" + _slKey(it.v.sName)] = on ? SL_ASK : null;
   if (Object.keys(up).length) await db.ref().update(up);
 }
 // สรุปรายวัน (แท็บเสร็จแล้ว)
@@ -16438,7 +16486,7 @@ function _slDaySum(list) {
   const r = { paid: 0, skip: 0, amt: 0, bill: 0 };
   list.forEach(it => {
     const s = it.s || {};
-    if (s.state === "paid") { r.paid++; r.amt += +(it.v && it.v.amount) || 0; r.bill += +s.billTot || 0; }
+    if (s.state === "paid") { r.paid++; r.amt += +_slAmt(it) || 0; r.bill += +s.billTot || 0; }
     else if (s.state === "skip" || s.state === "closed") r.skip++;
   });
   r.diff = r.bill - r.amt;
@@ -16468,6 +16516,10 @@ const SL_IC = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   msg: '<svg viewBox="0 0 24 24" fill="none" stroke="#06A04A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>'
 };
+// V5.104 · ค่าพิเศษใน slipq/map = บัญชีนี้จ่ายแทนหลายคน ให้ถามทุกครั้ง (ไม่เดาชื่อ)
+const SL_ASK = "__ASK__";
+// ธนาคารของผู้โอน (รหัส ธปท.) สำหรับตรวจด้วยเลขที่รายการ
+const SL_BANKS = [["004", "กสิกรไทย"], ["014", "ไทยพาณิชย์"], ["002", "กรุงเทพ"], ["006", "กรุงไทย"], ["025", "กรุงศรี"], ["011", "ทีทีบี"], ["030", "ออมสิน"], ["034", "ธ.ก.ส."], ["069", "เกียรตินาคินภัทร"], ["022", "ซีไอเอ็มบี"], ["024", "ยูโอบี"], ["073", "แลนด์ แอนด์ เฮ้าส์"], ["033", "ธอส."], ["067", "ทิสโก้"]];
 const SL_SKIP = ["จัดการในหน้าบิลเองแล้ว", "ไม่ใช่ค่าบิล", "โอนผิด · จะคืนเงิน", "อื่นๆ"];
 
 function slOpen() {
@@ -16506,7 +16558,13 @@ function _slRender() {
   else if (U.view === "manual") h = _slViewManual();
   else h = _slViewList();
   if (U.sheet && U.view === "list") h += _slViewSheet();
+  // ข้อมูลสดเข้ามาระหว่างพิมพ์ (โควตา/สลิปใหม่) → วาดใหม่แล้วคืนช่องที่พิมพ์อยู่ + ตำแหน่งเคอร์เซอร์
+  const ae = document.activeElement, fid = ae && box.contains(ae) && ae.id ? ae.id : null;
+  let ss = null, se = null; try { if (fid) { ss = ae.selectionStart; se = ae.selectionEnd; } } catch (e) {}
+  const shb = box.querySelector(".sl-sh-body"), shTop = shb ? shb.scrollTop : 0;
   box.innerHTML = h;
+  if (fid) { const ne = document.getElementById(fid); if (ne) { try { ne.focus({ preventScroll: true }); if (ss != null) ne.setSelectionRange(ss, se); } catch (e) {} } }
+  if (shTop) { const nsh = box.querySelector(".sl-sh-body"); if (nsh) nsh.scrollTop = shTop; }
   const nb = box.querySelector(".bkrp-body");
   if (nb && top && U.view === "list") nb.scrollTop = top;
   if (U.view === "pick") { const i = document.getElementById("slPickQ"); if (i && U.pickFocus) { i.focus(); U.pickFocus = false; } }
@@ -16552,9 +16610,9 @@ function _slName(it, st) {
   return { t: v.lname || v.sName || (v.src === "manual" ? "สลิปที่เพิ่มเอง" : "ลูกค้า LINE"), c: "" };
 }
 function _slRow(r) {
-  const U = _sl.ui, it = r.it, v = it.v || {}, st = r.st, nm = _slName(it, st);
-  const amt = v.amount != null ? fmt(v.amount) : "—";
-  const vc = v.st === "badrecv" ? "bd" : (v.amount == null || st.btn === "close" ? "mu" : (st.warn ? "wn" : ""));
+  const U = _sl.ui, it = r.it, v = it.v || {}, st = r.st, nm = _slName(it, st), A = _slAmt(it);
+  const amt = A != null ? fmt(A) : "—";
+  const vc = v.st === "badrecv" ? "bd" : (A == null || st.btn === "close" ? "mu" : (st.warn ? "wn" : ""));
   const l2 = [_slWhen(v.at)];
   if (st.m && st.m.bills.length) {
     l2.push("<b>" + (st.m.bills.length === 1 ? _slDayLabel(st.m.bills[0].day) : st.m.bills.length + " บิล") + "</b>");
@@ -16563,6 +16621,9 @@ function _slRow(r) {
     if (st.m.kind === "over") l2.push('<span class="wn">เกิน ' + fmt(st.m.diff) + "</span>");
   }
   if (st.unknown && v.sName) l2.push(_esc(v.sName));
+  if (st.unknown && st.ask) l2.push('<span class="hint">ถามทุกครั้ง</span>');
+  if (st.man) l2.push('<span class="sl-tag or">ตรวจด้วยตา</span>');
+  if (st.cust && st.how === "bank") l2.push('<span class="hint">เดาจากชื่อผู้โอน</span>');
   if (st.tag) l2.push('<span class="sl-tag ' + st.tagc + '">' + _esc(st.tag) + "</span>");
   if (st.sub) l2.push(_esc(st.sub));
   if (v.src === "manual") l2.push('<span class="sl-tag bl">เพิ่มเอง</span>');
@@ -16628,7 +16689,8 @@ function _slViewSheet() {
   const v = it.v, s = it.s || null, st = s ? null : _slState(it), nm = _slName(it, st);
   const keep = +((_sl.set || {}).keepDays) || SL_KEEP_DEF, gone = _slStaleDays(v.at) >= keep;
   let h = '<div class="sl-dim" onclick="_slCloseSheet()"></div><div class="sl-sheet"><div class="sl-gr"></div>';
-  h += '<div class="sl-sh-h"><b>' + _esc(nm.t) + (v.amount != null ? " · " + fmt(v.amount) : "") + '</b><span>' + _esc(_slWhen(v.at)) + "</span></div>";
+  const A = _slAmt(it), man = _slMan(it);
+  h += '<div class="sl-sh-h"><b>' + _esc(nm.t) + (A != null ? " · " + fmt(A) : "") + '</b><span>' + _esc(_slWhen(v.at)) + "</span></div>";
   h += '<div class="sl-sh-body">';
   if (U.skipFor === id) {
     h += '<div class="sl-sep">เหตุผลที่ข้าม</div><div class="sl-opts">' + SL_SKIP.map((r, i) => '<button onclick="_slSkipDo(\'' + id + "'," + i + ')">' + _esc(r) + "</button>").join("") +
@@ -16644,18 +16706,26 @@ function _slViewSheet() {
   if (v.st === "ready" || v.st === "badrecv" || v.st === "dup") meta.push(["เข้าบัญชี", v.rOk ? '<span class="ok">บัญชีร้าน · ตรวจแล้ว ของจริง</span>' : '<span class="bd">ไม่ใช่บัญชีร้าน' + (v.rName ? " (" + _esc(v.rName) + ")" : "") + "</span>"]);
   if (v.ref) meta.push(["เลขอ้างอิง", '<span class="sl-mono">' + _esc(v.ref) + "</span>"]);
   if (v.note) meta.push(["ข้อความ", '"' + _esc(v.note) + '"']);
-  if (v.st === "notslip") meta.push(["ผลตรวจ", "ไม่พบข้อมูลสลิปธนาคารในรูปนี้"]);
+  if (v.via === "ref") meta.push(["ตรวจโดย", '<span class="ok">ธนาคารยืนยันจากเลขที่รายการ</span>' + (v.viaBy ? " · " + _esc(v.viaBy) : "")]);
+  if (v.st === "notslip") meta.push(["ผลตรวจ", "ไม่พบ QR ในรูปนี้"]);
   if (v.st === "failed") meta.push(["ผลตรวจ", "ตรวจไม่สำเร็จ (" + _esc(v.code || "") + ") · ดูรูปแล้วจัดการเอง"]);
+  if (man && v.amount == null) meta.push(["ยอด", '<span class="wn">' + fmt(man.amount) + " บาท · ตรวจด้วยตา (ระบบไม่ได้ยืนยัน)</span> · " + _esc(man.by || "") + " " + _bkRepHHMM(man.at)]);
   if (st && st.m && st.m.bills.length) meta.push(["จะจ่าย", st.m.bills.map(b => _slDayLabel(b.day) + " " + fmt(b.amt)).join(" · ") + (st.m.kind === "deduct" ? " · หักตะกร้า " + fmt(st.m.diff) : st.m.kind === "short" ? ' · <span class="wn">ขาด ' + fmt(st.m.diff) + "</span>" : st.m.kind === "over" ? ' · <span class="wn">เกิน ' + fmt(st.m.diff) + "</span>" : "")]);
   if (s && s.state === "paid") meta.push(["จ่ายแล้ว", _esc(s.by || "") + " " + _bkRepHHMM(s.at) + " · " + (s.bills || []).length + " บิล " + fmt(s.billTot)]);
   if (s && v.msg) meta.push(["ข้อความถึงลูกค้า", v.msg.ok ? '<span class="ok">ส่งแล้ว ' + _bkRepHHMM(v.msg.at) + "</span>" : '<span class="wn">ส่งไม่สำเร็จ</span>']);
   if (s && (s.state === "skip" || s.state === "closed")) meta.push([s.state === "skip" ? "ข้าม" : "ปิด", _esc(s.reason || s.why || "") + " · " + _esc(s.by || "") + " " + _bkRepHHMM(s.at)]);
   h += '<div class="sl-meta">' + meta.map(x => "<span>" + x[0] + "</span><span>" + x[1] + "</span>").join("") + "</div>";
+  if (!s && (v.st === "notslip" || v.st === "failed") && !man) h += _slNoQrBox(id, it);
   const o = [];
   if (!s) {
     const cust = st && st.cust;
-    if (cust) o.push('<button onclick="_slOpenBill(\'' + id + '\')">เปลี่ยนบิลที่จ่าย (เปิดหน้าบิล)</button>');
-    if (v.st === "ready" || v.st === "badrecv" || v.st === "dup") o.push('<button onclick="_slPickFor(null,\'' + id + '\')">' + (cust ? "เปลี่ยนลูกค้า" : "เลือกลูกค้า") + "</button>");
+    if (cust && A != null) o.push('<button onclick="_slOpenBill(\'' + id + '\')">เปลี่ยนบิลที่จ่าย (เปิดหน้าบิล)</button>');
+    // ตั้งชื่อ/เปลี่ยนลูกค้าได้ทุกใบที่ยังค้าง (รวมรูปที่ไม่พบ QR) · จำบัญชี LINE ไว้ใช้ครั้งหน้า
+    o.push('<button onclick="_slPickFor(null,\'' + id + '\')">' + (cust ? "เปลี่ยนลูกค้า" : (v.amount != null || man ? "เลือกลูกค้า" : "ตั้งชื่อลูกค้า")) + "</button>");
+    if (man && v.amount == null) o.push('<button class="wn" onclick="_slManUndo(\'' + id + '\')">ยกเลิกยอดที่ตรวจเอง</button>');
+    if (v.uid || v.sName) o.push(st && st.ask
+      ? '<button onclick="_slAskTap(\'' + id + '\',false)">เลิกถามทุกครั้ง · ให้ระบบจำบัญชีนี้</button>'
+      : '<button onclick="_slAskTap(\'' + id + '\',true)">บัญชีนี้จ่ายแทนหลายคน · ถามทุกครั้ง</button>');
     if (st && st.btn === "close") o.push('<button onclick="_slCloseTap(null,\'' + id + '\');_slCloseSheet()">ปิดสลิปนี้</button>');
     o.push('<button class="wn" onclick="_sl.ui.skipFor=\'' + id + '\';_slRender()">ข้ามสลิปนี้ · เลิกเตือน</button>');
   } else if (s.state === "paid") {
@@ -16695,7 +16765,7 @@ function _slUndoTap(id) {
   const c = _slUndoCheck(it);
   if (!c.ok) { _slToast(c.why, "warn", 4000); return; }
   const sent = it.v && it.v.msg && it.v.msg.ok;
-  const msg = "ย้อนการจ่าย " + ((it.s && it.s.cust) || "") + " " + fmt(it.v.amount) + "?\nบิลจะกลับเป็นรอชำระ และสลิปกลับไปแท็บรอ" +
+  const msg = "ย้อนการจ่าย " + ((it.s && it.s.cust) || "") + " " + fmt(_slAmt(it)) + "?\nบิลจะกลับเป็นรอชำระ และสลิปกลับไปแท็บรอ" +
     (sent ? "\n\nลูกค้าได้รับข้อความ \"ได้รับยอดแล้ว\" ไปแล้ว ระบบดึงข้อความคืนไม่ได้ ต้องแจ้งลูกค้าเอง" : "");
   if (!confirm(msg)) return;
   _slUndo(id).then(r => {
@@ -16706,6 +16776,65 @@ function _slUndoTap(id) {
 }
 function _slRestoreTap(id) {
   _slRestore(id).then(() => { _slToast("เอากลับไปรอแล้ว", "info"); const U = _sl.ui; if (U) { U.sheet = null; _slLoadDay(U.day); } }).catch(() => _slToast("ไม่สำเร็จ", "error"));
+}
+
+/* ---------- V5.104 สลิปไม่มี QR (เช่น K BIZ): ให้ธนาคารตรวจด้วยเลขที่รายการ หรือ ตรวจเองแล้ว ---------- */
+function _slIn(id) { const U = _sl.ui; U.inp = U.inp || {}; return (U.inp[id] = U.inp[id] || { bank: "004", ref: "", amt: "", chk: false, msg: null, busy: false }); }
+function _slNoQrBox(id, it) {
+  const v = it.v || {}, I = _slIn(id), q = "'" + id + "'";
+  let h = '<div class="sl-nq"><h4>เป็นสลิปที่ไม่มี QR ใช่ไหม (เช่น K BIZ)</h4>' +
+    "<p>พิมพ์เลขที่รายการบนสลิป ระบบจะให้ธนาคารยืนยันยอดและบัญชีผู้รับให้ ใช้โควตาตรวจ 1 ใบ</p>";
+  h += '<div class="row"><select id="slRefBank" aria-label="ธนาคารของผู้โอน" onchange="_slIn(' + q + ').bank=this.value">' +
+    SL_BANKS.map(b => '<option value="' + b[0] + '"' + (I.bank === b[0] ? " selected" : "") + ">" + _esc(b[1]) + "</option>").join("") + "</select>" +
+    '<input id="slRefNo" class="ref" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="เลขที่รายการ" value="' + _esc(I.ref) + '" oninput="_slIn(' + q + ').ref=this.value"></div>';
+  h += '<button class="sl-btn sm pri" onclick="_slRefDo(' + q + ')"' + (I.busy ? " disabled" : "") + ">" + (I.busy ? "กำลังถามธนาคาร…" : "ให้ธนาคารตรวจ") + "</button>";
+  if (I.msg) h += '<div class="msg ' + I.msg.c + '">' + I.msg.t + "</div>";
+  else if (v.refTry) h += '<div class="msg mu">ลองล่าสุด ' + _esc(v.refTry.ref || "") + " · ธนาคารไม่พบ (" + _esc(v.refTry.code || "") + ") " + _bkRepHHMM(v.refTry.at) + "</div>";
+  h += '<div class="or">หรือ ถ้าเช็กในแอปธนาคารแล้วว่าเงินเข้าจริง</div>';
+  h += '<div class="row"><input id="slManAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="ยอดที่เข้าบัญชี (บาท)" value="' + _esc(I.amt) + '" oninput="_slIn(' + q + ').amt=this.value"></div>';
+  h += '<label class="chk"><input id="slManChk" type="checkbox"' + (I.chk ? " checked" : "") + ' onchange="_slIn(' + q + ').chk=this.checked">' +
+    "<span>เช็กในแอปธนาคารแล้ว ยอดนี้เข้าบัญชีร้านจริง (ระบบไม่ได้ยืนยันให้ · กันสลิปซ้ำไม่ได้)</span></label>";
+  h += '<button class="sl-btn sm sec" onclick="_slManSave(' + q + ')">ตรวจเองแล้ว · ใช้ยอดนี้</button></div>';
+  return h;
+}
+async function _slRefDo(id) {
+  const U = _sl.ui; if (!U) return;
+  const I = _slIn(id);
+  const ref = String(I.ref || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+  if (ref.length < 6) { I.msg = { c: "bad", t: "ใส่เลขที่รายการให้ครบ (ดูบรรทัด \"เลขที่รายการ\" หรือ \"เลขอ้างอิง\" บนสลิป)" }; _slRender(); return; }
+  I.busy = true; I.msg = null; _slRender();
+  let t;
+  try {
+    const r = await _slCall("/ref", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, bank: I.bank, ref, by: _slWho() }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) t = { c: "bad", t: "ตัวรับสลิปไม่รับโทเคน ลองออกจากแอปแล้วเข้าใหม่" };
+    else if (r.status === 404 && j.error === "not found") t = { c: "bad", t: "ตัวรับสลิปยังเป็นรุ่นเก่า ยังตรวจด้วยเลขที่รายการไม่ได้ · อัปเดตโค้ดใน Cloudflare ก่อน หรือใช้ \"ตรวจเองแล้ว\" ด้านล่าง" };
+    else if (j.ok && j.st === "ready") t = { c: "ok", t: "ธนาคารยืนยันแล้ว · " + fmt(j.amount) + " บาท เข้าบัญชีร้าน", done: true };
+    else if (j.ok && j.st === "dup") t = { c: "bad", t: "เลขที่รายการนี้เคยใช้กับสลิปอื่นแล้ว = สลิปซ้ำ", done: true };
+    else if (j.ok && j.st === "badrecv") t = { c: "bad", t: "ธนาคารพบรายการ แต่ไม่ได้โอนเข้าบัญชีร้าน", done: true };
+    else if (j.why === "s2g") t = { c: "bad", t: "ธนาคารไม่พบรายการนี้ (" + _esc(j.code || "") + ")" + (j.say ? " · " + _esc(j.say) : "") + "<br>เช็กเลขที่รายการและธนาคารของผู้โอนอีกครั้ง · สลิปบางแบบ (เช่น K BIZ) ธนาคารอาจไม่ให้ตรวจ ให้ใช้ \"ตรวจเองแล้ว\" ด้านล่าง" };
+    else if (j.why === "state" || j.why === "done") t = { c: "mu", t: "ใบนี้ตรวจหรือจัดการไปแล้ว" };
+    else if (j.why === "net") t = { c: "bad", t: "ตัวรับสลิปติดต่อ Slip2Go ไม่ได้ ลองใหม่อีกครั้ง" };
+    else t = { c: "bad", t: "ตรวจไม่สำเร็จ (" + _esc(j.why || r.status) + ")" };
+  } catch (e) { t = { c: "bad", t: "ส่งไม่สำเร็จ: " + _esc((e && e.message) || "เน็ต") }; }
+  I.busy = false; I.msg = t;
+  if (t.done) _slToast(t.t.replace(/<[^>]+>/g, ""), t.c === "ok" ? "success" : "warn", 3200);
+  if (_sl.ui === U) _slRender();
+}
+function _slManSave(id) {
+  const I = _slIn(id), a = Math.round((+I.amt || 0) * 100) / 100;
+  if (!(a > 0)) { I.msg = { c: "bad", t: "ใส่ยอดที่เข้าบัญชีก่อน" }; _slRender(); return; }
+  if (!I.chk) { I.msg = { c: "bad", t: "ติ๊กยืนยันว่าเช็กในแอปธนาคารแล้วก่อน" }; _slRender(); return; }
+  db.ref("slipq/items/" + id + "/o/man").set({ amount: a, by: _slWho(), at: _slNow() })
+    .then(() => { I.msg = null; I.amt = ""; I.chk = false; _slToast("ใช้ยอด " + fmt(a) + " บาท · ตรวจด้วยตา", "info", 2200); })
+    .catch(() => _slToast("บันทึกไม่สำเร็จ", "error"));
+}
+function _slManUndo(id) {
+  db.ref("slipq/items/" + id + "/o/man").set(null).then(() => _slToast("ยกเลิกยอดที่ตรวจเองแล้ว", "info")).catch(() => _slToast("ไม่สำเร็จ", "error"));
+}
+function _slAskTap(id, on) {
+  _slAskSet(id, on).then(() => _slToast(on ? "บัญชีนี้: ถามทุกครั้งว่าจ่ายให้ใคร" : "เลิกถามทุกครั้ง · เลือกครั้งหน้าระบบจะจำ", "info", 2400))
+    .catch(() => _slToast("บันทึกไม่สำเร็จ", "error"));
 }
 
 /* ---------- แท็บเสร็จแล้ว ---------- */
@@ -16738,12 +16867,13 @@ function _slViewDone(list) {
   if (!list.length) return h + '<div class="sl-empty">ยังไม่มีสลิปที่จัดการแล้วของวันนี้</div>';
   h += '<div class="sl-list" style="margin-top:8px">' + list.map(it => {
     const v = it.v || {}, s = it.s || {}, id = Object.keys(U.dayItems).find(k => U.dayItems[k] === it);
-    const nm = s.cust || v.lname || v.sName || "ลูกค้า";
+    const nm = s.cust || (it.o && it.o.cust) || v.lname || v.sName || "ลูกค้า", A = _slAmt(it);
     const l2 = [_bkRepHHMM(s.at) + " " + _esc(s.by || "")];
     let btn, vc = "";
     if (s.state === "paid") {
       l2.push((s.bills || []).length === 1 ? "บิล " + _slDayLabel(s.bills[0].day) : (s.bills || []).length + " บิล");
-      if (+s.billTot !== +v.amount) l2.push("บิล " + fmt(s.billTot) + " ต่าง " + fmt(Math.abs(s.billTot - v.amount)));
+      if (+s.billTot !== +A) l2.push("บิล " + fmt(s.billTot) + " ต่าง " + fmt(Math.abs(s.billTot - A)));
+      if (s.man) l2.push('<span class="sl-tag or">ตรวจด้วยตา</span>');
       if (v.msg && v.msg.ok) l2.push('<span class="sl-sent">' + SL_IC.msg + "ส่งแล้ว</span>");
       btn = '<button class="sl-pay g wn" onclick="event.stopPropagation();_slUndoTap(\'' + id + '\')">ย้อน</button>';
     } else {
@@ -16753,7 +16883,7 @@ function _slViewDone(list) {
     }
     if (v.src === "manual") l2.push('<span class="sl-tag bl">เพิ่มเอง</span>');
     return '<div class="sl-r" onclick="_slOpenSheet(\'' + id + '\')"><div class="m"><div class="l1"><span class="n">' + _esc(nm) + '</span><span class="v ' + vc + '">' +
-      (v.amount != null ? fmt(v.amount) : "—") + '</span></div><div class="l2">' + l2.join(" · ") + "</div></div>" + btn + "</div>";
+      (A != null ? fmt(A) : "—") + '</span></div><div class="l2">' + l2.join(" · ") + "</div></div>" + btn + "</div>";
   }).join("") + "</div>";
   return h;
 }
@@ -16780,7 +16910,8 @@ function _slViewPick() {
   const v = it ? (it.v || it) : {};
   const back = '<button class="bkrp-x" onclick="_slPickBack()">กลับ</button>';
   let h = _slHead("เลือกลูกค้า", back) + '<div class="bkrp-body sl-body"><div class="sl-pk-top">';
-  h += '<div class="sl-pk-src">' + (v.amount != null ? "<b>" + fmt(v.amount) + " บาท</b> · " : "") + "ผู้โอน: " + _esc(v.sName || "-") + (v.lname ? " · LINE: " + _esc(v.lname) : "") + "</div>";
+  const PA = it && it.v ? _slAmt(it) : v.amount;
+  h += '<div class="sl-pk-src">' + (PA != null ? "<b>" + fmt(PA) + " บาท</b> · " : "") + "ผู้โอน: " + _esc(v.sName || "-") + (v.lname ? " · LINE: " + _esc(v.lname) : "") + "</div>";
   h += '<input id="slPickQ" type="search" placeholder="ค้นหาชื่อ" autocomplete="off" value="' + _esc(U.pickQ || "") + '" oninput="_sl.ui.pickQ=this.value;_slPickList()">';
   h += '<div class="sl-pk-note">เลือกแล้วระบบจำไว้ สลิปครั้งต่อไปของคนนี้เลือกให้เอง</div></div><div id="slPickList">' + _slPickListHtml() + "</div></div>";
   return h;
@@ -16807,7 +16938,8 @@ function _slPickDo(name) {
     U.view = "manual"; _slRender(); return;
   }
   const id = U.pickId;
-  _slSetCust(id, name).then(() => { _slToast("จำแล้ว: สลิปของคนนี้คือ " + name, "info", 2200); }).catch(() => _slToast("บันทึกไม่สำเร็จ", "error"));
+  const it0 = _sl.items[id];
+  _slSetCust(id, name).then(() => { _slToast(it0 && _slAsk(it0) ? "ใบนี้: " + name + " · บัญชีนี้ยังถามทุกครั้ง" : "จำแล้ว: สลิปของคนนี้คือ " + name, "info", 2200); }).catch(() => _slToast("บันทึกไม่สำเร็จ", "error"));
   U.view = "list"; U.sheet = id; _slRender();
 }
 
@@ -16838,6 +16970,7 @@ async function _slManPick(inp) {
 }
 function _slManCust(x) {
   if (x.st !== "ready" && x.st !== "badrecv") return null;
+  if (x.sName && _sl.map.n[_slKey(x.sName)] === SL_ASK) return null;
   if (x.sName && _sl.map.n[_slKey(x.sName)]) return _sl.map.n[_slKey(x.sName)];
   const sn = String(x.sName || "").trim();
   return sn && _slOpenBills(sn).length ? sn : null;
@@ -16854,23 +16987,23 @@ function _slViewManual() {
       sub = (x.cust ? '<span class="ok">' + _esc(x.cust) + "</span>" + (_sl.map.n[_slKey(x.sName)] ? ' <span class="mu">· จำจากครั้งก่อน</span>' : "") : "ผู้โอน: " + _esc(x.sName || "-")) +
         (x.st === "badrecv" ? ' · <span class="sl-tag rd">บัญชีผู้รับไม่ตรง</span>' : "");
       right = x.cust ? '<span class="ok b">พร้อม</span>' : '<button class="sl-link" onclick="_slPickFor(null,\'' + x.id + "'," + i + ')">เลือกลูกค้า</button>';
-    } else if (x.st === "notslip") { sub = '<span class="mu">ไม่ใส่คิว</span>'; right = '<span class="mu">ตัดออก</span>'; }
+    } else if (x.st === "notslip") { sub = '<span class="sl-tag gy">ไม่พบ QR</span> อยู่ในกลุ่มต้องดู · ถ้าเป็นสลิปไม่มี QR (เช่น K BIZ) ใส่เลขที่รายการได้'; right = ""; }
     else if (x.st === "same") { sub = '<span class="mu">รูปนี้เคยส่งแล้ว</span>'; right = '<span class="mu">ข้าม</span>'; }
     else if (x.st === "dup") { sub = '<span class="sl-tag rd">สลิปซ้ำ</span> เคยตรวจแล้ว'; right = '<span class="mu">ตัดออก</span>'; }
     else { sub = '<span class="sl-tag or">' + (x.st === "retry" ? "รอตรวจ" : "ตรวจไม่สำเร็จ") + "</span> อยู่ในกลุ่มต้องดู"; right = ""; }
     const amt = x.amount != null ? "<b>" + fmt(x.amount) + "</b>" + (x.dt ? " · " + _slDtLabel(x.dt) : "") : '<b class="mu">' + (x.st === "notslip" ? "ไม่ใช่สลิป" : _esc(x.name || "รูป")) + "</b>";
     return '<div class="sl-mr"><div class="m">' + amt + "<br>" + sub + "</div>" + right + "</div>";
   }).join("") + "</div>";
-  const n = M.rows.filter(x => ["ready", "badrecv", "retry", "failed"].includes(x.st)).length;
+  const n = M.rows.filter(x => ["ready", "badrecv", "retry", "failed", "notslip"].includes(x.st)).length;
   if (!M.busy && M.rows.length) h += '<button class="sl-btn pri" onclick="_slManDone()">ใส่คิว ' + n + " ใบ</button>" +
     '<div class="sl-pk-note" style="text-align:center">ใบที่ยังไม่เลือกลูกค้า เข้ากลุ่ม "ต้องดู" ให้เลือกทีหลังได้</div>';
   return h + "</div>";
 }
 function _slDtLabel(dt) { const d = new Date(dt); return isNaN(d) ? "" : d.getDate() + " " + _BKRP_MN[d.getMonth()] + " " + _bkRepHHMM(d.getTime()); }
-// ปิดหน้าเพิ่มเอง: รูปที่ไม่ใช่สลิป/สลิปซ้ำ ปิดทิ้ง ไม่ค้างในคิว
+// ปิดหน้าเพิ่มเอง: สลิปซ้ำปิดทิ้ง · รูปที่ไม่พบ QR เก็บไว้ในต้องดู (อาจเป็นสลิป K BIZ ที่ต้องใส่เลขที่รายการ)
 function _slManFinish() {
   const U = _sl.ui; if (!U || !U.man) return;
-  U.man.rows.forEach(x => { if (x.id && (x.st === "notslip" || x.st === "dup")) _slClose(x.id, x.st === "dup" ? "สลิปซ้ำ (เพิ่มเอง)" : "ไม่ใช่สลิป (เพิ่มเอง)").catch(() => {}); });
+  U.man.rows.forEach(x => { if (x.id && x.st === "dup") _slClose(x.id, "สลิปซ้ำ (เพิ่มเอง)").catch(() => {}); });
   U.man = null;
 }
 function _slManDone() { const U = _sl.ui; if (!U || (U.man && U.man.busy)) return; _slManFinish(); U.view = "list"; U.tab = "wait"; _slRender(); }
