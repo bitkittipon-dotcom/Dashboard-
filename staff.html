@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="กรอกตะกร้า">
 <meta name="theme-color" content="#44504B">
 <meta name="robots" content="noindex,nofollow">
-<title>กรอกตะกร้า</title>
+<title>หน้าลูกน้อง</title>
 <style>
 /* ═══════════════════════════════════════════════════════════════
    ตลาด · หน้ากรอกตะกร้าของลูกน้อง V1
@@ -167,6 +167,130 @@ input.f.has{border-color:var(--amber)}
   display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .tick svg{width:24px;height:24px}
 .empty{text-align:center;padding:30px 20px;color:var(--mute);font-size:13.5px;line-height:1.6}
+
+/* ═══ V5: แท็บภารกิจ (งานตะกร้าจากโน้ตของร้าน) ═════════════ */
+.top .rf{top:calc(8px + env(safe-area-inset-top));bottom:auto}
+.tabs{display:flex;margin:7px -14px -9px}
+.tabs button{flex:1;border:0;background:none;padding:8px 0 9px;font-family:inherit;font-size:14.5px;font-weight:600;
+  color:var(--mute);border-bottom:2.5px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--slate2);border-bottom-color:var(--slate)}
+.tabs i{font-style:normal;display:inline-block;min-width:19px;height:19px;border-radius:99px;background:var(--red);
+  color:#fff;font-size:11.5px;line-height:19px;margin-left:5px;padding:0 5px;vertical-align:1px}
+.mis{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.mis .gh{font-size:12px;font-weight:600;color:#8A857D;margin:6px 4px -2px}
+.mis .em2{text-align:center;color:var(--mute);font-size:13.5px;padding:22px 10px;background:var(--card);border-radius:14px}
+.mis .inf{background:#EEF2F0;color:var(--slate2);border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.5}
+.mis .inf.err{background:#FEF2F2;color:#9F1239}
+.tk{background:#fff;border-radius:12px;padding:7px 9px;display:flex;gap:9px;align-items:center;line-height:1.25;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:pointer;text-align:left;border:0;width:100%;font-family:inherit;color:var(--ink)}
+.tl{flex:none;width:46px;padding:5px 0;border-radius:9px;gap:1px;background:#FBEEE4;color:#A2460F;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.tl b{font-size:19px}.tl small{font-size:10.5px;font-weight:600}
+.tl svg,.ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tk .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tk .tx .a{display:flex;gap:6px;align-items:baseline}
+.tk .tx .a b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk .tx .a small{margin-left:auto;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.tk .tx .w{font-size:13px;font-weight:700;color:var(--slate2)}
+.tk .tx .m{font-size:12.5px;color:#5E6670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk.hot{box-shadow:inset 0 0 0 2px var(--red)}
+.hot-t{display:inline-block;flex:none;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:99px;padding:0 7px;line-height:1.6}
+.tk.dn .tl{background:#E3F3E9;color:#1C6E43}.tk.dn .w{color:#1C6E43}
+.tk.uk .tl{background:#ECEAF5;color:#4B3F8F}.tk.uk .w{color:#4B3F8F}
+.btn.out{background:#fff;color:var(--slate);box-shadow:inset 0 0 0 1.5px var(--slate)}
+
+/* หน้ารายละเอียดงาน */
+.mov{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.mov .hd2{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#fff;border-bottom:1px solid var(--line2)}
+.mov .hd2 button{border:0;background:none;color:#007AFF;font-family:inherit;font-size:15.5px;font-weight:600;padding:4px 2px;min-width:60px;text-align:left;cursor:pointer}
+.mov .hd2 b{flex:1;text-align:center;font-size:16px;margin-right:62px}
+.mov .bd{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 20px;display:flex;flex-direction:column;gap:8px}
+.mov .bd>*{width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+.mov .ft{flex:none;padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line2)}
+.mov .ft>*{max-width:460px;margin:0 auto}
+.big2{background:#fff;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+.big2 .tl{width:66px;padding:9px 0;border-radius:13px}
+.big2 .tl b{font-size:27px}.big2 .tl small{font-size:11px}
+.big2 .ti{flex:1;min-width:0}
+.big2 .ti>b{display:block;font-size:17px}.big2 .ti>span{display:block;font-size:13px;color:#5E6670}
+.big2 .hot-t{vertical-align:2px;margin-left:4px}
+.wh2{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+.wh2 svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--slate);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch2{background:#DCE6F2;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px}
+.ch2 .dp{align-self:center;font-size:11px;color:#5E6670;background:rgba(255,255,255,.6);border-radius:99px;padding:1px 9px;margin:3px 0}
+.ch2 .ms{display:flex;flex-direction:column;max-width:85%}
+.ch2 .ms.sh{align-self:flex-end;align-items:flex-end}.ch2 .ms.cu{align-self:flex-start;align-items:flex-start}
+.ch2 .nmx{font-size:11px;color:#5E6670;margin:0 4px 1px}
+.ch2 .bb{border-radius:16px;padding:6px 11px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.ch2 .sh .bb{background:#9FE47A;border-top-right-radius:4px}.ch2 .cu .bb{background:#fff;border-top-left-radius:4px}
+.ch2 .tm{font-size:10.5px;color:#6E7782;margin:1px 4px 0}
+.ch2 .ni{display:block;max-width:190px;max-height:240px;border-radius:12px;margin-bottom:3px;background:#C9D3DF;cursor:zoom-in}
+.ch2 .pd{opacity:.6}
+.evx{align-self:center;width:92%;background:#fff;border-radius:12px;padding:7px 10px;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.evx .ic{flex:none;width:28px;height:28px;border-radius:8px;background:#FBEEE4;display:grid;place-items:center;color:#A2460F}
+.evx.g .ic{background:#1C7F47;color:#fff}.evx.p .ic{background:#ECEAF5;color:#4B3F8F}
+.evx b{display:block;font-size:13px}.evx small{color:#6E7782;font-size:11px}
+.evx .fw{display:block;color:#B3261E;font-size:11.5px;font-weight:600}
+.ch2 .sy{align-self:center;font-size:11px;color:#5E6670}
+.rp{display:flex;gap:6px;align-items:flex-end}
+.rp textarea{flex:1;min-width:0;border:1.5px solid var(--line2);border-radius:19px;padding:8px 14px;font-family:inherit;font-size:16px;
+  line-height:1.35;resize:none;max-height:110px;outline:none;background:#fff;color:var(--ink)}
+.rp button{flex:none;border:0;background:#06C755;color:#fff;border-radius:99px;width:40px;height:40px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.rp button[disabled]{background:#C7E9D3}
+.nomo{font-size:11.5px;color:var(--mute);text-align:center;margin:2px 0 0}
+.gotb{margin-top:8px}
+
+/* แผ่น "เก็บแล้ว" */
+.sh3{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sh3>.bk3{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sh3>.pn3{position:relative;width:100%;max-width:460px;background:#fff;border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:9px;animation:up .2s ease}
+.pn3 h4{margin:0;text-align:center;font-size:15.5px}.pn3 h4 small{display:block;font-weight:400;color:#8A857D;font-size:12px}
+.nm3{text-align:center;font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.nm3 small{font-size:15px;color:#8A857D;margin-left:4px}
+.kp3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kp3 button{border:0;background:#F1F2F5;border-radius:11px;height:44px;font-family:inherit;font-size:19px;font-weight:600;color:var(--ink);cursor:pointer}
+.kp3 button.al{font-size:13.5px;color:#0B2E8A;background:#EAF2FF}
+.kp3 button[disabled]{opacity:.4}
+.nt3{font-size:12.5px;text-align:center;border-radius:9px;padding:5px 8px}
+.nt3.r{background:#FBE9E7;color:#8C1D17}.nt3.g{background:#E8F7EE;color:#15803D}.nt3.y{background:#FEF3C7;color:#92400E}
+.ph3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#5E6670}
+.ph3 .pi{width:48px;height:48px;border-radius:9px;background:#DCE6F2;display:grid;place-items:center;overflow:hidden;position:relative;flex:none}
+.ph3 .pi img{width:100%;height:100%;object-fit:cover}
+.ph3 .pi svg{width:22px;height:22px;fill:none;stroke:#5E6670;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ph3 .pi .x{position:absolute;top:1px;right:1px;width:19px;height:19px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:19px;padding:0;cursor:pointer}
+.ph3 .lk{border:0;background:none;color:#007AFF;font-family:inherit;font-weight:600;font-size:14px;padding:6px 2px;cursor:pointer}
+.ph3 .req{color:#B3261E;font-weight:600}
+.pr4{display:flex;gap:8px}.pr4 .btn{flex:1;padding:13px 0;font-size:15px}
+.fl4{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.fl4 label{font-size:12.5px;font-weight:600;color:#6B645C}
+.chs{display:flex;gap:6px;flex-wrap:wrap}
+.chs button{border:0;background:#F1F2F5;border-radius:99px;padding:6px 13px;font-family:inherit;font-size:13.5px;font-weight:600;color:#3C4350;cursor:pointer}
+.chs button.on{background:var(--slate);color:#fff}
+.inp{border:1.5px solid #D9DCE3;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink);width:100%;outline:none}
+.inp:focus{border-color:var(--slate)}
+.vw{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column}
+.vw .vt{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;font-size:13px}
+.vw .vt button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:99px;width:34px;height:34px;font-size:19px;cursor:pointer}
+.vw .vi{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.vw .vi img{max-width:100%;max-height:100%;object-fit:contain}
+.vw .vs{color:#ccc;text-align:center;font-size:12px;padding:6px 0 calc(10px + env(safe-area-inset-bottom))}
+/* V5.1 ป้ายเหตุการณ์แบบ LINE */
+.sy2{align-self:center;max-width:92%;text-align:center;background:rgba(120,120,128,.42);color:#fff;font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:99px;line-height:1.4}
+.sg{align-self:flex-start;display:flex;flex-direction:column;gap:2px;max-width:86%}
+.sg small{font-size:11px;color:#5E6670;margin:0 4px}
+.sg span{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;background:rgba(120,120,128,.42);color:#fff;font-size:13.5px;font-weight:500;border-radius:4px 14px 14px 14px;padding:6px 11px}
+.sg span b{font-weight:700}.sg span i{font-style:normal;opacity:.8}
+.sg span svg{flex:none;width:18px;height:18px;padding:3px;box-sizing:border-box;border-radius:50%;background:var(--ic,#6B7280);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sg.ok{--ic:#16A34A}.sg.short{--ic:#DC2626}.sg.over{--ic:#EA8A0C}.sg.unk{--ic:#6D5BD0}.sg.found{--ic:#2563EB}.sg.none{--ic:#57534E}
+.gotr{display:flex;gap:8px}.gotr .btn{flex:1}.gotr .btn[hidden]{display:none}
+/* V5.2 รอส่ง · กดคนละจำนวน · ไม่นับ */
+.rs{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#8A5300;background:#FBEBCB;border-radius:99px;padding:0 7px;vertical-align:1px}
+.tk.ck .tl{background:#C62828;color:#fff}.tk.ck .w{color:#B3261E}
+.sg.twice{--ic:#D97706}.sg.late{--ic:#9A9AA2}.sg.late span{background:rgba(120,120,128,.22);color:#55555C}
+.sy2.wn{background:#F6E3BF;color:#7A4A00}
+/* V5.3 แจ้งเตือนบนหน้าล็อก */
+.mis .inf.pin2{display:flex;align-items:center;gap:10px}.mis .inf.pin2 span{flex:1;min-width:0}
+.mis .pbt{flex:none;border:0;border-radius:99px;background:var(--slate,#2F3A34);color:#fff;font:600 13px inherit;font-family:inherit;padding:7px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -202,16 +326,23 @@ input.f.has{border-color:var(--amber)}
 <!-- ── หน้ากรอก ─────────────────────────────────────────── -->
 <div id="vApp" hidden>
   <div class="top">
-    <b>กรอกตะกร้า</b><span id="meName">—</span>
+    <b>หน้าลูกน้อง</b><span id="meName">—</span>
     <button class="rf" id="btnRefresh" aria-label="รีเฟรช">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.5V10h-5.5"/></svg>
       <span id="rfTime">—</span>
     </button>
+    <div class="tabs"><button type="button" data-tab="mis" class="on">ภารกิจ<i id="misBadge" hidden></i></button><button type="button" data-tab="in">กรอกตะกร้า</button></div>
   </div>
-  <div class="wrap" id="days"></div>
-  <div class="bar"><div class="in">
+  <div class="wrap mis" id="mis"></div>
+  <div class="wrap" id="days" hidden></div>
+  <div class="bar" id="barIn" hidden><div class="in">
     <button id="btnSend" class="btn" disabled>ยังไม่ได้กรอก</button>
   </div></div>
+  <div class="bar" id="barMis"><div class="in">
+    <button id="btnUnk" class="btn out" type="button">เก็บมาไม่รู้เจ้าของ</button>
+  </div></div>
+  <div id="misOv" hidden></div><div id="misUn" hidden></div><div id="misSh" hidden></div><div id="misVw" hidden></div>
+  <input type="file" id="msFile" accept="image/*" hidden>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -219,6 +350,7 @@ input.f.has{border-color:var(--amber)}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
 /* ═══════════════════════════════════════════════════════════════
@@ -252,7 +384,7 @@ firebase.initializeApp({
 var AUTH = firebase.auth();
 var DB   = firebase.database();
 
-var APP_VERSION = "ลูกน้อง V4";
+var APP_VERSION = "ลูกน้อง V5.4";
 var BACK_DAYS   = 2;          // ดูย้อนหลังได้กี่วัน (แตะไม่ได้)
 
 /* ── ตัวช่วยเล็กๆ ─────────────────────────────────────── */
@@ -378,6 +510,7 @@ function showGate(kind, extra) {
   $("waitTitle").textContent = kind === "pending" ? "รอเจ้าของเปิดสิทธิ์" : "ยังเข้าไม่ได้";
   // ถูกเตะออกกลางคัน ต้องเก็บหน้ากรอกให้มิด ไม่ให้กดส่งอะไรได้อีก
   try { $("vApp").hidden = true; } catch (e) {}
+  try { msStop(); MS.sh = null; MS.un = null; msShDraw(); msUnDraw(); msOvClose(); } catch (e) {}   // V5 ปิดภารกิจด้วย
   $("waitMsg").innerHTML = gateMessage(kind, extra);
   $("waitWho").textContent = ME ? ME.email || ME.uid : "";
   show("vWait");
@@ -444,6 +577,7 @@ function checkAcl() {
 function startApp() {
   show("vApp");
   render();
+  try { msStart(); misDraw(); } catch (e) { console.warn("[ภารกิจ]", e); }   // V5 แท็บภารกิจ
   loadBasket(true);
   DAYS.forEach(function (d) { watchInbox(d); });
 
@@ -762,6 +896,597 @@ setTimeout(function () {
     $("bootMsg").innerHTML = "ต่อฐานข้อมูลไม่ได้<br>เช็กสัญญาณเน็ตแล้วปิดเปิดหน้านี้ใหม่";
   }
 }, 12000);
+</script>
+<script>
+"use strict";
+
+/* ═══ V5: แท็บ "ภารกิจ" — งานตะกร้าจากโน้ตของร้าน ═══════════════════
+   ที่มา: คลาวด์แอปขาย (sell-thodsapron) stores/tossaporn/notes · ต่อแบบไม่ระบุตัวเหมือนสมุด
+   อ่าน: เฉพาะโน้ตค้าง (st == open) ตัวฟังเดียว · ซ่อนแอปเกิน 3 นาที = ปิดตัวฟัง กลับมาค่อยเปิดใหม่ (ประหยัดโควตา)
+   เขียน: ต่อท้ายเหตุการณ์ในโน้ตใบเดิม (reps) อย่างเดียว เหมือนกดในแอปขาย/สมุด
+     · เก็บแล้ว = {k:'bk', a:'got', got, of, pr} · ข้อความ = {k:'r', t} · รูป = {k:'r', t:'[ภาพ] …', im(ภาพเล็ก), ig} + ภาพเต็ม noteimg/<ig>
+     · ตะกร้าไม่รู้เจ้าของ = โน้ตใหม่ชื่อ "ไม่รู้เจ้าของ" งาน {a:'set', st:'got', unk:1} ต้องมีรูป
+   ลูกน้องไม่เห็นยอดเงิน: เหตุการณ์เรื่องเงินแสดงแค่ "คืนเงินแล้ว" ไม่มีตัวเลข
+   ═══════════════════════════════════════════════════════════════ */
+var SP_CFG = {
+  apiKey: "AIzaSyANFwh9xpqfDC5vgaM7l47e9eRSUL2s0lk",
+  authDomain: "sell-thodsapron.firebaseapp.com",
+  projectId: "sell-thodsapron",
+  storageBucket: "sell-thodsapron.firebasestorage.app",
+  messagingSenderId: "163541729229",
+  appId: "1:163541729229:web:7988c884c184d3d4ca4e84"
+};
+var SP_STORE = "tossaporn";
+var UNK_NAME = "ไม่รู้เจ้าของ";
+var MS = { tab: "mis", on: false, notes: {}, ready: false, err: null, unsub: null, starting: false, col: null, img: null,
+           pr: 100, seen: null, op: null, sh: null, un: null, hideT: 0, pend: {}, retryT: 0 };
+var MI = {
+  cr: '<svg viewBox="0 0 24 24"><path d="M3 9h18l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.1a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M7 9l3-5M17 9l-3-5M8 13v4M12 13v4M16 13v4"/></svg>',
+  ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  pk: '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'
+};
+
+/* ── ตัวช่วย ── */
+function msNum(v) { if (!v) return 0; if (typeof v === "number") return v; if (typeof v.toMillis === "function") { try { return v.toMillis(); } catch (e) {} } if (v.seconds != null) return v.seconds * 1000; var n = +v; return isNaN(n) ? 0 : n; }
+function msRid() { return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function msMe() { return (ACL && ACL.name) || (ME && ME.email) || "ลูกน้อง"; }
+function msDayDiff(t) { var d = new Date(t), n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
+function msWhen(t) { if (!t) return ""; var x = msDayDiff(t), d = new Date(t); return x <= 0 ? "วันนี้ " + hhmm(t) : x === 1 ? "เมื่อวาน " + hhmm(t) : d.getDate() + "/" + (d.getMonth() + 1) + " " + hhmm(t); }
+function msDayLbl(t) { var x = msDayDiff(t), d = new Date(t); return x <= 0 ? "วันนี้" : x === 1 ? "เมื่อวาน" : d.getDate() + "/" + (d.getMonth() + 1); }
+function msCap(r) { var t = String(r.t || ""); return r.im ? t.replace(/^\[ภาพ\]\s?/, "") : t; }
+function msTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: "timeout" }); }, ms); })]); }
+
+/* สถานะงานตะกร้า — กติกาเดียวกับ bkOf ในแอปขาย/สมุด
+   V5.2 เรียงตามลำดับที่ขึ้นคลาวด์ (นาฬิกามือถือผิดก็กดติด) · กดเก็บแล้วซ้ำตอนงานเก็บแล้ว = รอร้านเช็ก · หลังปิดงาน = ไม่นับ */
+var MS_CL = { paid: 1, ded: 1, cash: 1, cancel: 1 };
+function msBk(d) {
+  var s = null, MK = {};
+  (d.reps || []).filter(function (r) { return r && (r.k === "bk" || r.k === "open"); }).forEach(function (r) {
+      if (r.k === "open") { if (s && MS_CL[s.st]) s.st = s.pv || "got"; return; }
+      if (r.a === "set") { var g = r.st === "got"; s = { st: g ? "got" : "go", n: +r.n || 0, wh: r.wh || "", got: g ? (+r.got || +r.n || 0) : 0, gby: g ? r.by : "", gat: g ? r.at : 0, gi: g ? r.i : "", unk: r.unk ? 1 : 0, sat: r.at || 0, sby: r.by || "", ask: r.ask ? 1 : 0, nf: 0, sp: 0, cf: null, mk: MK }; return; }
+      if (!s) s = { st: "go", n: 0, wh: "", got: 0, unk: 0, ask: 0, nf: 0, sp: 0, cf: null, mk: MK };
+      switch (r.a) {
+        case "got":
+          if (MS_CL[s.st]) { MK[r.i] = "late"; break; }
+          if ((s.st === "got" || (s.st === "park" && s.pp === "got")) && !s.unk && !r.from) { var tg = +r.got || 0;
+            if (!s.cf && r.by === s.gby && tg === s.got) { MK[r.i] = "dup"; break; }
+            if (!s.cf) s.cf = [{ i: s.gi, by: s.gby || "", n: s.got }]; s.cf.push({ i: r.i, by: r.by || "", n: tg }); MK[r.i] = "cf"; break; }
+          s.st = "got"; s.got = +r.got || 0; s.gby = r.by || ""; s.gat = r.at || 0; s.gi = r.i; s.cf = null; if (!s.n) s.n = s.got; s.nf = 0; break;
+        case "cfx": if (s.cf) { s.got = +r.n || 0; s.cf = null; } break;
+        case "nf": if (s.st === "go") { s.nf = 1; s.nby = r.by || ""; s.nat = r.at || 0; } break;   // V5.1 ลูกค้าทวง: ไปดูแล้วไม่เจอ
+        case "again": s.nf = 0; break;
+        case "ask": s.ask = 1; break;
+        case "split": s.sp += +r.n || 0; break;
+        case "unsplit": s.sp -= +r.n || 0; break;
+        case "ungot": if (s.st === "got") { s.st = "go"; s.got = 0; s.gby = ""; s.gat = 0; s.cf = null; } break;
+        case "f1": case "f2": s.n = s.got; break;
+        case "park": if (s.st !== "park") { s.pp = s.st; s.st = "park"; } break;
+        case "unpark": if (s.st === "park") s.st = s.pp || "got"; break;
+        case "paid": case "ded": case "cash": case "cancel": if (!MS_CL[s.st]) { s.pv = s.st === "park" ? (s.pp || "got") : s.st; s.st = r.a; } break;
+      }
+    });
+  return s;
+}
+/* รวมของที่ส่งจากเครื่องนี้แต่คลาวด์ยังไม่ตอบกลับ (กันจอกระพริบ) */
+function msNote(id) {
+  var d = MS.notes[id]; if (!d) return null;
+  var p = MS.pend[id]; if (!p || !p.length) return d;
+  var o = {}; for (var k in d) o[k] = d[k];
+  o.reps = (d.reps || []).slice();
+  p.forEach(function (r) { if (!o.reps.some(function (x) { return x && x.i === r.i; })) { var c = {}; for (var j in r) c[j] = r[j]; c._p = 1; o.reps.push(c); } });
+  o.bk = msBk(o); return o;
+}
+function msAll() {
+  var a = Object.keys(MS.notes).map(msNote), q = msqRd();
+  Object.keys(q.c).forEach(function (id) { if (MS.notes[id]) return; var o = {}; for (var k in q.c[id]) o[k] = q.c[id][k]; o.id = id; o._pc = 1; o.bk = msBk(o); a.push(o); });
+  return a.filter(function (d) { return d && d.bk; });
+}
+function msGo() {
+  return msAll().filter(function (d) { return d.bk.st === "go" && !d.bk.nf; })
+    .sort(function (a, b) { return ((b.pin ? 1 : 0) - (a.pin ? 1 : 0)) || (a.at - b.at); });
+}
+function msDoneToday() {
+  return msAll().filter(function (d) { var t = d.bk.nf ? d.bk.nat : d.bk.gat; return t && msDayDiff(t) <= 0 && (d.bk.st !== "go" || d.bk.nf); })
+    .sort(function (a, b) { return (b.bk.nf ? b.bk.nat : b.bk.gat) - (a.bk.nf ? a.bk.nat : a.bk.gat); });
+}
+
+/* ── ต่อคลาวด์แอปขาย ── */
+function msApp() { try { return firebase.app("sellApp"); } catch (e) { return firebase.initializeApp(SP_CFG, "sellApp"); } }
+function msErrText(c) {
+  if (c === "auth/unauthorized-domain") return "<b>คลาวด์แอปขายไม่อนุญาตเว็บนี้</b><br>เจ้าของต้องเพิ่มชื่อเว็บนี้ใน Firebase ของ sell-thodsapron → Authentication → Settings → Authorized domains";
+  if (c === "auth/operation-not-allowed" || c === "auth/admin-restricted-operation") return "<b>แอปขายปิดการเข้าแบบไม่ระบุตัวตน</b><br>เจ้าของต้องเปิด Anonymous ใน Firebase ของ sell-thodsapron";
+  if (c === "permission-denied") return "<b>คลาวด์แอปขายไม่ให้สิทธิ์อ่านงาน</b><br>ถ่ายจอนี้ส่งให้เจ้าของ";
+  if (c === "nofs") return "<b>โหลดตัวเชื่อมคลาวด์แอปขายไม่สำเร็จ</b><br>เช็กเน็ตแล้วปิดเปิดหน้านี้ใหม่";
+  return "<b>ยังต่อคลาวด์งานไม่ได้</b> <code>" + esc(c || "err") + "</code><br>เช็กเน็ต · จะลองใหม่เองทุก 1 นาที";
+}
+function msStart() {
+  MS.on = true;
+  if (MS.unsub || MS.starting) return;
+  if (typeof firebase.firestore !== "function") { MS.err = "nofs"; misDraw(); return; }
+  MS.starting = true;
+  var app, au;
+  try { app = msApp(); au = app.auth(); } catch (e) { MS.starting = false; MS.err = "init"; misDraw(); return; }
+  (au.currentUser ? Promise.resolve() : msTimeout(au.signInAnonymously(), 15000)).then(function () {
+    var st = app.firestore().collection("stores").doc(SP_STORE);
+    MS.col = st.collection("notes"); MS.img = st.collection("noteimg");
+    st.collection("meta").doc("cset").get().then(function (s) { var v = s.exists ? +((s.data() || {}).bkpr) : 0; if (v > 0) MS.pr = v; }, function () {});
+    msqLoad(); setTimeout(msqFlush, 300);
+    MS.unsub = MS.col.where("st", "==", "open").onSnapshot(msIn, function (err) {
+      MS.unsub = null; MS.err = (err && err.code) || "err"; misDraw(); msRetry();
+    });
+  }).catch(function (e) { MS.err = (e && e.code) || "auth"; misDraw(); msRetry(); })
+    .then(function () { MS.starting = false; });
+}
+function msRetry() { clearTimeout(MS.retryT); MS.retryT = setTimeout(function () { if (MS.on && !MS.unsub && !document.hidden) msStart(); }, 60000); }
+function msStop() { MS.on = false; clearTimeout(MS.retryT); clearTimeout(MS.hideT); if (MS.unsub) { try { MS.unsub(); } catch (e) {} MS.unsub = null; } }
+function msIn(qs) {
+  var N = {};
+  qs.forEach(function (doc) { var o = doc.data() || {}; o.id = doc.id; o.at = msNum(o.at) || msNum(o.ts); o.reps = Array.isArray(o.reps) ? o.reps : []; o.bk = msBk(o); N[o.id] = o; });
+  // ที่ค้างส่งจากเครื่องนี้ · คลาวด์มีแล้ว = ล้างออก
+  Object.keys(MS.pend).forEach(function (id) { var d = N[id]; if (!d) return; var got = MS.pend[id].filter(function (r) { return d.reps.some(function (x) { return x && x.i === r.i; }); }); if (got.length) msqDelU(id, got); MS.pend[id] = MS.pend[id].filter(function (r) { return got.indexOf(r) < 0; }); if (!MS.pend[id].length) delete MS.pend[id]; });
+  (function () { var q = msqRd(), ch = false; Object.keys(q.c).forEach(function (id) { if (N[id]) { delete q.c[id]; ch = true; } }); if (ch) msqWr(q); })();
+  (function () { var q = msqRd(); if (Object.keys(q.u).length || Object.keys(q.c).length || Object.keys(q.i).length) setTimeout(msqFlush, 500); })();   // ได้ข้อมูลจากคลาวด์ = เน็ตมาแล้ว ส่งของค้าง
+  var first = !MS.seen, prev = MS.seen || {}, alerts = [];
+  Object.keys(N).forEach(function (id) {
+    var d = N[id], s = d.bk; if (!s || s.st !== "go") return;
+    var p = prev[id];
+    if (!first && !p) alerts.push((d.pin ? "งานด่วน · " : "งานใหม่ · ") + d.name + (s.n ? " " + s.n + " ใบ" : ""));
+    else if (!first && p && !p.pin && d.pin) alerts.push("งานด่วน · " + d.name);
+  });
+  MS.seen = {}; Object.keys(N).forEach(function (id) { var s = N[id].bk; if (s && s.st === "go") MS.seen[id] = { pin: !!N[id].pin }; });
+  MS.notes = N; MS.ready = true; MS.err = null;
+  misDraw(); msOvRefresh();
+  if (alerts.length) { toast(alerts.length > 1 ? alerts[0] + " และอีก " + (alerts.length - 1) + " งาน" : alerts[0]); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {} }
+}
+/* ซ่อนแอปนาน = ปิดตัวฟัง (ตัวฟังเปิดใหม่อ่านเฉพาะโน้ตค้าง ไม่กี่สิบเอกสาร) */
+document.addEventListener("visibilitychange", function () {
+  if (!MS.on) return;
+  clearTimeout(MS.hideT);
+  if (document.hidden) { MS.hideT = setTimeout(function () { if (document.hidden && MS.unsub) { try { MS.unsub(); } catch (e) {} MS.unsub = null; } }, 180000); }
+  else if (!MS.unsub) msStart();
+});
+
+/* ── แท็บ ── */
+function misTab(t) {
+  MS.tab = t;
+  $("mis").hidden = t !== "mis"; $("barMis").hidden = t !== "mis";
+  $("days").hidden = t !== "in"; $("barIn").hidden = t !== "in"; $("btnRefresh").hidden = t !== "in";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
+  window.scrollTo(0, 0);
+}
+
+/* ── รายการงาน ── */
+function msCard(d) {
+  var s = d.bk, dn = s.st !== "go" || s.nf, uk = !!s.unk, n = s.nf ? s.n : dn ? s.got : s.n;
+  var w = s.nf ? "ไม่เจอตะกร้า · แจ้งร้านแล้ว · " + (s.nby || "") + " " + hhmm(s.nat) : uk ? "ไม่รู้เจ้าของ · " + (s.wh ? "จาก " + s.wh : "") + " · " + (s.gby || "")
+    : dn ? "เก็บแล้ว " + s.got + " ใบ · " + (s.gby || "") + " " + hhmm(s.gat)
+    : (s.wh ? "ไปเก็บที่ " + s.wh : "ไม่ได้ระบุที่เก็บ") + (s.n ? "" : " · ไม่รู้จำนวน");
+  var hot = d.pin && !dn, ck = !!s.cf, wait = !!(d._pc || (MS.pend[d.id] && MS.pend[d.id].length));
+  if (ck) { w = s.cf.map(function (x) { return (x.by || "มีคน") + " " + x.n; }).join(" · ") + " · ร้านกำลังเช็ก"; n = 0; }
+  return '<button type="button" class="tk' + (hot ? " hot" : "") + (ck ? " ck" : dn ? (uk ? " uk" : " dn") : "") + '" data-op="' + esc(d.id) + '">'
+    + '<div class="tl">' + MI.cr + "<b>" + (n || "?") + "</b><small>ใบ</small></div>"
+    + '<div class="tx"><div class="a"><b>' + esc(d.name) + (wait ? '<span class="rs">รอส่ง</span>' : "") + "</b>" + (hot ? '<span class="hot-t">ด่วน</span>' : "") + "<small>" + esc(msWhen(s.nf ? s.nat : dn ? s.gat : d.at)) + "</small></div>"
+    + '<div class="w">' + esc(w) + '</div><div class="m">' + esc(wait ? "ยังไม่ขึ้นคลาวด์ · ปิดหน้าได้ เปิดใหม่จะส่งเอง" : (d.text || "")) + "</div></div></button>";
+}
+function misDraw() {
+  var host = $("mis"); if (!host) return;
+  var go = MS.ready ? msGo() : [], b = $("misBadge");
+  if (b) { b.hidden = !go.length; b.textContent = go.length; }
+  var h = "";
+  if (MS.err) h += '<div class="inf err">' + msErrText(MS.err) + "</div>";
+  if (!MS.ready) { host.innerHTML = h + (MS.err ? "" : '<div class="em2">กำลังโหลดงาน…</div>'); return; }
+  h += '<div class="gh">เก็บตะกร้า · ' + go.length + " งาน</div>";
+  h += go.length ? go.map(msCard).join("") : '<div class="em2">ไม่มีงานค้าง<br><small>มีงานใหม่จะขึ้นที่นี่เอง</small></div>';
+  var dn = msDoneToday();
+  if (dn.length) h += '<div class="gh">เก็บแล้ววันนี้</div>' + dn.map(msCard).join("");
+  h += msPushBox();
+  host.innerHTML = h;
+}
+
+/* ── หน้ารายละเอียด ── */
+/* V5.1 ป้ายเหตุการณ์แบบ LINE: คนกดปุ่มงาน (เก็บแล้ว ไม่เจอ ลงกอง) = ป้ายเทาชิดซ้ายมีชื่อ · ร้าน/ระบบ = ป้ายเทากลางจอ · ไม่มียอดเงิน */
+var MS_SI = {
+  ok: '<svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  short: '<svg viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.2M12 17v.3"/></svg>',
+  over: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  unk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.8-1.1 1.6v.3M12 16.8v.3"/></svg>',
+  found: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.6l1.8 1.8 3.2-3.4"/></svg>',
+  none: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  twice: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
+};
+function msLate(r, b, t, x) { return '<div class="sg late"><small>' + esc((r.by || "มีคน") + " · " + msWhen(r.at) + (x ? " · " + x : "")) + "</small><span>" + MS_SI.none + "<b>" + esc(b) + "</b><i>·</i>" + esc(t) + "</span></div>"; }
+function msPill(t) { return '<span class="sy2">' + esc(t) + "</span>"; }
+function msBub(r, ic, w, t) { return '<div class="sg ' + ic + '"><small>' + esc((r.by || "มีคน") + " · " + msWhen(r.at)) + "</small><span>" + MS_SI[ic] + "<b>" + esc(w) + "</b>" + (t ? "<i>·</i>" + esc(t) : "") + "</span></div>"; }
+function msEv(r, s) {
+  var w = (r.by || "มีคน") + " " + hhmm(r.at), of = +r.of || 0, g = +r.got || 0;
+  switch (r.a) {
+    case "set":
+      if (r.st === "got" && r.unk) return msBub(r, "unk", "ไม่รู้เจ้าของ", "เก็บมา " + (r.got || r.n || 0) + " ใบ" + (r.wh ? " จาก" + r.wh : ""));
+      if (r.st === "got" && r.from) return msPill("แบ่งจากกองไม่รู้เจ้าของ " + (r.got || r.n || 0) + " ใบ · " + w);
+      if (r.st === "got") return msBub(r, "ok", "เก็บแล้ว " + (r.got || r.n || 0) + " ใบ");
+      return msPill((r.by || "มีคน") + " ตั้งเป็นงานเก็บตะกร้า · " + (r.n ? r.n + " ใบ" : "ไม่รู้จำนวน") + (r.wh ? " · " + r.wh : "")) + (r.ask ? msPill("ด่วน · ร้านขอให้ไปดู") : "");
+    case "got":
+      var mk = s && s.mk && s.mk[r.i];
+      if (mk === "late") return msLate(r, "ไม่นับ", "กดเก็บแล้ว " + g + " ใบ", "มาถึงหลังปิดงาน");
+      if (mk === "dup") return msLate(r, "กดซ้ำ", "เก็บแล้ว " + g + " ใบ · ไม่นับ");
+      if (mk === "cf") { var same = s.cf && s.cf.every(function (x) { return x.n === s.cf[0].n; }), last = s.cf && s.cf[s.cf.length - 1].i === r.i;
+        return msBub(r, "twice", same ? "กดซ้ำ?" : "กดคนละจำนวน", "เก็บแล้ว " + g + " ใบ") + (last ? '<span class="sy2 wn">กดเก็บแล้ว ' + s.cf.length + " ครั้ง" + (same ? "" : " ไม่เท่ากัน") + " · ร้านกำลังเช็ก</span>" : ""); }
+      if (r.from) return msPill("แบ่งจากกองไม่รู้เจ้าของ " + g + " ใบ · " + w);
+      if (s && s.ask) return msBub(r, "found", "เจอแล้ว", "เก็บ " + g + " ใบ");
+      if (!of) return msBub(r, "ok", "เก็บแล้ว " + g + " ใบ");
+      if (g === of) return msBub(r, "ok", "ครบ", "เก็บแล้ว " + g + " ใบ");
+      return g < of ? msBub(r, "short", "ขาด " + (of - g), "เก็บแล้ว " + g + " ใบ") : msBub(r, "over", "เกิน " + (g - of), "เก็บแล้ว " + g + " ใบ");
+    case "nf": return msBub(r, "none", "ไม่เจอตะกร้า");
+    case "again": return msPill("ร้านขอให้ไปดูอีกรอบ · " + w);
+    case "ask": return msPill("ด่วน · ร้านขอให้ไปดู · " + w);
+    case "urg": return msPill("ร้านดันเป็นงานด่วน · " + w);
+    case "unurg": return msPill("เลิกด่วน · " + w);
+    case "f1": return msPill("ร้านปิดเรื่อง · จบที่ " + (r.n || 0) + " ใบ · " + w);
+    case "f2": return msPill("อีก " + (r.rest || 0) + " ใบ แยกเป็นงานใหม่ · " + w);
+    case "split": return msPill("ร้านแบ่งให้ " + (r.to || "") + " " + (r.n || 0) + " ใบ · " + w);
+    case "unsplit": return msPill("ร้านย้อนการแบ่ง " + (r.to || "") + " " + (r.n || 0) + " ใบ · " + w);
+    case "ungot": return msPill("กลับเป็นงานเก็บตะกร้า · " + w);
+    case "park": return msPill("ร้านพักงานไว้ · " + w);
+    case "unpark": return msPill("ร้านเอาออกจากกองพัก · " + w);
+    case "paid": case "ded": case "cash": return msPill("ร้านคืนเงินแล้ว · " + w);
+    case "cancel": return msPill("ยกเลิกงาน · " + w);
+    case "cfx": return msPill("ร้านเลือก " + (r.how === "sum" ? "รวมเป็น " + (r.n || 0) + " ใบ" : "ใช้ " + (r.n || 0) + " ใบ" + (r.who ? " ของ" + r.who : "")) + " · " + w);
+  }
+  return msPill("งานตะกร้า · " + w);
+}
+var MS_EVL = { done: "กดเสร็จ", skip: "กดข้าม", open: "เปิดใหม่", pin: "ปักหมุด", unpin: "เลิกปักหมุด" };
+function msChat(d) {
+  var a = [{ i: "_n", k: "r", t: d.text, by: d.by, at: d.at }];
+  (d.reps || []).forEach(function (r) { if (r && r.i) a.push(r); });
+  a.sort(function (x, y) { return (x.at || 0) - (y.at || 0); });
+  var out = "", pd = "", my = msMe();
+  a.forEach(function (r) {
+    var dl = msDayLbl(r.at || d.at); if (dl !== pd) { out += '<span class="dp">' + esc(dl) + "</span>"; pd = dl; }
+    if (r.k === "bk") { out += msEv(r, d.bk); return; }
+    if (r.k === "ln") { if (r.a === "sent") out += '<span class="sy">' + esc("ร้านแจ้งลูกค้าทาง LINE แล้ว · " + hhmm(r.at)) + "</span>"; return; }   // V5.4 แจ้ง LINE: ลูกน้องเห็นแค่ว่าแจ้งแล้ว
+    if (r.k !== "r") { out += '<span class="sy">' + esc((r.by || "มีคน") + " " + (MS_EVL[r.k] || r.k) + " · " + hhmm(r.at)) + "</span>"; return; }
+    var cu = !!r.c, cap = msCap(r), body = "";
+    if (r.im) body += '<img class="ni" src="' + esc(r.im) + '" alt="ภาพ" data-ig="' + esc(r.ig || "") + '" data-ri="' + esc(r.i) + '">';
+    if (cap || !r.im) body += '<div class="bb">' + esc(cap) + "</div>";
+    var nm = cu ? d.name : (r.by && r.by !== my ? r.by : "");
+    out += '<div class="ms ' + (cu ? "cu" : "sh") + (r._p ? " pd" : "") + '">' + (nm ? '<span class="nmx">' + esc(nm) + "</span>" : "") + body
+      + '<span class="tm">' + (r._p ? "กำลังส่ง…" : hhmm(r.at || d.at)) + "</span></div>";
+  });
+  return out;
+}
+function msTopHtml(d) {
+  var s = d.bk, g = s.st !== "go", n = g ? s.got : s.n, st = s.nf ? "ไม่เจอตะกร้า · รอร้านตัดสินใจ" : s.unk ? "ไม่รู้เจ้าของ · รอร้านจับคู่" : g ? "เก็บแล้ว · " + (s.gby || "") : "เก็บตะกร้า" + (s.n ? "" : " · ไม่รู้จำนวน");
+  return '<div class="big2"><div class="tl' + '">' + MI.cr + "<b>" + (n || "?") + "</b><small>ใบ</small></div>"
+    + '<div class="ti"><b>' + esc(d.name) + (d.pin && !g ? ' <span class="hot-t">ด่วน</span>' : "") + "</b><span>" + esc(st) + " · จดโดย " + esc(d.by || "ร้าน") + "</span></div></div>"
+    + '<div class="wh2">' + MI.pin + "<span>" + (s.wh ? (s.unk ? "เก็บมาจาก " : "ไปเก็บที่ ") + "<b>" + esc(s.wh) + "</b>" : "ไม่ได้ระบุที่เก็บ · ถามร้านในแชทได้") + "</span></div>";
+}
+function msOvOpen(id) {
+  var d = msNote(id); if (!d || !d.bk) return;
+  MS.op = id;
+  var ov = $("misOv");
+  ov.innerHTML = '<div class="mov"><div class="hd2"><button type="button" data-mback>‹ กลับ</button><b>งานตะกร้า</b></div>'
+    + '<div class="bd" id="msBd"><div id="msTop"></div><div class="ch2" id="msChat"></div><p class="nomo">ลูกน้องไม่เห็นยอดเงิน</p></div>'
+    + '<div class="ft"><div class="rp"><textarea id="msTx" rows="1" maxlength="500" placeholder="ส่งข้อความถึงร้าน…"></textarea><button type="button" id="msSend" disabled>ส่ง</button></div>'
+    + '<div class="gotr"><button type="button" class="btn gotb" id="msGot" hidden>เก็บแล้ว</button><button type="button" class="btn ghost gotb" id="msNf" hidden>ไม่เจอตะกร้า</button></div></div></div>';
+  ov.hidden = false;
+  try { document.body.style.overflow = "hidden"; } catch (e) {}
+  msOvRefresh(true);
+}
+function msOvRefresh(scrollEnd) {
+  if (!MS.op) return;
+  var d = msNote(MS.op), bd = $("msBd");
+  if (!d || !d.bk) {   // โน้ตปิดไปแล้ว (ร้านคืนเงิน/ยกเลิก) → หายจากรายการค้าง
+    if ($("msTop")) $("msTop").innerHTML = '<div class="inf">งานนี้ร้านปิดไปแล้ว</div>';
+    if ($("msGot")) $("msGot").hidden = true;
+    if ($("msNf")) $("msNf").hidden = true;
+    return;
+  }
+  var atEnd = bd ? (bd.scrollHeight - bd.scrollTop - bd.clientHeight < 60) : true;
+  $("msTop").innerHTML = msTopHtml(d);
+  $("msChat").innerHTML = msChat(d);
+  var go = d.bk.st === "go" && !d.bk.nf;
+  $("msGot").hidden = !go; $("msGot").textContent = d.bk.ask ? "เจอแล้ว · ใส่จำนวน" : "เก็บแล้ว";
+  $("msNf").hidden = !(go && d.bk.ask);
+  if (bd && (scrollEnd || atEnd)) bd.scrollTop = bd.scrollHeight;
+}
+function msOvClose() {
+  MS.op = null; var ov = $("misOv"); ov.hidden = true; ov.innerHTML = "";
+  try { document.body.style.overflow = ""; } catch (e) {}
+}
+
+/* ── V5.2 คิวในเครื่อง: ของที่ยังไม่ขึ้นคลาวด์เก็บไว้ในเครื่อง ปิดหน้าแล้วเปิดใหม่ส่งต่อเอง ──
+   u = ข้อความ/เหตุการณ์ต่อท้ายโน้ต · c = โน้ตใหม่ (กองไม่รู้เจ้าของ) · i = ภาพเต็ม */
+var MSQ_K = "tospon_mispend_v1", MSQ_GO = {};
+function msqRd() { try { var v = JSON.parse(localStorage.getItem(MSQ_K) || "null"); if (v && typeof v === "object") { v.u = v.u || {}; v.c = v.c || {}; v.i = v.i || {}; return v; } } catch (e) {} return { u: {}, c: {}, i: {} }; }
+function msqWr(v) { try { localStorage.setItem(MSQ_K, JSON.stringify(v)); } catch (e) { console.warn("[ภารกิจ] เก็บในเครื่องไม่ได้", e); } }
+function msqAddU(id, reps) { var q = msqRd(); q.u[id] = (q.u[id] || []).concat(reps.filter(function (r) { return !(q.u[id] || []).some(function (x) { return x.i === r.i; }); })); msqWr(q); }
+function msqDelU(id, reps) { var q = msqRd(); if (!q.u[id]) return; var ids = reps.map(function (r) { return r.i; }); q.u[id] = q.u[id].filter(function (x) { return ids.indexOf(x.i) < 0; }); if (!q.u[id].length) delete q.u[id]; msqWr(q); }
+function msqLoad() { var q = msqRd(); Object.keys(q.u).forEach(function (id) { var p = MS.pend[id] = MS.pend[id] || []; q.u[id].forEach(function (r) { if (!p.some(function (x) { return x.i === r.i; })) p.push(r); }); }); }
+function msqFlush() {
+  if (!MS.col) return; var q = msqRd(), FV = firebase.firestore.FieldValue;
+  Object.keys(q.i).forEach(function (ig) { if (MSQ_GO["i" + ig]) return; MSQ_GO["i" + ig] = 1; var o = q.i[ig];
+    MS.img.doc(ig).set(o).then(function () { var x = msqRd(); delete x.i[ig]; msqWr(x); }, function (e) { if ((e && e.code) === "permission-denied") { var x = msqRd(); delete x.i[ig]; msqWr(x); } }).then(function () { delete MSQ_GO["i" + ig]; }); });
+  Object.keys(q.c).forEach(function (id) { if (MSQ_GO["c" + id]) return; MSQ_GO["c" + id] = 1; var o = q.c[id], doc = {}; for (var k in o) doc[k] = o[k]; doc.ts = FV.serverTimestamp(); doc.upd = FV.serverTimestamp();
+    MS.col.doc(id).get().then(function (s) { return s.exists ? null : MS.col.doc(id).set(doc); })
+      .then(function () { var x = msqRd(); delete x.c[id]; msqWr(x); misDraw(); msPoke(); }, function () {}).then(function () { delete MSQ_GO["c" + id]; }); });
+  Object.keys(q.u).forEach(function (id) { if (MSQ_GO["u" + id]) return; var reps = q.u[id]; if (!reps || !reps.length) return; MSQ_GO["u" + id] = 1;
+    MS.col.doc(id).update({ reps: FV.arrayUnion.apply(FV, reps), upd: FV.serverTimestamp() })
+      .then(function () { msqDelU(id, reps); msPoke(); }, function (e) { var c = (e && e.code) || "err"; if (c === "not-found" || c === "permission-denied") { msqDelU(id, reps); MS.pend[id] = (MS.pend[id] || []).filter(function (r) { return !reps.some(function (x) { return x.i === r.i; }); }); misDraw(); } })
+      .then(function () { delete MSQ_GO["u" + id]; }); });
+}
+window.addEventListener("online", function () { setTimeout(msqFlush, 1500); });
+setInterval(function () { var q = msqRd(); if (Object.keys(q.u).length || Object.keys(q.c).length || Object.keys(q.i).length) msqFlush(); }, 60000);
+
+/* ── เขียนลงโน้ต ── */
+function msPush(id, reps) {
+  (MS.pend[id] = MS.pend[id] || []).push.apply(MS.pend[id], reps);
+  msqAddU(id, reps);
+  misDraw(); msOvRefresh(true);
+  var FV = firebase.firestore.FieldValue;
+  MSQ_GO["u" + id] = 1;
+  return msTimeout(MS.col.doc(id).update({ reps: FV.arrayUnion.apply(FV, reps), upd: FV.serverTimestamp() }), 15000)
+    .then(function () { delete MSQ_GO["u" + id]; msqDelU(id, reps); msPoke(); return true; }, function (e) {
+      var c = (e && e.code) || "err";
+      if (c === "timeout") { delete MSQ_GO["u" + id]; toast("ยังส่งไม่ขึ้น · เก็บไว้ในเครื่องแล้ว จะส่งเองเมื่อมีเน็ต ปิดหน้าได้", true); return false; }
+      delete MSQ_GO["u" + id]; msqDelU(id, reps);
+      MS.pend[id] = (MS.pend[id] || []).filter(function (r) { return reps.indexOf(r) < 0; });
+      misDraw(); msOvRefresh();
+      toast(c === "permission-denied" ? "คลาวด์ไม่ให้สิทธิ์บันทึก · ถ่ายจอส่งให้เจ้าของ" : c === "not-found" ? "งานนี้ถูกลบไปแล้ว" : "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง", true);
+      return false;
+    });
+}
+function msImgRep(im, cap, at) {
+  var r = { i: msRid(), k: "r", t: "[ภาพ]" + (cap ? " " + cap : ""), by: msMe(), at: at || Date.now(), im: im.thumb, ig: im.ig, iw: im.w, ih: im.h };
+  return r;
+}
+function msImgSave(im, nid, at) {
+  if (!MS.img) return Promise.resolve(false);
+  var o = { d: im.full, nid: nid, at: at, by: msMe(), w: im.w, h: im.h }, q = msqRd(); q.i[im.ig] = o; msqWr(q); MSQ_GO["i" + im.ig] = 1;
+  return MS.img.doc(im.ig).set(o).then(function () { var x = msqRd(); delete x.i[im.ig]; msqWr(x); delete MSQ_GO["i" + im.ig]; return true; }, function (e) { delete MSQ_GO["i" + im.ig]; console.warn("[ภารกิจ] ส่งภาพเต็มไม่สำเร็จ จะลองใหม่", e && e.code); return false; });
+}
+function msSendText() {
+  var ta = $("msTx"), t = (ta.value || "").trim(); if (!t || !MS.op) return;
+  ta.value = ""; msAutoH(ta); $("msSend").disabled = true;
+  msPush(MS.op, [{ i: msRid(), k: "r", t: t.slice(0, 500), by: msMe(), at: Date.now() }]);
+}
+function msAutoH(ta) { ta.style.height = "auto"; ta.style.height = Math.min(110, ta.scrollHeight) + "px"; }
+
+/* ── ภาพ: ย่อในเครื่อง (ภาพเต็ม ≤150KB · ภาพเล็ก 160px ติดไปกับข้อความ) — วิธีเดียวกับโน้ต ── */
+function msLoadImg(file) {
+  return new Promise(function (res, rej) {
+    var u = null; try { u = URL.createObjectURL(file); } catch (e) {}
+    var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error("เปิดภาพนี้ไม่ได้")); };
+    if (u) im.src = u; else { var fr = new FileReader(); fr.onload = function () { im.src = fr.result; }; fr.onerror = function () { rej(new Error("อ่านไฟล์ไม่ได้")); }; fr.readAsDataURL(file); }
+  });
+}
+function msEnc(im, M, q) {
+  var W = im.naturalWidth || im.width, H = im.naturalHeight || im.height, sc = Math.min(1, M / Math.max(W, H)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(W * sc)); c.height = Math.max(1, Math.round(H * sc));
+  var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); try { g.imageSmoothingQuality = "high"; } catch (e) {}
+  g.drawImage(im, 0, 0, c.width, c.height);
+  return { d: c.toDataURL("image/jpeg", q), w: c.width, h: c.height };
+}
+function msCompress(im) {
+  var M = 1024, q = .72, f = msEnc(im, M, q);
+  while (f.d.length > 150000 && q > .45) { q -= .08; f = msEnc(im, M, q); }
+  while (f.d.length > 150000 && M > 500) { M = Math.round(M * .8); f = msEnc(im, M, .6); }
+  var t = msEnc(im, 160, .6);
+  return { full: f.d, thumb: t.d, w: f.w, h: f.h, ig: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+}
+var _msPickCb = null;
+function msPick(cb) { _msPickCb = cb; var i = $("msFile"); i.value = ""; i.click(); }
+function msOnFile() {
+  var f = $("msFile").files && $("msFile").files[0], cb = _msPickCb; _msPickCb = null; if (!f || !cb) return;
+  cb({ busy: 1 });
+  msLoadImg(f).then(function (im) { var r = msCompress(im); try { if (/^blob:/.test(im.src)) URL.revokeObjectURL(im.src); } catch (e) {} cb(r); },
+    function (e) { cb(null); toast((e && e.message) || "เปิดภาพนี้ไม่ได้ ลองเลือกภาพอื่น", true); });
+}
+
+/* ── แผ่น "เก็บแล้ว" ── */
+function msShOpen() { var d = msNote(MS.op); if (!d || !d.bk || d.bk.st !== "go") return; MS.sh = { id: d.id, v: "", im: null, busy: false }; msShDraw(); }
+function msShDraw() {
+  var host = $("misSh"), S = MS.sh; if (!S) { host.hidden = true; host.innerHTML = ""; return; }
+  var d = msNote(S.id), s = d && d.bk; if (!s) { MS.sh = null; msShDraw(); return; }
+  var n = +S.v || 0, nb = "";
+  if (n && s.n && n < s.n) nb = '<div class="nt3 r">น้อยกว่าที่แจ้ง ' + s.n + " ใบ · ร้านจะได้รับแจ้งให้เช็ก</div>";
+  else if (n && s.n && n > s.n) nb = '<div class="nt3 y">มากกว่าที่แจ้ง ' + s.n + " ใบ · ลงตามที่เก็บได้จริง</div>";
+  else if (n && s.n) nb = '<div class="nt3 g">ครบตามที่แจ้ง</div>';
+  var k = ""; ["1", "2", "3", "4", "5", "6", "7", "8", "9"].forEach(function (x) { k += '<button type="button" data-k="' + x + '">' + x + "</button>"; });
+  k += '<button type="button" class="al" data-k="full"' + (s.n ? "" : " disabled") + ">" + (s.n ? "ครบ " + s.n : "–") + '</button><button type="button" data-k="0">0</button><button type="button" data-k="bs" aria-label="ลบ">⌫</button>';
+  var im = S.im, ph = im && im.busy ? '<span class="pi">' + MI.cam + "</span><span>กำลังย่อรูป…</span>"
+    : im ? '<span class="pi"><img src="' + im.thumb + '" alt=""><button type="button" class="x" data-shimx aria-label="เอาออก">×</button></span><span>แนบรูปแล้ว</span>'
+    : '<span class="pi">' + MI.cam + '</span><button type="button" class="lk" data-shcam>ถ่ายรูปลัง (ไม่บังคับ)</button>';
+  host.innerHTML = '<div class="sh3"><div class="bk3" data-shx></div><div class="pn3"><h4>เก็บแล้ว · ' + esc(d.name) + "<small>" + (s.n ? "ร้านแจ้ง " + s.n + " ใบ" : "ไม่รู้จำนวนที่แจ้ง") + (s.wh ? " · " + esc(s.wh) : "") + "</small></h4>"
+    + '<div class="nm3">' + (S.v || "0") + "<small>ใบ</small></div>" + nb + '<div class="kp3">' + k + "</div>"
+    + '<div class="ph3">' + ph + "</div>"
+    + '<div class="pr4"><button type="button" class="btn ghost" data-shx>ยกเลิก</button><button type="button" class="btn" data-shok' + (n && !(im && im.busy) && !S.busy ? "" : " disabled") + ">บันทึก " + (n || "") + " ใบ</button></div></div></div>";
+  host.hidden = false;
+}
+function msShSave() {
+  var S = MS.sh; if (!S || S.busy) return;
+  var d = msNote(S.id), s = d && d.bk, n = Math.round(+S.v || 0);
+  if (!s || s.st !== "go") { MS.sh = null; msShDraw(); toast("งานนี้มีคนกดเก็บแล้ว", true); return; }
+  if (!(n > 0) || (S.im && S.im.busy)) return;
+  var now = Date.now(), reps = [];
+  if (S.im) { reps.push(msImgRep(S.im, "ตะกร้าที่เก็บ " + n + " ใบ", now)); msImgSave(S.im, d.id, now); }
+  var g = { i: msRid(), k: "bk", a: "got", got: n, pr: MS.pr, by: msMe(), at: now + 1 }; if (s.n) g.of = s.n;
+  reps.push(g);
+  MS.sh = null; msShDraw();
+  msPush(d.id, reps).then(function (ok) { if (ok) toast(s.n && n < s.n ? "บันทึกแล้ว · แจ้งร้านให้เช็ก (แจ้ง " + s.n + " ได้ " + n + ")" : "บันทึก เก็บแล้ว " + n + " ใบ · ร้านเห็นแล้ว"); });
+}
+
+/* V5.1 ลูกค้าทวง (งานด่วน): ไปดูแล้วไม่เจอ → เด้งกลับไปให้ร้านตัดสินใจ */
+function msNfSave() {
+  var d = msNote(MS.op), s = d && d.bk; if (!s || s.st !== "go" || s.nf) return;
+  msPush(d.id, [{ i: msRid(), k: "bk", a: "nf", by: msMe(), at: Date.now() }]).then(function (ok) { if (ok) toast("แจ้งร้านแล้วว่าไม่เจอตะกร้า"); });
+}
+/* ── ตะกร้าไม่รู้เจ้าของ ── */
+function msWhOpts() {
+  var a = []; msAll().forEach(function (d) { var w = d.bk.wh; if (w && a.indexOf(w) < 0 && !d.bk.unk) a.push(w); });
+  a.sort(); if (a.indexOf("ที่ร้าน") < 0) a.push("ที่ร้าน"); a.push("อื่นๆ"); return a;
+}
+function msUnOpen() { MS.un = { n: "", wh: "", wx: "", ims: [], note: "", busy: false }; msUnDraw(); }
+function msUnOk() { var U = MS.un; return U && +U.n > 0 && U.ims.length && !U.ims.some(function (x) { return x.busy; }) && (U.wh && (U.wh !== "อื่นๆ" || U.wx.trim())); }
+function msUnDraw() {
+  var host = $("misUn"), U = MS.un; if (!U) { host.hidden = true; host.innerHTML = ""; try { document.body.style.overflow = MS.op ? "hidden" : ""; } catch (e) {} return; }
+  var ph = U.ims.map(function (im, i) { return im.busy ? '<span class="pi">' + MI.cam + "</span>" : '<span class="pi"><img src="' + im.thumb + '" alt=""><button type="button" class="x" data-unimx="' + i + '" aria-label="เอาออก">×</button></span>'; }).join("");
+  if (U.ims.length < 3) ph += '<span class="pi">' + MI.cam + '</span><button type="button" class="lk" data-uncam>' + (U.ims.length ? "เพิ่มรูป" : "ถ่ายรูป") + "</button>";
+  if (!U.ims.length) ph += '<span class="req">ยังไม่มีรูป</span>';
+  host.innerHTML = '<div class="mov"><div class="hd2"><button type="button" data-unx>ยกเลิก</button><b>ตะกร้าไม่รู้เจ้าของ</b></div><div class="bd">'
+    + '<div class="fl4"><label for="unN">จำนวนที่เก็บมา</label><input class="inp" id="unN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="เช่น 30" value="' + esc(U.n) + '"></div>'
+    + '<div class="fl4"><label>เก็บมาจากไหน</label><div class="chs">' + msWhOpts().map(function (w) { return '<button type="button" class="' + (U.wh === w ? "on" : "") + '" data-unw="' + esc(w) + '">' + esc(w) + "</button>"; }).join("") + "</div>"
+    + (U.wh === "อื่นๆ" ? '<input class="inp" id="unWx" maxlength="40" placeholder="พิมพ์ที่ที่เก็บมา" value="' + esc(U.wx) + '">' : "") + "</div>"
+    + '<div class="fl4"><label>รูป (ต้องมีอย่างน้อย 1 รูป · ร้านใช้รูปจับคู่เจ้าของ)</label><div class="ph3">' + ph + "</div></div>"
+    + '<div class="fl4"><label for="unNote">หมายเหตุ (ไม่ใส่ก็ได้)</label><input class="inp" id="unNote" maxlength="200" placeholder="เช่น ลังสีเขียว มีชื่อเขียนข้าง" value="' + esc(U.note) + '"></div>'
+    + '<p class="nomo">ร้านจะจับคู่กับลูกค้าทีหลัง ไม่ต้องรู้ว่าของใคร</p></div>'
+    + '<div class="ft"><button type="button" class="btn" id="unOk"' + (msUnOk() && !U.busy ? "" : " disabled") + ">" + (U.busy ? "กำลังบันทึก…" : "บันทึก" + (+U.n > 0 ? " " + (+U.n) + " ใบ" : "")) + "</button></div></div>";
+  host.hidden = false;
+  try { document.body.style.overflow = "hidden"; } catch (e) {}
+}
+function msUnSync() { var b = $("unOk"), U = MS.un; if (!b || !U) return; b.disabled = !(msUnOk() && !U.busy); b.textContent = U.busy ? "กำลังบันทึก…" : "บันทึก" + (+U.n > 0 ? " " + (+U.n) + " ใบ" : ""); }
+function msUnSave() {
+  var U = MS.un; if (!U || U.busy || !msUnOk()) return;
+  if (!MS.col) { toast("ยังต่อคลาวด์งานไม่ได้ · ลองใหม่อีกครั้ง", true); return; }
+  var n = +U.n, wh = U.wh === "อื่นๆ" ? U.wx.trim() : U.wh, now = Date.now(), by = msMe(), FV = firebase.firestore.FieldValue;
+  var id = "n" + now.toString(36) + Math.random().toString(36).slice(2, 7);
+  var reps = [{ i: msRid(), k: "bk", a: "set", st: "got", n: n, got: n, pr: MS.pr, wh: wh, unk: 1, by: by, at: now }];
+  U.ims.forEach(function (im, i) { reps.push(msImgRep(im, i ? "" : "ตะกร้าไม่รู้เจ้าของ " + n + " ใบ", now + 1 + i)); });
+  var doc = { id: id, name: UNK_NAME, text: "เก็บมาจาก " + wh + (U.note.trim() ? " · " + U.note.trim() : ""), at: now, by: by, day: "", src: "staff",
+              st: "open", pin: false, reps: reps, ts: FV.serverTimestamp(), upd: FV.serverTimestamp() };
+  U.busy = true; msUnSync();
+  var plain = {}; for (var k in doc) if (k !== "ts" && k !== "upd") plain[k] = doc[k];
+  var q = msqRd(); q.c[id] = plain; U.ims.forEach(function (im, i) { q.i[im.ig] = { d: im.full, nid: id, at: now + 1 + i, by: by, w: im.w, h: im.h }; }); msqWr(q);
+  MSQ_GO["c" + id] = 1; U.ims.forEach(function (im) { MSQ_GO["i" + im.ig] = 1; });
+  function unq(keep) { delete MSQ_GO["c" + id]; U.ims.forEach(function (im) { delete MSQ_GO["i" + im.ig]; }); if (keep) return; var x = msqRd(); delete x.c[id]; U.ims.forEach(function (im) { delete x.i[im.ig]; }); msqWr(x); }
+  var b = MS.col.firestore.batch();
+  b.set(MS.col.doc(id), doc);
+  U.ims.forEach(function (im, i) { b.set(MS.img.doc(im.ig), { d: im.full, nid: id, at: now + 1 + i, by: by, w: im.w, h: im.h }); });
+  msTimeout(b.commit(), 20000).then(function () {
+    unq(false); MS.un = null; msUnDraw(); misDraw(); msPoke(); toast("บันทึกแล้ว · ร้านจะจับคู่เจ้าของทีหลัง");
+  }, function (e) {
+    var c = (e && e.code) || "err";
+    if (c === "timeout") { unq(true); MS.un = null; msUnDraw(); misDraw(); toast("ยังส่งไม่ขึ้น · เก็บไว้ในเครื่องแล้ว จะส่งเองเมื่อมีเน็ต ปิดหน้าได้", true); return; }
+    unq(false); U.busy = false; msUnSync();
+    toast(c === "permission-denied" ? "คลาวด์ไม่ให้สิทธิ์บันทึก · ถ่ายจอส่งให้เจ้าของ" : "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง", true);
+  });
+}
+
+/* ── ดูรูปเต็ม ── */
+function msView(ri) {
+  var d = msNote(MS.op); if (!d) return; var r = (d.reps || []).filter(function (x) { return x && x.i === ri; })[0]; if (!r) return;
+  var v = $("misVw");
+  v.innerHTML = '<div class="vw"><div class="vt"><span>' + esc((r.by || "") + " · " + msWhen(r.at)) + '</span><button type="button" data-vwx aria-label="ปิด">×</button></div><div class="vi"><img src="' + esc(r.im) + '" alt="ภาพ"></div><div class="vs" id="vwS">' + (r.ig ? "กำลังโหลดรูปเต็ม…" : "") + "</div></div>";
+  v.hidden = false;
+  if (!r.ig || !MS.img) return;
+  MS.img.doc(r.ig).get().then(function (s) { var x = s.exists ? (s.data() || {}) : null, im = v.querySelector(".vi img");
+    if (x && x.d && im) { im.src = x.d; $("vwS").textContent = ""; } else if ($("vwS")) $("vwS").textContent = "ยังไม่มีรูปเต็ม · แสดงรูปเล็กแทน"; },
+    function () { if ($("vwS")) $("vwS").textContent = "โหลดรูปเต็มไม่ได้ · เช็กเน็ต"; });
+}
+
+/* ── ต่อสาย ── */
+/* ── V5.3 แจ้งเตือนบนหน้าล็อก: สมัครกับตัวแจ้งเตือน (กลุ่มลูกน้อง) · ไม่ได้รับแจ้งเตือนสลิป ไม่มียอดเงิน ── */
+var MS_PUSH_URL = "https://slip.bitkittipon.workers.dev", MS_PUSH = { busy: false, msg: "" };
+function msPushState() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || typeof Notification === "undefined") return "no";
+  if (Notification.permission === "denied") return "denied";
+  var on = false; try { on = localStorage.getItem("misPushOn") === "1"; } catch (e) {}
+  return on && Notification.permission === "granted" ? "on" : "off";
+}
+function msPushBox() {
+  var st = msPushState(), t, b = "";
+  if (MS_PUSH.busy) t = "กำลังเปิดแจ้งเตือน…";
+  else if (MS_PUSH.msg) t = MS_PUSH.msg;
+  else if (st === "on") t = "แจ้งเตือนบนหน้าล็อกเปิดอยู่ · งานใหม่เด้งแม้ปิดหน้านี้";
+  else if (st === "no") t = "ไอโฟน: กดปุ่มแชร์ › เพิ่มไปยังหน้าจอโฮม แล้วเปิดหน้านี้จากไอคอนนั้น จึงจะเปิดแจ้งเตือนบนหน้าล็อกได้";
+  else if (st === "denied") t = "เครื่องนี้ปิดแจ้งเตือนของหน้านี้ไว้ · เปิดได้ที่ ตั้งค่า › การแจ้งเตือน";
+  else { t = "เปิดหน้านี้ค้างไว้ งานใหม่ขึ้นเองทันที · เปิดแจ้งเตือนไว้ งานใหม่จะเด้งแม้ปิดหน้านี้"; b = '<button type="button" class="pbt" data-pushon>เปิดแจ้งเตือน</button>'; }
+  return '<div class="inf pin2"><span>' + esc(t) + "</span>" + b + "</div>";
+}
+function msB64(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function msPushOn() {
+  if (MS_PUSH.busy) return; MS_PUSH.busy = true; MS_PUSH.msg = ""; misDraw();
+  var done = function (m) { MS_PUSH.busy = false; MS_PUSH.msg = m || ""; misDraw(); };
+  Promise.resolve().then(function () {
+    if (msPushState() === "no") throw new Error("no");
+    return Notification.requestPermission();
+  }).then(function (p) {
+    if (p !== "granted") throw new Error("ไม่ได้อนุญาตการแจ้งเตือน · เปิดได้ที่ ตั้งค่า › การแจ้งเตือน");
+    return navigator.serviceWorker.register("./sw.js").then(function () { return navigator.serviceWorker.ready; });
+  }).then(function (reg) {
+    return fetch(MS_PUSH_URL + "/vapid").then(function (r) { return r.json(); }).then(function (k) {
+      return reg.pushManager.getSubscription().then(function (sub) { return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: msB64(k.key) }); });
+    });
+  }).then(function (sub) {
+    var u = AUTH.currentUser; if (!u) throw new Error("ยังไม่ได้เข้าสู่ระบบ");
+    return u.getIdToken().then(function (tok) {
+      return fetch(MS_PUSH_URL + "/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: JSON.stringify({ sub: sub.toJSON(), who: msMe(), role: "staff" }) });
+    });
+  }).then(function (r) {
+    if (!r.ok) throw new Error("ตัวแจ้งเตือนตอบ " + r.status);
+    try { localStorage.setItem("misPushOn", "1"); } catch (e) {}
+    done(""); toast("เปิดแจ้งเตือนแล้ว");
+  }).catch(function (e) { var m = (e && e.message) || String(e); done(m === "no" ? "" : "เปิดไม่สำเร็จ: " + m); });
+}
+/* บันทึกขึ้นคลาวด์สำเร็จ → สะกิดตัวแจ้งเตือนให้ดูโน้ตทันที (ไม่ส่งข้อมูลอะไรไป · ถี่สุด 3 วินาทีครั้ง) */
+var MS_PK = 0, MS_PKT = 0;
+function msPoke() { var t = Date.now(); clearTimeout(MS_PKT); if (t - MS_PK < 3000) { MS_PKT = setTimeout(msPoke, 3000 - (t - MS_PK)); return; } MS_PK = t;
+  try { fetch(MS_PUSH_URL + "/push/poke", { method: "POST", mode: "cors", keepalive: true }).catch(function () {}); } catch (e) {} }
+function misBind() {
+  $("mis").addEventListener("click", function (e) { if (e.target.closest("[data-pushon]")) { e.stopPropagation(); msPushOn(); } }, true);
+  try { if ("serviceWorker" in navigator) {
+    if (msPushState() === "on") navigator.serviceWorker.register("./sw.js").catch(function () {});
+    navigator.serviceWorker.addEventListener("message", function (e) { var d = e.data || {}; if (d.type === "bk-open") { misTab("mis"); if (d.nid && MS.notes[d.nid]) msOvOpen(d.nid); } });
+  } } catch (e) {}
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) { b.addEventListener("click", function () { misTab(b.getAttribute("data-tab")); }); });
+  $("btnUnk").addEventListener("click", msUnOpen);
+  $("msFile").addEventListener("change", msOnFile);
+  $("mis").addEventListener("click", function (e) { var c = e.target.closest("[data-op]"); if (c) msOvOpen(c.getAttribute("data-op")); });
+  var ov = $("misOv");
+  ov.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("[data-mback]")) { msOvClose(); return; }
+    if (t.closest("#msSend")) { msSendText(); return; }
+    if (t.closest("#msGot")) { msShOpen(); return; }
+    if (t.closest("#msNf")) { msNfSave(); return; }
+    var im = t.closest("img.ni"); if (im) { msView(im.getAttribute("data-ri")); return; }
+  });
+  ov.addEventListener("input", function (e) { if (e.target.id === "msTx") { msAutoH(e.target); $("msSend").disabled = !e.target.value.trim(); } });
+  var sh = $("misSh");
+  sh.addEventListener("click", function (e) {
+    var t = e.target, S = MS.sh, d; if (!S) return;
+    if (t.closest("[data-shx]")) { MS.sh = null; msShDraw(); return; }
+    if (t.closest("[data-shok]")) { msShSave(); return; }
+    if (t.closest("[data-shimx]")) { S.im = null; msShDraw(); return; }
+    if (t.closest("[data-shcam]")) { msPick(function (r) { if (MS.sh !== S) return; S.im = r; msShDraw(); }); return; }
+    if ((d = t.closest("[data-k]"))) { var k = d.getAttribute("data-k"), v = S.v, x = msNote(S.id);
+      if (k === "bs") v = v.slice(0, -1); else if (k === "full") v = String((x && x.bk && x.bk.n) || ""); else if (v.length < 3) v = (v === "0" ? "" : v) + k;
+      S.v = v; msShDraw(); }
+  });
+  var un = $("misUn");
+  un.addEventListener("click", function (e) {
+    var t = e.target, U = MS.un, d; if (!U) return;
+    if (t.closest("[data-unx]")) { MS.un = null; msUnDraw(); return; }
+    if (t.closest("#unOk")) { msUnSave(); return; }
+    if ((d = t.closest("[data-unw]"))) { U.wh = d.getAttribute("data-unw"); msUnDraw(); if (U.wh === "อื่นๆ" && $("unWx")) $("unWx").focus(); return; }
+    if ((d = t.closest("[data-unimx]"))) { U.ims.splice(+d.getAttribute("data-unimx"), 1); msUnDraw(); return; }
+    if (t.closest("[data-uncam]")) { var slot = { busy: 1 }; msPick(function (r) { if (MS.un !== U) return; var i = U.ims.indexOf(slot);
+        if (r && r.busy) { if (i < 0) U.ims.push(slot); } else if (r) { if (i < 0) U.ims.push(r); else U.ims[i] = r; } else if (i >= 0) U.ims.splice(i, 1);
+        msUnDraw(); }); return; }
+  });
+  un.addEventListener("input", function (e) {
+    var U = MS.un; if (!U) return;
+    if (e.target.id === "unN") { var v = e.target.value.replace(/\D/g, "").slice(0, 3); if (v !== e.target.value) e.target.value = v; U.n = v; }
+    if (e.target.id === "unWx") U.wx = e.target.value;
+    if (e.target.id === "unNote") U.note = e.target.value;
+    msUnSync();
+  });
+  $("misVw").addEventListener("click", function (e) { if (e.target.closest("[data-vwx]") || e.target.classList.contains("vi")) { var v = $("misVw"); v.hidden = true; v.innerHTML = ""; } });
+  misTab("mis");   // เปิดมาเจอภารกิจก่อนทุกครั้ง
+}
+misBind();
 </script>
 </body>
 </html>
