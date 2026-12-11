@@ -92,6 +92,25 @@ input.f::placeholder{color:var(--dim);font-weight:400;font-size:13px}
 input.f:focus{border-color:var(--slate)}
 input.f.has{border-color:var(--amber)}
 
+/* V5.5 รอบที่ส่ง — การ์ดกรอบเทา เวลาเกาะบนขอบ · บรรทัดเดียว เกินสองรอบเลื่อนดูทางขวา */
+.hd.c4t,.row.c4t{grid-template-columns:minmax(0,1fr) 44px 58px 64px;gap:6px}
+.rcp{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:1px;padding-top:7px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rcp::-webkit-scrollbar{display:none}
+.rc{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;
+  border:1.5px solid #D1D5DB;border-radius:7px;padding:0 5px;height:21px;font-size:11px;
+  color:#6B6B70;white-space:nowrap;background:#fff;font-weight:400}
+.rc u{position:absolute;top:-7px;left:4px;padding:0 2px;background:#fff;font-size:7.2px;
+  line-height:10px;color:#9A9AA0;text-decoration:none;font-weight:400}
+.rc b{color:#1C1C1E;font-size:12.5px;font-weight:400}
+.rp{flex:0 0 auto;color:#8E8E93;font-size:12px}
+.nm .nos{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:1px}
+.sd{text-align:center;font-variant-numeric:tabular-nums}
+.sd b{display:block;font-size:15px;font-weight:700;color:var(--green)}
+.sd b.z{color:var(--dim);font-weight:400}
+.sd small{display:block;font-size:10.5px;font-weight:600;line-height:1.2}
+.sd small.lack{color:#C2410C} .sd small.full{color:#15803D} .sd small.more{color:#1D4ED8}
+
 /* ผลของวันย้อนหลัง */
 .pin{text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .pin.short{color:var(--red)} .pin.over{color:var(--green)} .pin.even{color:#A8A29E;font-weight:500}
@@ -384,7 +403,7 @@ firebase.initializeApp({
 var AUTH = firebase.auth();
 var DB   = firebase.database();
 
-var APP_VERSION = "ลูกน้อง V5.4";
+var APP_VERSION = "ลูกน้อง V5.5";
 var BACK_DAYS   = 2;          // ดูย้อนหลังได้กี่วัน (แตะไม่ได้)
 
 /* ── ตัวช่วยเล็กๆ ─────────────────────────────────────── */
@@ -659,10 +678,25 @@ function inboxOf(d, id, onlyPending) {
     var r = box[k];
     if (!r || r.c !== id || !(+r.q > 0)) return;
     if (onlyPending && r.a) return;
-    out.push({ k: k, q: +r.q, t: +r.t || 0, n: r.n || "" });
+    out.push({ k: k, b: String(r.b || k), q: +r.q, t: +r.t || 0, n: r.n || "" });
   });
   out.sort(function (a, b) { return a.t - b.t; });
   return out;
+}
+// V5.5: การ์ดรอบที่ส่ง · รวมตามรหัสรอบ b (รอบเดียวมีหลายรายการก็เป็นการ์ดเดียว)
+function roundChips(rows) {
+  var g = {}, list = [];
+  (rows || []).forEach(function (r) {
+    var k = r.b || r.k;
+    if (!g[k]) { g[k] = { t: r.t, q: 0 }; list.push(g[k]); }
+    g[k].q += r.q;
+    if (r.t && (!g[k].t || r.t < g[k].t)) g[k].t = r.t;
+  });
+  if (!list.length) return "";
+  list.sort(function (a, b) { return a.t - b.t; });
+  return '<div class="rcp">' + list.map(function (x) {
+    return '<span class="rc"><u>' + hhmm(x.t).replace(":", ".") + '</u><b>' + x.q + '</b>ใบ</span>';
+  }).join('<span class="rp">+</span>') + '</div>';
 }
 function inboxSum(d, id, onlyPending) {
   return inboxOf(d, id, onlyPending).reduce(function (s, x) { return s + x.q; }, 0);
@@ -706,15 +740,23 @@ function todayCard(d, typed) {
   var h =
     '<div class="day"><div class="dh"><b>' + d.title + " " + d.label + '</b>' +
     '<span>' + d.wd + '</span><span class="tag now">กรอกได้</span></div>' +
-    '<div class="hd c3"><span>คนตัด</span><span>ออกไป</span><span>เก็บมา</span></div>';
+    '<div class="hd c4t"><span>คนตัด</span><span>ออกไป</span><span>ส่งแล้ว</span><span>ส่งเพิ่ม</span></div>';
   CUTTERS.forEach(function (p) {
     var e = ownerEntry(d, p.id);
-    var sent = inboxSum(d, p.id);
+    var rows = inboxOf(d, p.id);
+    var sent = rows.reduce(function (s, x) { return s + x.q; }, 0);
     var val = typed[p.id] != null ? typed[p.id] : "";
-    h += '<div class="row c3">' +
+    var sub = "";
+    if (sent > 0 && e.out > 0) {
+      var left = e.out - sent;
+      sub = left > 0 ? '<small class="lack">ยังขาด ' + left + '</small>'
+          : (left === 0 ? '<small class="full">ครบแล้ว</small>' : '<small class="more">เกิน ' + (-left) + '</small>');
+    }
+    h += '<div class="row c4t">' +
          '<span class="nm">' + esc(p.name) +
-           (sent > 0 ? '<i>ส่งแล้ว ' + sent + ' ใบ</i>' : '') + '</span>' +
+           (sent > 0 ? roundChips(rows) : '<span class="nos">ยังไม่ส่ง</span>') + '</span>' +
          '<span class="ro' + (e.out ? '' : ' z') + '">' + (e.out || "–") + '</span>' +
+         '<span class="sd"><b' + (sent ? '' : ' class="z"') + '>' + (sent || "–") + '</b>' + sub + '</span>' +
          '<span><input class="f' + (val ? ' has' : '') + '" type="text" inputmode="numeric" ' +
            'pattern="[0-9]*" maxlength="4" placeholder="–" data-id="' + esc(p.id) + '" ' +
            'value="' + esc(val) + '"></span>' +
@@ -758,7 +800,7 @@ function pastCard(d) {
     var txt = (e.out === 0 && got === 0) ? "–"
             : (diff === 0 ? "เท่ากัน" : (diff > 0 ? "เกิน " + diff : "ขาด " + (-diff)));
     h += '<div class="row c4">' +
-         '<span class="nm">' + esc(p.name) + '</span>' +
+         '<span class="nm">' + esc(p.name) + roundChips(inboxOf(d, p.id)) + '</span>' +
          '<span class="ro' + (e.out ? '' : ' z') + '">' + (e.out || "–") + '</span>' +
          '<span class="ri' + (got ? '' : ' z') + '">' + (got || "–") + '</span>' +
          '<span class="pin ' + cls + '">' + txt + '</span>' +
