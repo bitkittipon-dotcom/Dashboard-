@@ -295,9 +295,24 @@ input.f.has{border-color:var(--amber)}
 .vw .vs{color:#ccc;text-align:center;font-size:12px;padding:6px 0 calc(10px + env(safe-area-inset-bottom))}
 /* V5.1 ป้ายเหตุการณ์แบบ LINE */
 .sy2{align-self:center;max-width:92%;text-align:center;background:rgba(120,120,128,.42);color:#fff;font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:99px;line-height:1.4}
-.sg{align-self:flex-start;display:flex;flex-direction:column;gap:2px;max-width:86%}
-.sg small{font-size:11px;color:#5E6670;margin:0 4px}
-.sg span{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;background:rgba(120,120,128,.42);color:#fff;font-size:13.5px;font-weight:500;border-radius:4px 14px 14px 14px;padding:6px 11px}
+.sg{align-self:flex-start;display:flex;flex-direction:row;align-items:flex-end;gap:5px;max-width:90%}
+.sg small{flex:none;font-size:11px;color:#5E6670;margin:0 2px 2px}
+.sg span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;align-self:flex-start;background:#C8F0A8;color:#14320A;font-size:13.5px;font-weight:500;border-radius:4px 14px 14px 14px;padding:6px 11px;line-height:1.4}
+.sg.me{align-self:flex-end;flex-direction:row-reverse}.sg.me span{border-radius:14px 4px 14px 14px}
+.so,.tkw .sb{align-self:flex-start;display:flex;flex-direction:row;align-items:flex-end;gap:5px;max-width:90%}
+.so small,.tkw .sb small{flex:none;font-size:11px;color:#5E6670;margin:0 2px 2px}
+.so span,.tkw .sb span{background:#55555A;color:#fff;font-size:13.5px;font-weight:500;border-radius:4px 14px 14px 14px;padding:6px 11px;line-height:1.4}
+.so span i,.tkw .sb span i{font-style:normal;opacity:.8;margin:0 4px}
+.tkw{display:flex;flex-direction:column;gap:7px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tkw .tk{box-shadow:none}.tkw .tk.hot{box-shadow:inset 0 0 0 2px var(--red)}
+.tkw .sb{margin:0 10px}
+.tkw .ca{display:flex;gap:8px;padding:0 10px 10px}.tkw .ca .btn{flex:1;padding:10px 0;font-size:14.5px}
+.tkw.lt{opacity:.62}
+.agt{flex:none;font-size:11px;font-weight:700;border-radius:99px;padding:0 7px;line-height:1.6}
+.agt.new{background:#E6F6EC;color:#15803D}.agt.old{background:#FFF1E6;color:#C2410C}.agt.late{background:#FDECEC;color:#B91C1C}.agt.tmr{background:#EEF3FF;color:#1D4ED8}
+.agt.ask{background:#DC2626;color:#fff;animation:agBl 1s ease-in-out infinite}
+@keyframes agBl{50%{opacity:.35;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.agt.ask{animation:none}}
 .sg span b{font-weight:700}.sg span i{font-style:normal;opacity:.8}
 .sg span svg{flex:none;width:18px;height:18px;padding:3px;box-sizing:border-box;border-radius:50%;background:var(--ic,#6B7280);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sg.ok{--ic:#16A34A}.sg.short{--ic:#DC2626}.sg.over{--ic:#EA8A0C}.sg.unk{--ic:#6D5BD0}.sg.found{--ic:#2563EB}.sg.none{--ic:#57534E}
@@ -403,7 +418,7 @@ firebase.initializeApp({
 var AUTH = firebase.auth();
 var DB   = firebase.database();
 
-var APP_VERSION = "ลูกน้อง V5.5";
+var APP_VERSION = "ลูกน้อง V5.6";
 var BACK_DAYS   = 2;          // ดูย้อนหลังได้กี่วัน (แตะไม่ได้)
 
 /* ── ตัวช่วยเล็กๆ ─────────────────────────────────────── */
@@ -960,7 +975,7 @@ var SP_CFG = {
 };
 var SP_STORE = "tossaporn";
 var UNK_NAME = "ไม่รู้เจ้าของ";
-var MS = { tab: "mis", on: false, notes: {}, ready: false, err: null, unsub: null, starting: false, col: null, img: null,
+var MS = { want: (function () { try { var m = /[?&]nt=([^&#]+)/.exec(location.search); if (m) { history.replaceState(null, "", location.pathname + location.hash); return decodeURIComponent(m[1]); } } catch (e) {} return ""; })(), tab: "mis", on: false, notes: {}, ready: false, err: null, unsub: null, starting: false, col: null, img: null,
            pr: 100, seen: null, op: null, sh: null, un: null, hideT: 0, pend: {}, retryT: 0 };
 var MI = {
   cr: '<svg viewBox="0 0 24 24"><path d="M3 9h18l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.1a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M7 9l3-5M17 9l-3-5M8 13v4M12 13v4M16 13v4"/></svg>',
@@ -988,23 +1003,26 @@ function msBk(d) {
   var s = null, MK = {};
   (d.reps || []).filter(function (r) { return r && (r.k === "bk" || r.k === "open"); }).forEach(function (r) {
       if (r.k === "open") { if (s && MS_CL[s.st]) s.st = s.pv || "got"; return; }
-      if (r.a === "set") { var g = r.st === "got"; s = { st: g ? "got" : "go", n: +r.n || 0, wh: r.wh || "", got: g ? (+r.got || +r.n || 0) : 0, gby: g ? r.by : "", gat: g ? r.at : 0, gi: g ? r.i : "", unk: r.unk ? 1 : 0, sat: r.at || 0, sby: r.by || "", ask: r.ask ? 1 : 0, nf: 0, sp: 0, cf: null, mk: MK }; return; }
+      if (r.a === "set") { var g = r.st === "got"; s = { st: g ? "got" : "go", n: +r.n || 0, wh: r.wh || "", got: g ? (+r.got || +r.n || 0) : 0, gby: g ? r.by : "", gat: g ? r.at : 0, gi: g ? r.i : "", unk: r.unk ? 1 : 0, sat: r.at || 0, sby: r.by || "", ask: r.ask ? 1 : 0, nf: 0, sp: 0, cf: null, mk: MK, due: g ? "" : (r.due || ""), pk: 0, lm: null }; return; }   // V5.6 due = ตะกร้ามาถึงวันไหน
       if (!s) s = { st: "go", n: 0, wh: "", got: 0, unk: 0, ask: 0, nf: 0, sp: 0, cf: null, mk: MK };
       switch (r.a) {
+        case "poke": s.pk = r.at || 1; s.lm = { t: "ไปเก็บมาหรือยัง", at: r.at }; break;   // V5.6 ร้านถาม (ค้างจนกว่าลูกน้องตอบ)
         case "got":
+          s.pk = 0; s.lm = null;
           if (MS_CL[s.st]) { MK[r.i] = "late"; break; }
           if ((s.st === "got" || (s.st === "park" && s.pp === "got")) && !s.unk && !r.from) { var tg = +r.got || 0;
             if (!s.cf && r.by === s.gby && tg === s.got) { MK[r.i] = "dup"; break; }
             if (!s.cf) s.cf = [{ i: s.gi, by: s.gby || "", n: s.got }]; s.cf.push({ i: r.i, by: r.by || "", n: tg }); MK[r.i] = "cf"; break; }
           s.st = "got"; s.got = +r.got || 0; s.gby = r.by || ""; s.gat = r.at || 0; s.gi = r.i; s.cf = null; if (!s.n) s.n = s.got; s.nf = 0; break;
         case "cfx": if (s.cf) { s.got = +r.n || 0; s.cf = null; } break;
-        case "nf": if (s.st === "go") { s.nf = 1; s.nby = r.by || ""; s.nat = r.at || 0; } break;   // V5.1 ลูกค้าทวง: ไปดูแล้วไม่เจอ
-        case "again": s.nf = 0; break;
-        case "ask": s.ask = 1; break;
+        case "nf": s.pk = 0; s.lm = null; if (s.st === "go") { s.nf = 1; s.nby = r.by || ""; s.nat = r.at || 0; } break;   // V5.1 ลูกค้าทวง: ไปดูแล้วไม่เจอ
+        case "again": s.nf = 0; s.lm = { t: "ไปดูอีกรอบ", at: r.at }; break;
+        case "ask": s.ask = 1; s.lm = { t: "ลูกค้าทวง ไปดูตอนนี้", at: r.at }; break;
+        case "urg": s.lm = { t: "งานด่วน ไปเก็บก่อน", at: r.at }; break;
         case "split": s.sp += +r.n || 0; break;
         case "unsplit": s.sp -= +r.n || 0; break;
         case "ungot": if (s.st === "got") { s.st = "go"; s.got = 0; s.gby = ""; s.gat = 0; s.cf = null; } break;
-        case "f1": case "f2": s.n = s.got; break;
+        case "f1": case "f2": s.n = s.got; break;   // f2 แยกเป็นงานใหม่อีกใบ
         case "park": if (s.st !== "park") { s.pp = s.st; s.st = "park"; } break;
         case "unpark": if (s.st === "park") s.st = s.pp || "got"; break;
         case "paid": case "ded": case "cash": case "cancel": if (!MS_CL[s.st]) { s.pv = s.st === "park" ? (s.pp || "got") : s.st; s.st = r.a; } break;
@@ -1026,10 +1044,17 @@ function msAll() {
   Object.keys(q.c).forEach(function (id) { if (MS.notes[id]) return; var o = {}; for (var k in q.c[id]) o[k] = q.c[id][k]; o.id = id; o._pc = 1; o.bk = msBk(o); a.push(o); });
   return a.filter(function (d) { return d && d.bk; });
 }
+/* V5.6 อายุงาน: วันที่ตะกร้ามาถึง (due) หรือวันที่ร้านตั้งงาน · ยังไม่ถึงวัน = มาทีหลัง ยังไม่ต้องไป */
+function msYmd(ms) { return new Date((ms == null ? Date.now() : ms) + 7 * 3600e3).toISOString().slice(0, 10); }
+function msYms(y) { var v = Date.parse(String(y || "") + "T12:00:00+07:00"); return isNaN(v) ? 0 : v; }
+function msDM(y) { var d = new Date(msYms(y) + 7 * 3600e3); return isNaN(d) ? "" : d.getUTCDate() + "/" + (d.getUTCMonth() + 1); }
+function msLater(s) { return !!(s && s.st === "go" && !s.nf && s.due && s.due > msYmd()); }
+function msAge(d) { var s = d.bk, st0 = s.due || msYmd(s.sat || d.at || Date.now()); return Math.max(0, Math.round((msYms(msYmd()) - msYms(st0)) / 864e5)); }
 function msGo() {
-  return msAll().filter(function (d) { return d.bk.st === "go" && !d.bk.nf; })
-    .sort(function (a, b) { return ((b.pin ? 1 : 0) - (a.pin ? 1 : 0)) || (a.at - b.at); });
+  return msAll().filter(function (d) { return d.bk.st === "go" && !d.bk.nf && !msLater(d.bk); })
+    .sort(function (a, b) { return ((b.bk.pk ? 1 : 0) - (a.bk.pk ? 1 : 0)) || ((b.pin ? 1 : 0) - (a.pin ? 1 : 0)) || (msAge(b) - msAge(a)) || (a.at - b.at); });   // ร้านถาม → ด่วน → ค้างนาน → ใหม่
 }
+function msLaterList() { return msAll().filter(function (d) { return msLater(d.bk); }).sort(function (a, b) { return a.bk.due < b.bk.due ? -1 : a.bk.due > b.bk.due ? 1 : a.at - b.at; }); }
 function msDoneToday() {
   return msAll().filter(function (d) { var t = d.bk.nf ? d.bk.nat : d.bk.gat; return t && msDayDiff(t) <= 0 && (d.bk.st !== "go" || d.bk.nf); })
     .sort(function (a, b) { return (b.bk.nf ? b.bk.nat : b.bk.gat) - (a.bk.nf ? a.bk.nat : a.bk.gat); });
@@ -1073,14 +1098,15 @@ function msIn(qs) {
   (function () { var q = msqRd(); if (Object.keys(q.u).length || Object.keys(q.c).length || Object.keys(q.i).length) setTimeout(msqFlush, 500); })();   // ได้ข้อมูลจากคลาวด์ = เน็ตมาแล้ว ส่งของค้าง
   var first = !MS.seen, prev = MS.seen || {}, alerts = [];
   Object.keys(N).forEach(function (id) {
-    var d = N[id], s = d.bk; if (!s || s.st !== "go") return;
+    var d = N[id], s = d.bk; if (!s || s.st !== "go" || msLater(s)) return;
     var p = prev[id];
     if (!first && !p) alerts.push((d.pin ? "งานด่วน · " : "งานใหม่ · ") + d.name + (s.n ? " " + s.n + " ใบ" : ""));
     else if (!first && p && !p.pin && d.pin) alerts.push("งานด่วน · " + d.name);
   });
-  MS.seen = {}; Object.keys(N).forEach(function (id) { var s = N[id].bk; if (s && s.st === "go") MS.seen[id] = { pin: !!N[id].pin }; });
+  MS.seen = {}; Object.keys(N).forEach(function (id) { var s = N[id].bk; if (s && s.st === "go" && !msLater(s)) MS.seen[id] = { pin: !!N[id].pin }; });
   MS.notes = N; MS.ready = true; MS.err = null;
   misDraw(); msOvRefresh();
+  if (MS.want) { var w0 = MS.want; MS.want = ""; if (N[w0] && N[w0].bk) { misTab("mis"); msOvOpen(w0); } else toast("งานนี้ร้านปิดไปแล้ว"); }   // V5.6
   if (alerts.length) { toast(alerts.length > 1 ? alerts[0] + " และอีก " + (alerts.length - 1) + " งาน" : alerts[0]); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {} }
 }
 /* ซ่อนแอปนาน = ปิดตัวฟัง (ตัวฟังเปิดใหม่อ่านเฉพาะโน้ตค้าง ไม่กี่สิบเอกสาร) */
@@ -1108,10 +1134,18 @@ function msCard(d) {
     : (s.wh ? "ไปเก็บที่ " + s.wh : "ไม่ได้ระบุที่เก็บ") + (s.n ? "" : " · ไม่รู้จำนวน");
   var hot = d.pin && !dn, ck = !!s.cf, wait = !!(d._pc || (MS.pend[d.id] && MS.pend[d.id].length));
   if (ck) { w = s.cf.map(function (x) { return (x.by || "มีคน") + " " + x.n; }).join(" · ") + " · ร้านกำลังเช็ก"; n = 0; }
-  return '<button type="button" class="tk' + (hot ? " hot" : "") + (ck ? " ck" : dn ? (uk ? " uk" : " dn") : "") + '" data-op="' + esc(d.id) + '">'
+  var lt = msLater(s), go = s.st === "go" && !s.nf && !lt, tg = "";   // V5.6 ป้าย + กล่องแชทจากร้าน + ปุ่มบนการ์ด
+  if (lt) w = "ตะกร้ามาถึง " + msDM(s.due) + " · " + w;
+  if (go) { var ag = msAge(d); tg = (s.pk ? '<span class="agt ask">ร้านถาม</span>' : "") + '<span class="agt ' + (ag === 0 ? "new" : ag < 3 ? "old" : "late") + '">' + (ag === 0 ? "งานใหม่" : "งานค้าง " + ag + " วัน") + "</span>"; }
+  if (lt) tg = '<span class="agt tmr">มาถึง ' + esc(msDM(s.due)) + "</span>";
+  var lm = go && s.lm ? s.lm : lt ? { t: "ตะกร้าจะมาถึง " + msDM(s.due) + " · ยังไม่ต้องไป", at: s.sat } : null;
+  return '<div class="tkw' + (lt ? " lt" : "") + '"><button type="button" class="tk' + (hot ? " hot" : "") + (ck ? " ck" : dn ? (uk ? " uk" : " dn") : "") + '" data-op="' + esc(d.id) + '">'
     + '<div class="tl">' + MI.cr + "<b>" + (n || "?") + "</b><small>ใบ</small></div>"
-    + '<div class="tx"><div class="a"><b>' + esc(d.name) + (wait ? '<span class="rs">รอส่ง</span>' : "") + "</b>" + (hot ? '<span class="hot-t">ด่วน</span>' : "") + "<small>" + esc(msWhen(s.nf ? s.nat : dn ? s.gat : d.at)) + "</small></div>"
-    + '<div class="w">' + esc(w) + '</div><div class="m">' + esc(wait ? "ยังไม่ขึ้นคลาวด์ · ปิดหน้าได้ เปิดใหม่จะส่งเอง" : (d.text || "")) + "</div></div></button>";
+    + '<div class="tx"><div class="a"><b>' + esc(d.name) + (wait ? '<span class="rs">รอส่ง</span>' : "") + "</b>" + (hot ? '<span class="hot-t">ด่วน</span>' : "") + tg + "<small>" + esc(msWhen(s.nf ? s.nat : dn ? s.gat : d.at)) + "</small></div>"
+    + '<div class="w">' + esc(w) + '</div><div class="m">' + esc(wait ? "ยังไม่ขึ้นคลาวด์ · ปิดหน้าได้ เปิดใหม่จะส่งเอง" : (d.text || "")) + "</div></div></button>"
+    + (lm ? '<div class="sb"><span><b>ร้าน</b><i>·</i>' + esc(lm.t) + "</span><small>" + esc(hhmm(lm.at)) + "</small></div>" : "")
+    + (go && !wait ? '<div class="ca"><button type="button" class="btn" data-cgot="' + esc(d.id) + '">' + (s.ask ? "เจอแล้ว · ใส่จำนวน" : "เก็บแล้ว") + '</button><button type="button" class="btn ghost" data-cnf="' + esc(d.id) + '">ไปแล้ว ไม่เจอ</button></div>' : "")
+    + "</div>";
 }
 function misDraw() {
   var host = $("mis"); if (!host) return;
@@ -1122,6 +1156,8 @@ function misDraw() {
   if (!MS.ready) { host.innerHTML = h + (MS.err ? "" : '<div class="em2">กำลังโหลดงาน…</div>'); return; }
   h += '<div class="gh">เก็บตะกร้า · ' + go.length + " งาน</div>";
   h += go.length ? go.map(msCard).join("") : '<div class="em2">ไม่มีงานค้าง<br><small>มีงานใหม่จะขึ้นที่นี่เอง</small></div>';
+  var lt = msLaterList();
+  if (lt.length) h += '<div class="gh">ตะกร้ายังไม่มา · ยังไม่ต้องไป</div>' + lt.map(msCard).join("");   // V5.6
   var dn = msDoneToday();
   if (dn.length) h += '<div class="gh">เก็บแล้ววันนี้</div>' + dn.map(msCard).join("");
   h += msPushBox();
@@ -1139,9 +1175,11 @@ var MS_SI = {
   none: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   twice: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
 };
-function msLate(r, b, t, x) { return '<div class="sg late"><small>' + esc((r.by || "มีคน") + " · " + msWhen(r.at) + (x ? " · " + x : "")) + "</small><span>" + MS_SI.none + "<b>" + esc(b) + "</b><i>·</i>" + esc(t) + "</span></div>"; }
+function msLate(r, b, t, x) { return '<div class="sg late"><span>' + MS_SI.none + "<b>" + esc(r.by || "มีคน") + "</b><i>·</i>" + esc(b) + "<i>·</i>" + esc(t) + "</span><small>" + esc(hhmm(r.at) + (x ? " · " + x : "")) + "</small></div>"; }
 function msPill(t) { return '<span class="sy2">' + esc(t) + "</span>"; }
-function msBub(r, ic, w, t) { return '<div class="sg ' + ic + '"><small>' + esc((r.by || "มีคน") + " · " + msWhen(r.at)) + "</small><span>" + MS_SI[ic] + "<b>" + esc(w) + "</b>" + (t ? "<i>·</i>" + esc(t) : "") + "</span></div>"; }
+/* V5.6 กล่องแชท: ร้านพูด = เทาเข้มซ้าย หางชี้ซ้าย · ของเรา = เขียวอ่อนขวา · ลูกน้องคนอื่น = เขียวอ่อนซ้าย · บรรทัดเดียว เวลาเล็กข้าง */
+function msBub(r, ic, w, t) { var me = r.by && r.by === msMe(); return '<div class="sg ' + ic + (me ? " me" : "") + '"><span>' + MS_SI[ic] + (me ? "" : "<b>" + esc(r.by || "มีคน") + "</b><i>·</i>") + esc(w) + (t ? "<i>·</i>" + esc(t) : "") + "</span><small>" + esc(hhmm(r.at)) + "</small></div>"; }
+function msShop(r, t) { return '<div class="so"><span><b>ร้าน</b><i>·</i>' + esc(t) + "</span><small>" + esc(hhmm(r.at)) + "</small></div>"; }
 function msEv(r, s) {
   var w = (r.by || "มีคน") + " " + hhmm(r.at), of = +r.of || 0, g = +r.got || 0;
   switch (r.a) {
@@ -1149,7 +1187,7 @@ function msEv(r, s) {
       if (r.st === "got" && r.unk) return msBub(r, "unk", "ไม่รู้เจ้าของ", "เก็บมา " + (r.got || r.n || 0) + " ใบ" + (r.wh ? " จาก" + r.wh : ""));
       if (r.st === "got" && r.from) return msPill("แบ่งจากกองไม่รู้เจ้าของ " + (r.got || r.n || 0) + " ใบ · " + w);
       if (r.st === "got") return msBub(r, "ok", "เก็บแล้ว " + (r.got || r.n || 0) + " ใบ");
-      return msPill((r.by || "มีคน") + " ตั้งเป็นงานเก็บตะกร้า · " + (r.n ? r.n + " ใบ" : "ไม่รู้จำนวน") + (r.wh ? " · " + r.wh : "")) + (r.ask ? msPill("ด่วน · ร้านขอให้ไปดู") : "");
+      return msPill((r.by || "มีคน") + " ตั้งเป็นงานเก็บตะกร้า · " + (r.n ? r.n + " ใบ" : "ไม่รู้จำนวน") + (r.wh ? " · " + r.wh : "") + (r.due ? " · ตะกร้ามาถึง " + msDM(r.due) : "")) + (r.ask ? msPill("ด่วน · ร้านขอให้ไปดู") : "");
     case "got":
       var mk = s && s.mk && s.mk[r.i];
       if (mk === "late") return msLate(r, "ไม่นับ", "กดเก็บแล้ว " + g + " ใบ", "มาถึงหลังปิดงาน");
@@ -1162,12 +1200,13 @@ function msEv(r, s) {
       if (g === of) return msBub(r, "ok", "ครบ", "เก็บแล้ว " + g + " ใบ");
       return g < of ? msBub(r, "short", "ขาด " + (of - g), "เก็บแล้ว " + g + " ใบ") : msBub(r, "over", "เกิน " + (g - of), "เก็บแล้ว " + g + " ใบ");
     case "nf": return msBub(r, "none", "ไม่เจอตะกร้า");
-    case "again": return msPill("ร้านขอให้ไปดูอีกรอบ · " + w);
-    case "ask": return msPill("ด่วน · ร้านขอให้ไปดู · " + w);
-    case "urg": return msPill("ร้านดันเป็นงานด่วน · " + w);
+    case "again": return msShop(r, "ไปดูอีกรอบ");
+    case "ask": return msShop(r, "ลูกค้าทวง ไปดูตอนนี้");
+    case "urg": return msShop(r, "งานด่วน ไปเก็บก่อน");
+    case "poke": return msShop(r, "ไปเก็บมาหรือยัง");
     case "unurg": return msPill("เลิกด่วน · " + w);
     case "f1": return msPill("ร้านปิดเรื่อง · จบที่ " + (r.n || 0) + " ใบ · " + w);
-    case "f2": return msPill("อีก " + (r.rest || 0) + " ใบ แยกเป็นงานใหม่ · " + w);
+    case "f2": return msShop(r, "ไปเก็บต่ออีก " + (r.rest || 0) + " ใบ (แยกเป็นงานใหม่)");
     case "split": return msPill("ร้านแบ่งให้ " + (r.to || "") + " " + (r.n || 0) + " ใบ · " + w);
     case "unsplit": return msPill("ร้านย้อนการแบ่ง " + (r.to || "") + " " + (r.n || 0) + " ใบ · " + w);
     case "ungot": return msPill("กลับเป็นงานเก็บตะกร้า · " + w);
@@ -1212,7 +1251,7 @@ function msOvOpen(id) {
   ov.innerHTML = '<div class="mov"><div class="hd2"><button type="button" data-mback>‹ กลับ</button><b>งานตะกร้า</b></div>'
     + '<div class="bd" id="msBd"><div id="msTop"></div><div class="ch2" id="msChat"></div><p class="nomo">ลูกน้องไม่เห็นยอดเงิน</p></div>'
     + '<div class="ft"><div class="rp"><textarea id="msTx" rows="1" maxlength="500" placeholder="ส่งข้อความถึงร้าน…"></textarea><button type="button" id="msSend" disabled>ส่ง</button></div>'
-    + '<div class="gotr"><button type="button" class="btn gotb" id="msGot" hidden>เก็บแล้ว</button><button type="button" class="btn ghost gotb" id="msNf" hidden>ไม่เจอตะกร้า</button></div></div></div>';
+    + '<div class="gotr"><button type="button" class="btn gotb" id="msGot" hidden>เก็บแล้ว</button><button type="button" class="btn ghost gotb" id="msNf" hidden>ไปแล้ว ไม่เจอ</button></div></div></div>';
   ov.hidden = false;
   try { document.body.style.overflow = "hidden"; } catch (e) {}
   msOvRefresh(true);
@@ -1231,7 +1270,8 @@ function msOvRefresh(scrollEnd) {
   $("msChat").innerHTML = msChat(d);
   var go = d.bk.st === "go" && !d.bk.nf;
   $("msGot").hidden = !go; $("msGot").textContent = d.bk.ask ? "เจอแล้ว · ใส่จำนวน" : "เก็บแล้ว";
-  $("msNf").hidden = !(go && d.bk.ask);
+  if (msLater(d.bk)) go = false; $("msGot").hidden = !go;
+  $("msNf").hidden = !go;   // V5.6 ไปแล้ว ไม่เจอ ใช้ได้ทุกงาน
   if (bd && (scrollEnd || atEnd)) bd.scrollTop = bd.scrollHeight;
 }
 function msOvClose() {
@@ -1328,7 +1368,7 @@ function msOnFile() {
 }
 
 /* ── แผ่น "เก็บแล้ว" ── */
-function msShOpen() { var d = msNote(MS.op); if (!d || !d.bk || d.bk.st !== "go") return; MS.sh = { id: d.id, v: "", im: null, busy: false }; msShDraw(); }
+function msShOpen(id) { var d = msNote(id || MS.op); if (!d || !d.bk || d.bk.st !== "go") return; MS.sh = { id: d.id, v: "", im: null, busy: false }; msShDraw(); }
 function msShDraw() {
   var host = $("misSh"), S = MS.sh; if (!S) { host.hidden = true; host.innerHTML = ""; return; }
   var d = msNote(S.id), s = d && d.bk; if (!s) { MS.sh = null; msShDraw(); return; }
@@ -1361,8 +1401,8 @@ function msShSave() {
 }
 
 /* V5.1 ลูกค้าทวง (งานด่วน): ไปดูแล้วไม่เจอ → เด้งกลับไปให้ร้านตัดสินใจ */
-function msNfSave() {
-  var d = msNote(MS.op), s = d && d.bk; if (!s || s.st !== "go" || s.nf) return;
+function msNfSave(id) {
+  var d = msNote(id || MS.op), s = d && d.bk; if (!s || s.st !== "go" || s.nf) return;
   msPush(d.id, [{ i: msRid(), k: "bk", a: "nf", by: msMe(), at: Date.now() }]).then(function (ok) { if (ok) toast("แจ้งร้านแล้วว่าไม่เจอตะกร้า"); });
 }
 /* ── ตะกร้าไม่รู้เจ้าของ ── */
@@ -1480,12 +1520,15 @@ function misBind() {
   $("mis").addEventListener("click", function (e) { if (e.target.closest("[data-pushon]")) { e.stopPropagation(); msPushOn(); } }, true);
   try { if ("serviceWorker" in navigator) {
     if (msPushState() === "on") navigator.serviceWorker.register("./sw.js").catch(function () {});
-    navigator.serviceWorker.addEventListener("message", function (e) { var d = e.data || {}; if (d.type === "bk-open") { misTab("mis"); if (d.nid && MS.notes[d.nid]) msOvOpen(d.nid); } });
+    navigator.serviceWorker.addEventListener("message", function (e) { var d = e.data || {}; if (d.type === "bk-open") { misTab("mis"); if (d.nid && MS.notes[d.nid]) msOvOpen(d.nid); else if (d.nid) MS.want = d.nid; } });
   } } catch (e) {}
   Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) { b.addEventListener("click", function () { misTab(b.getAttribute("data-tab")); }); });
   $("btnUnk").addEventListener("click", msUnOpen);
   $("msFile").addEventListener("change", msOnFile);
-  $("mis").addEventListener("click", function (e) { var c = e.target.closest("[data-op]"); if (c) msOvOpen(c.getAttribute("data-op")); });
+  $("mis").addEventListener("click", function (e) { var c;
+    if ((c = e.target.closest("[data-cgot]"))) { msShOpen(c.getAttribute("data-cgot")); return; }   // V5.6 ปุ่มบนการ์ด
+    if ((c = e.target.closest("[data-cnf]"))) { msNfSave(c.getAttribute("data-cnf")); return; }
+    c = e.target.closest("[data-op]"); if (c) msOvOpen(c.getAttribute("data-op")); });
   var ov = $("misOv");
   ov.addEventListener("click", function (e) {
     var t = e.target;
