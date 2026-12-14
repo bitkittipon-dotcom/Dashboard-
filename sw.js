@@ -1,4 +1,4 @@
-/* ทศพร · Service Worker (build 1153)
+/* ทศพร · Service Worker (build 1154)
  * ไฟล์นี้ต้องอยู่โฟลเดอร์เดียวกับ index.html บน GitHub
  *
  * หลักการ
@@ -7,8 +7,10 @@
  *  2) ไลบรารี/ฟอนต์จาก CDN (ชื่อไฟล์มีเลขเวอร์ชันตายตัว) → ใช้จากเครื่องก่อน ไม่ต้องโหลดซ้ำ
  *  3) ข้อมูลคลาวด์ (Supabase) และทุกอย่างที่ไม่ใช่ GET → ไม่แตะเลย วิ่งตรงเหมือนเดิม
  *  4) (build 1153) แจ้งเตือนสลิปใหม่ตอนปิดแอป: รับ push จากตัวรับสลิป แล้วแตะแจ้งเตือนเปิดหน้าสลิป
+ *  5) (build 1154) แจ้งเตือนงานตะกร้า (kind bk): เจ้าของแตะแล้วเปิดโน้ตในสมุด · ลูกน้องแตะแล้วเปิดหน้าลูกน้อง
+ *     1 งาน = 1 แจ้งเตือน (tag เดียวกันเขียนทับ) · ไม่ส่งสัญญาณสลิปให้หน้าแอป (ไม่ดังเสียงสลิป)
  */
-const VER = 'v1153';
+const VER = 'v1154';
 const PAGE_CACHE = 'tsp-page';          // สำเนาหน้าแอป (ใบเดียว ทับของเก่าเสมอ)
 const LIB_CACHE = 'tsp-lib-' + VER;     // ไลบรารี CDN
 const PAGE_TIMEOUT_MS = 4000;
@@ -79,6 +81,15 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let m = {};
   try { m = e.data ? e.data.json() : {}; } catch (err) { m = { body: e.data ? e.data.text() : '' }; }
+  if (m.kind === 'bk') {   // build 1154 งานตะกร้า
+    const url = new URL(m.url || './', self.registration.scope).href;
+    e.waitUntil((async () => {
+      await self.registration.showNotification(m.title || 'งานตะกร้า', { body: m.body || '', tag: m.tag || 'bk', renotify: true, data: { url, kind: 'bk', nid: m.nid || '', nm: m.nm || '' } });
+      const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      list.forEach(c => c.postMessage({ type: 'bk-push', msg: m }));
+    })());
+    return;
+  }
   const title = m.title || 'สลิปใหม่';
   e.waitUntil((async () => {
     await self.registration.showNotification(title, {
@@ -94,6 +105,19 @@ self.addEventListener('push', (e) => {
 
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  const dd = e.notification.data || {};
+  if (dd.kind === 'bk') {   // build 1154 เปิดหน้าที่ถูก (หน้าลูกน้อง หรือ สมุด) ถ้าเปิดอยู่แล้วให้กระโดดไปที่งาน
+    const want = new URL(dd.url, self.registration.scope), staff = /staff\.html$/.test(want.pathname);
+    e.waitUntil((async () => {
+      const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const c of list) {
+        const u = new URL(c.url);
+        if (u.origin === want.origin && /staff\.html$/.test(u.pathname) === staff) { c.postMessage({ type: 'bk-open', nid: dd.nid, nm: dd.nm }); return c.focus(); }
+      }
+      return self.clients.openWindow(want.href);
+    })());
+    return;
+  }
   const target = (e.notification.data && e.notification.data.url) || new URL('./?slip=1', self.registration.scope).href;
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
