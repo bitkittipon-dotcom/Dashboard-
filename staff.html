@@ -174,13 +174,8 @@ input.f.has{border-color:var(--amber)}
 .sheet .btns .btn{flex:1}
 .btn.ghost{background:#F2F2F7;color:#1C1917}
 
-/* ── แถบแจ้งเตือนลอย ────────────────────────────────────── */
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;
-  transform:translateX(-50%);max-width:88vw;background:rgba(28,25,23,.94);color:#fff;
-  font-size:13.5px;line-height:1.45;border-radius:12px;padding:11px 15px;text-align:center;
-  opacity:0;transition:opacity .2s ease;pointer-events:none}
-.toast.on{opacity:1}
-.toast.bad{background:rgba(159,18,57,.96)}
+/* ── แถบแจ้งเตือนลอย ────────────────────────────────────── */.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70; transform:translateX(-50%);width:max-content;max-width:88vw;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-radius:16px;font-size:12px;font-weight:500;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.14);padding:6px 14px;text-align:center; opacity:0;transition:opacity .2s ease;pointer-events:none}   /* V5.9 แบบ C */
+.toast.on{opacity:1}.toast.bad{background:rgba(159,18,57,.92)}
 
 .tick{width:46px;height:46px;border-radius:50%;background:#DCFCE7;color:#15803D;
   display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
@@ -418,7 +413,7 @@ firebase.initializeApp({
 var AUTH = firebase.auth();
 var DB   = firebase.database();
 
-var APP_VERSION = "ลูกน้อง V5.6";
+var APP_VERSION = "ลูกน้อง V5.9";
 var BACK_DAYS   = 2;          // ดูย้อนหลังได้กี่วัน (แตะไม่ได้)
 
 /* ── ตัวช่วยเล็กๆ ─────────────────────────────────────── */
@@ -924,6 +919,7 @@ $("btnRetry").addEventListener("click", function () {
   if (ME) { $("waitMsg").innerHTML = "กำลังตรวจอีกครั้ง…"; checkAcl(); }
 });
 $("btnOut2").addEventListener("click", function () {
+  try { msApp().auth().signOut(); localStorage.removeItem(MS_PASS_K); } catch (e) {}   // V5.8 ออกจากคลาวด์แอปขายด้วย
   AUTH.signOut().then(function () { location.reload(); });
 });
 
@@ -998,13 +994,13 @@ function msTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej
 
 /* สถานะงานตะกร้า — กติกาเดียวกับ bkOf ในแอปขาย/สมุด
    V5.2 เรียงตามลำดับที่ขึ้นคลาวด์ (นาฬิกามือถือผิดก็กดติด) · กดเก็บแล้วซ้ำตอนงานเก็บแล้ว = รอร้านเช็ก · หลังปิดงาน = ไม่นับ */
-var MS_CL = { paid: 1, ded: 1, cash: 1, cancel: 1 };
+var MS_CL = { paid: 1, ded: 1, cash: 1, cancel: 1, pset: 1 };   // V5.7 pset = ปิดงานที่หักไว้ (ลูกค้าคืนเงิน/ไม่ทวง) ตรงกับ BKCL ของแอปขาย/สมุด
 function msBk(d) {
   var s = null, MK = {};
   (d.reps || []).filter(function (r) { return r && (r.k === "bk" || r.k === "open"); }).forEach(function (r) {
-      if (r.k === "open") { if (s && MS_CL[s.st]) s.st = s.pv || "got"; return; }
-      if (r.a === "set") { var g = r.st === "got"; s = { st: g ? "got" : "go", n: +r.n || 0, wh: r.wh || "", got: g ? (+r.got || +r.n || 0) : 0, gby: g ? r.by : "", gat: g ? r.at : 0, gi: g ? r.i : "", unk: r.unk ? 1 : 0, sat: r.at || 0, sby: r.by || "", ask: r.ask ? 1 : 0, nf: 0, sp: 0, cf: null, mk: MK, due: g ? "" : (r.due || ""), pk: 0, lm: null }; return; }   // V5.6 due = ตะกร้ามาถึงวันไหน
-      if (!s) s = { st: "go", n: 0, wh: "", got: 0, unk: 0, ask: 0, nf: 0, sp: 0, cf: null, mk: MK };
+      if (r.k === "open") { if (s && s.st === "pset") { var pl = s.prl || s.prs || 0; s.st = "go"; s.pre += pl; s.prs = Math.max(0, (s.prs || 0) - pl); s.prl = 0; return; } if (s && MS_CL[s.st]) s.st = s.pv || "got"; return; }   // V5.7 เปิดงาน pset ใหม่ = กลับเป็นหักไว้ รอตะกร้า (เหมือน bkOf)
+      if (r.a === "set") { var g = r.st === "got"; s = { st: g ? "got" : "go", n: +r.n || 0, wh: r.wh || "", got: g ? (+r.got || +r.n || 0) : 0, gby: g ? r.by : "", gat: g ? r.at : 0, gi: g ? r.i : "", unk: r.unk ? 1 : 0, sat: r.at || 0, sby: r.by || "", ask: r.ask ? 1 : 0, nf: 0, sp: 0, cf: null, mk: MK, due: g ? "" : (r.due || ""), pk: 0, lm: null, pre: +r.pre || 0, pd: 0, prs: 0 }; return; }   // V5.6 due = ตะกร้ามาถึงวันไหน
+      if (!s) s = { st: "go", n: 0, wh: "", got: 0, unk: 0, ask: 0, nf: 0, sp: 0, cf: null, mk: MK, pre: 0, pd: 0, prs: 0 };
       switch (r.a) {
         case "poke": s.pk = r.at || 1; s.lm = { t: "ไปเก็บมาหรือยัง", at: r.at }; break;   // V5.6 ร้านถาม (ค้างจนกว่าลูกน้องตอบ)
         case "got":
@@ -1026,8 +1022,17 @@ function msBk(d) {
         case "park": if (s.st !== "park") { s.pp = s.st; s.st = "park"; } break;
         case "unpark": if (s.st === "park") s.st = s.pp || "got"; break;
         case "paid": case "ded": case "cash": case "cancel": if (!MS_CL[s.st]) { s.pv = s.st === "park" ? (s.pp || "got") : s.st; s.st = r.a; } break;
+        /* V5.7 งานที่ลูกค้าหักค่าตะกร้าในบิลไปก่อน · คิดแบบเดียวกับ bkOf ของแอปขาย/สมุด */
+        case "pre": if (!MS_CL[s.st]) s.pre = Math.max(0, s.pre + (+r.n || 0)); break;
+        case "pconf": if (s.pre > 0 && s.st === "got") { var pm = Math.min(+r.n || 0, s.pre); s.pre -= pm; s.pd += pm;
+            if (s.pre > 0) { s.st = "go"; s.got = 0; s.gby = ""; s.gat = 0; s.cf = null; s.nf = 0; s.lm = { t: "ยืนยันแล้ว " + pm + " ใบ · ไปเก็บที่เหลือ", at: r.at }; } else { s.pv = "got"; s.st = "ded"; } } break;
+        case "pret": var pn = +r.n || 0;
+          if (pn < 0) { if (s.st === "pset") s.st = "go"; s.pre += -pn; s.prs = Math.max(0, s.prs + pn); s.prl = 0; break; }
+          if (s.pre > 0 && s.st === "go") { var pq = Math.min(pn, s.pre); s.pre -= pq; s.prs += pq; s.prl = pq; if (s.pre <= 0) { s.pv = "go"; s.st = "pset"; } } break;
       }
     });
+  /* V5.7 จำนวนที่ยังต้องไปเก็บ = ที่แจ้งไว้ − ที่ร้านยืนยันแล้ว − ที่ร้านปิดไปแล้ว (ไม่น้อยกว่าที่ยังหักค้าง) · n0 = จำนวนเดิม */
+  if (s && s.st === "go" && (s.pre > 0 || s.pd || s.prs)) { s.n0 = s.n; s.n = s.n ? Math.max(s.pre, s.n - s.pd - s.prs) : s.pre; }
   return s;
 }
 /* รวมของที่ส่งจากเครื่องนี้แต่คลาวด์ยังไม่ตอบกลับ (กันจอกระพริบ) */
@@ -1062,10 +1067,25 @@ function msDoneToday() {
 
 /* ── ต่อคลาวด์แอปขาย ── */
 function msApp() { try { return firebase.app("sellApp"); } catch (e) { return firebase.initializeApp(SP_CFG, "sellApp"); } }
+/* V5.8 บัตรผ่านคลาวด์แอปขาย: worker ตรวจสิทธิ์ลูกน้อง (staffAcl) แล้วออกบัตร · ขอใหม่ทุก 12 ชม. · ไม่ได้บัตร = ใช้แบบเดิม (ไม่ระบุตัวตน) */
+var MS_PASS_K = "tospon_fspass_at", MS_PASS_P = null;
+function msPass(force) {
+  var me = AUTH.currentUser, au; try { au = msApp().auth(); } catch (e) { return Promise.resolve(false); }
+  if (!me || me.isAnonymous) return Promise.resolve(false);
+  var cu = au.currentUser, last = 0; try { last = +localStorage.getItem(MS_PASS_K) || 0; } catch (e) {}
+  if (!force && cu && !cu.isAnonymous && cu.uid === "tp_" + me.uid && Date.now() - last < 12 * 3600e3) return Promise.resolve(true);
+  if (MS_PASS_P) return MS_PASS_P;
+  MS_PASS_P = me.getIdToken().then(function (t) { return msTimeout(fetch("https://slip.bitkittipon.workers.dev/fs/token", { method: "POST", headers: { Authorization: "Bearer " + t } }), 12000); })
+    .then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function (j) { if (!j || !j.token) return false; return au.signInWithCustomToken(j.token).then(function () { try { localStorage.setItem(MS_PASS_K, String(Date.now())); } catch (e) {} return true; }); })
+    .catch(function () { return false; })
+    .then(function (ok) { MS_PASS_P = null; return ok; });
+  return MS_PASS_P;
+}
 function msErrText(c) {
   if (c === "auth/unauthorized-domain") return "<b>คลาวด์แอปขายไม่อนุญาตเว็บนี้</b><br>เจ้าของต้องเพิ่มชื่อเว็บนี้ใน Firebase ของ sell-thodsapron → Authentication → Settings → Authorized domains";
   if (c === "auth/operation-not-allowed" || c === "auth/admin-restricted-operation") return "<b>แอปขายปิดการเข้าแบบไม่ระบุตัวตน</b><br>เจ้าของต้องเปิด Anonymous ใน Firebase ของ sell-thodsapron";
-  if (c === "permission-denied") return "<b>คลาวด์แอปขายไม่ให้สิทธิ์อ่านงาน</b><br>ถ่ายจอนี้ส่งให้เจ้าของ";
+  if (c === "permission-denied") return "<b>คลาวด์แอปขายไม่ให้สิทธิ์อ่านงาน</b><br>สิทธิ์อาจถูกปิด หรือเน็ตไม่ถึงตัวออกบัตร · ถ่ายจอนี้ส่งให้เจ้าของ";
   if (c === "nofs") return "<b>โหลดตัวเชื่อมคลาวด์แอปขายไม่สำเร็จ</b><br>เช็กเน็ตแล้วปิดเปิดหน้านี้ใหม่";
   return "<b>ยังต่อคลาวด์งานไม่ได้</b> <code>" + esc(c || "err") + "</code><br>เช็กเน็ต · จะลองใหม่เองทุก 1 นาที";
 }
@@ -1076,13 +1096,14 @@ function msStart() {
   MS.starting = true;
   var app, au;
   try { app = msApp(); au = app.auth(); } catch (e) { MS.starting = false; MS.err = "init"; misDraw(); return; }
-  (au.currentUser ? Promise.resolve() : msTimeout(au.signInAnonymously(), 15000)).then(function () {
+  msPass(false).then(function () { return au.currentUser ? null : msTimeout(au.signInAnonymously(), 15000); }).then(function () {   // V5.8
     var st = app.firestore().collection("stores").doc(SP_STORE);
     MS.col = st.collection("notes"); MS.img = st.collection("noteimg");
     st.collection("meta").doc("cset").get().then(function (s) { var v = s.exists ? +((s.data() || {}).bkpr) : 0; if (v > 0) MS.pr = v; }, function () {});
     msqLoad(); setTimeout(msqFlush, 300);
     MS.unsub = MS.col.where("st", "==", "open").onSnapshot(msIn, function (err) {
-      MS.unsub = null; MS.err = (err && err.code) || "err"; misDraw(); msRetry();
+      MS.unsub = null; MS.err = (err && err.code) || "err"; misDraw();
+      if (MS.err === "permission-denied" && !MS.pdTry) { MS.pdTry = 1; msPass(true).then(function () { setTimeout(function () { if (MS.on && !MS.unsub) msStart(); }, 1500); }); } else msRetry();   // V5.8 บัตรหมดอายุ → ขอใหม่ครั้งเดียว
     });
   }).catch(function (e) { MS.err = (e && e.code) || "auth"; misDraw(); msRetry(); })
     .then(function () { MS.starting = false; });
@@ -1100,11 +1121,11 @@ function msIn(qs) {
   Object.keys(N).forEach(function (id) {
     var d = N[id], s = d.bk; if (!s || s.st !== "go" || msLater(s)) return;
     var p = prev[id];
-    if (!first && !p) alerts.push((d.pin ? "งานด่วน · " : "งานใหม่ · ") + d.name + (s.n ? " " + s.n + " ใบ" : ""));
+    if (!first && !p) alerts.push((d.pin ? "งานด่วน · " : s.pd ? "ไปเก็บต่อ · " : "งานใหม่ · ") + d.name + (s.n ? " " + s.n + " ใบ" : ""));
     else if (!first && p && !p.pin && d.pin) alerts.push("งานด่วน · " + d.name);
   });
   MS.seen = {}; Object.keys(N).forEach(function (id) { var s = N[id].bk; if (s && s.st === "go" && !msLater(s)) MS.seen[id] = { pin: !!N[id].pin }; });
-  MS.notes = N; MS.ready = true; MS.err = null;
+  MS.notes = N; MS.ready = true; MS.err = null; MS.pdTry = 0;
   misDraw(); msOvRefresh();
   if (MS.want) { var w0 = MS.want; MS.want = ""; if (N[w0] && N[w0].bk) { misTab("mis"); msOvOpen(w0); } else toast("งานนี้ร้านปิดไปแล้ว"); }   // V5.6
   if (alerts.length) { toast(alerts.length > 1 ? alerts[0] + " และอีก " + (alerts.length - 1) + " งาน" : alerts[0]); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) {} }
@@ -1214,6 +1235,8 @@ function msEv(r, s) {
     case "unpark": return msPill("ร้านเอาออกจากกองพัก · " + w);
     case "paid": case "ded": case "cash": return msPill("ร้านคืนเงินแล้ว · " + w);
     case "cancel": return msPill("ยกเลิกงาน · " + w);
+    case "pconf": return msPill("ร้านยืนยันแล้ว " + (+r.n || 0) + " ใบ · " + w);   // V5.7
+    case "pret": return +r.n < 0 ? msPill("ร้านย้อนการปิด " + (-r.n) + " ใบ · " + w) : msPill("ร้านปิดไป " + (+r.n || 0) + " ใบ · ไม่ต้องเก็บแล้ว · " + w);   // V5.7 ไม่บอกยอดเงิน
     case "cfx": return msPill("ร้านเลือก " + (r.how === "sum" ? "รวมเป็น " + (r.n || 0) + " ใบ" : "ใช้ " + (r.n || 0) + " ใบ" + (r.who ? " ของ" + r.who : "")) + " · " + w);
   }
   return msPill("งานตะกร้า · " + w);
