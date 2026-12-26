@@ -259,6 +259,8 @@ input.f.has{border-color:var(--amber)}
 .sh3>.bk3{position:absolute;inset:0;background:rgba(0,0,0,.35)}
 .sh3>.pn3{position:relative;width:100%;max-width:460px;background:#fff;border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;gap:9px;animation:up .2s ease}
+.hd3{display:flex;align-items:flex-start}.hd3 button{flex:none;width:56px;border:0;background:none;color:#007AFF;font:inherit;font-size:15px;font-weight:600;text-align:left;padding:2px 0}.pn3 .hd3 h4{flex:1;min-width:0;padding-right:56px}
+.sv3{flex:none;width:100%;min-height:56px;border:0;border-radius:16px;background:#00643D;color:#fff;font:inherit;font-size:18px;font-weight:700;box-shadow:0 2px 8px rgba(0,100,61,.25)}.sv3[disabled]{opacity:.35;box-shadow:none}
 .pn3 h4{margin:0;text-align:center;font-size:15.5px}.pn3 h4 small{display:block;font-weight:400;color:#8A857D;font-size:12px}
 .nm3{text-align:center;font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.nm3 small{font-size:15px;color:#8A857D;margin-left:4px}
 .kp3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -298,6 +300,14 @@ input.f.has{border-color:var(--amber)}
 .so small,.tkw .sb small{flex:none;font-size:11px;color:#5E6670;margin:0 2px 2px}
 .so span,.tkw .sb span{background:#55555A;color:#fff;font-size:13.5px;font-weight:500;border-radius:4px 14px 14px 14px;padding:6px 11px;line-height:1.4}
 .so span i,.tkw .sb span i{font-style:normal;opacity:.8;margin:0 4px}
+.so{align-self:flex-end;flex-direction:row-reverse}
+.so span{background:#FFE45C;color:#1c1c1e;font-weight:700;border-radius:14px 4px 14px 14px}
+.bk9{align-self:flex-end;display:flex;align-items:flex-end;gap:5px;max-width:90%}
+.bk9 small{flex:none;font-size:11px;color:#5E6670;margin:0 2px 2px}
+.bk9 span{display:block;border-radius:14px 4px 14px 14px;padding:7px 12px;font-size:14px;line-height:1.4;border:1.5px solid transparent;overflow-wrap:anywhere}
+.bk9 b{display:block;font-weight:700}.bk9 em{display:block;font-style:normal;font-size:12px;opacity:.75;font-weight:500}
+.bk9.b9y span{background:#FFE45C;color:#1c1c1e}.bk9.b9m span{background:#fff;border-color:#16A34A;color:#14532D}
+.bk9.b9n{align-self:center;text-align:center}.bk9.b9n span{background:#fff;border-color:#DC2626;color:#991B1B;border-radius:14px}
 .tkw{display:flex;flex-direction:column;gap:7px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .tkw .tk{box-shadow:none}.tkw .tk.hot{box-shadow:inset 0 0 0 2px var(--red)}
 .tkw .sb{margin:0 10px}
@@ -551,7 +561,7 @@ firebase.initializeApp({
 var AUTH = firebase.auth();
 var DB   = firebase.database();
 
-var APP_VERSION = "ลูกน้อง V5.10";
+var APP_VERSION = "ลูกน้อง V5.14";
 var BACK_DAYS   = 2;          // ดูย้อนหลังได้กี่วัน (แตะไม่ได้)
 
 /* ── ตัวช่วยเล็กๆ ─────────────────────────────────────── */
@@ -1134,6 +1144,8 @@ function msBk(d) {
             if (!s.cf) s.cf = [{ i: s.gi, by: s.gby || "", n: s.got }]; s.cf.push({ i: r.i, by: r.by || "", n: tg }); MK[r.i] = "cf"; break; }
           s.st = "got"; s.got = +r.got || 0; s.gby = r.by || ""; s.gat = r.at || 0; s.gi = r.i; s.cf = null; if (!s.n) s.n = s.got; s.nf = 0; break;
         case "cfx": if (s.cf) { s.got = +r.n || 0; s.cf = null; } break;
+        case "setwh": s.wh = String(r.wh || ""); break;   // V5.13
+        case "setn": var sv = Math.max(0, +r.n || 0); if (r.on === "got") { if (s.st === "got" && sv > 0) { s.got = sv; s.n = sv; } } else if (s.st === "go") { s.n = sv; } break;   // V5.12 ร้านแก้จำนวน
         case "nf": s.pk = 0; s.lm = null; if (s.st === "go") { s.nf = 1; s.nby = r.by || ""; s.nat = r.at || 0; } break;   // V5.1 ลูกค้าทวง: ไปดูแล้วไม่เจอ
         case "again": s.nf = 0; s.lm = { t: "ไปดูอีกรอบ", at: r.at }; break;
         case "ask": s.ask = 1; s.lm = { t: "ลูกค้าทวง ไปดูตอนนี้", at: r.at }; break;
@@ -1331,6 +1343,7 @@ function msPill(t) { return '<span class="sy2">' + esc(t) + "</span>"; }
 /* V5.6 กล่องแชท: ร้านพูด = เทาเข้มซ้าย หางชี้ซ้าย · ของเรา = เขียวอ่อนขวา · ลูกน้องคนอื่น = เขียวอ่อนซ้าย · บรรทัดเดียว เวลาเล็กข้าง */
 function msBub(r, ic, w, t) { var me = r.by && r.by === msMe(); return '<div class="sg ' + ic + (me ? " me" : "") + '"><span>' + MS_SI[ic] + (me ? "" : "<b>" + esc(r.by || "มีคน") + "</b><i>·</i>") + esc(w) + (t ? "<i>·</i>" + esc(t) : "") + "</span><small>" + esc(hhmm(r.at)) + "</small></div>"; }
 function msShop(r, t) { return '<div class="so"><span><b>ร้าน</b><i>·</i>' + esc(t) + "</span><small>" + esc(hhmm(r.at)) + "</small></div>"; }
+function msBox(r, c, t, sub) { var mid = c === "b9w" || c === "b9n"; return '<div class="bk9 ' + c + '">' + (mid ? "" : "<small>" + esc((r.by || "มีคน") + " " + hhmm(r.at)) + "</small>") + "<span><b>" + esc(t) + "</b>" + (sub ? "<em>" + esc(sub) + "</em>" : "") + (mid ? "<em>" + esc((r.by || "มีคน") + " " + hhmm(r.at)) + "</em>" : "") + "</span></div>"; }
 function msEv(r, s) {
   var w = (r.by || "มีคน") + " " + hhmm(r.at), of = +r.of || 0, g = +r.got || 0;
   switch (r.a) {
@@ -1338,7 +1351,7 @@ function msEv(r, s) {
       if (r.st === "got" && r.unk) return msBub(r, "unk", "ไม่รู้เจ้าของ", "เก็บมา " + (r.got || r.n || 0) + " ใบ" + (r.wh ? " จาก" + r.wh : ""));
       if (r.st === "got" && r.from) return msPill("แบ่งจากกองไม่รู้เจ้าของ " + (r.got || r.n || 0) + " ใบ · " + w);
       if (r.st === "got") return msBub(r, "ok", "เก็บแล้ว " + (r.got || r.n || 0) + " ใบ");
-      return msPill((r.by || "มีคน") + " ตั้งเป็นงานเก็บตะกร้า · " + (r.n ? r.n + " ใบ" : "ไม่รู้จำนวน") + (r.wh ? " · " + r.wh : "") + (r.due ? " · ตะกร้ามาถึง " + msDM(r.due) : "")) + (r.ask ? msPill("ด่วน · ร้านขอให้ไปดู") : "");
+      return msBox(r, "b9y", "ไปเก็บตะกร้า" + (r.n ? " " + r.n + " ใบ" : " (ไม่รู้จำนวน)"), [r.wh ? "ที่" + r.wh : "", r.due ? "ตะกร้ามาถึง " + msDM(r.due) : ""].filter(Boolean).join(" · ")) + (r.ask ? msBox(r, "b9y", "ด่วน · ร้านขอให้ไปดู") : "");
     case "got":
       var mk = s && s.mk && s.mk[r.i];
       if (mk === "late") return msLate(r, "ไม่นับ", "กดเก็บแล้ว " + g + " ใบ", "มาถึงหลังปิดงาน");
@@ -1356,18 +1369,22 @@ function msEv(r, s) {
     case "urg": return msShop(r, "งานด่วน ไปเก็บก่อน");
     case "poke": return msShop(r, "ไปเก็บมาหรือยัง");
     case "unurg": return msPill("เลิกด่วน · " + w);
-    case "f1": return msPill("ร้านปิดเรื่อง · จบที่ " + (r.n || 0) + " ใบ · " + w);
+    case "f1": return msBox(r, "b9y", "ร้านปิดเรื่อง · จบที่ " + (r.n || 0) + " ใบ");
     case "f2": return msShop(r, "ไปเก็บต่ออีก " + (r.rest || 0) + " ใบ (แยกเป็นงานใหม่)");
     case "split": return msPill("ร้านแบ่งให้ " + (r.to || "") + " " + (r.n || 0) + " ใบ · " + w);
     case "unsplit": return msPill("ร้านย้อนการแบ่ง " + (r.to || "") + " " + (r.n || 0) + " ใบ · " + w);
     case "ungot": return msPill("กลับเป็นงานเก็บตะกร้า · " + w);
     case "park": return msPill("ร้านพักงานไว้ · " + w);
     case "unpark": return msPill("ร้านเอาออกจากกองพัก · " + w);
-    case "paid": case "ded": case "cash": return msPill("ร้านคืนเงินแล้ว · " + w);
-    case "cancel": return msPill("ยกเลิกงาน · " + w);
-    case "pconf": return msPill("ร้านยืนยันแล้ว " + (+r.n || 0) + " ใบ · " + w);   // V5.7
-    case "pret": return +r.n < 0 ? msPill("ร้านย้อนการปิด " + (-r.n) + " ใบ · " + w) : msPill("ร้านปิดไป " + (+r.n || 0) + " ใบ · ไม่ต้องเก็บแล้ว · " + w);   // V5.7 ไม่บอกยอดเงิน
-    case "cfx": return msPill("ร้านเลือก " + (r.how === "sum" ? "รวมเป็น " + (r.n || 0) + " ใบ" : "ใช้ " + (r.n || 0) + " ใบ" + (r.who ? " ของ" + r.who : "")) + " · " + w);
+    case "paid": case "ded": case "cash": return msBox(r, "b9m", "✓ ร้านคืนเงินแล้ว");
+    case "dpart": return +r.n < 0 ? msPill("ร้านย้อนการคืนบางส่วน · " + w) : msBox(r, "b9m", "✓ ร้านคืนเงินบางส่วนแล้ว");
+    case "pre": return msBox(r, "b9m", "หักในบิลไว้ก่อน " + (r.n || 0) + " ใบ", "ร้านหักเงินลูกค้าไว้แล้ว");
+    case "setwh": return msBox(r, "b9y", (r.was ? "เปลี่ยนที่เก็บ: " : r.afterGot ? "ได้ตะกร้า" : "ไปเก็บ") + (r.was || /^ที่/.test(r.wh || "") ? "" : "ที่ ") + (r.wh || ""));
+    case "cancel": return msBox(r, "b9n", "ยกเลิกงาน", "ไม่ต้องไปเก็บ");
+    case "pconf": return msBox(r, "b9y", "ร้านยืนยันแล้ว " + (+r.n || 0) + " ใบ");   // V5.7
+    case "pret": return +r.n < 0 ? msPill("ร้านย้อนการปิด " + (-r.n) + " ใบ · " + w) : msBox(r, "b9y", "ร้านปิดไป " + (+r.n || 0) + " ใบ · ไม่ต้องเก็บแล้ว");   // V5.7 ไม่บอกยอดเงิน
+    case "setn": return msBox(r, "b9y", r.n ? "ร้านแก้จำนวนเป็น " + r.n + " ใบ" : "ร้านแก้เป็นไม่ระบุจำนวน");
+    case "cfx": return msBox(r, "b9y", "ร้านเลือก " + (r.how === "sum" ? "รวมเป็น " + (r.n || 0) + " ใบ" : "ใช้ " + (r.n || 0) + " ใบ" + (r.who ? " ของ" + r.who : "")));
   }
   return msPill("งานตะกร้า · " + w);
 }
@@ -1377,9 +1394,10 @@ function msChat(d) {
   (d.reps || []).forEach(function (r) { if (r && r.i) a.push(r); });
   a.sort(function (x, y) { return (x.at || 0) - (y.at || 0); });
   var out = "", pd = "", my = msMe();
+  var got9 = false;   /* V5.14 */
   a.forEach(function (r) {
     var dl = msDayLbl(r.at || d.at); if (dl !== pd) { out += '<span class="dp">' + esc(dl) + "</span>"; pd = dl; }
-    if (r.k === "bk") { out += msEv(r, d.bk); return; }
+    if (r.k === "bk") { if (r.a === "got" || (r.a === "set" && r.st === "got")) got9 = true; else if (r.a === "ungot" || r.a === "set" || r.a === "pconf") got9 = false; out += msEv(r.a === "setwh" && got9 ? Object.assign({ afterGot: 1 }, r) : r, d.bk); return; }
     if (r.k === "ln") { if (r.a === "sent") out += '<span class="sy">' + esc("ร้านแจ้งลูกค้าทาง LINE แล้ว · " + hhmm(r.at)) + "</span>"; return; }   // V5.4 แจ้ง LINE: ลูกน้องเห็นแค่ว่าแจ้งแล้ว
     if (r.k !== "r") { out += '<span class="sy">' + esc((r.by || "มีคน") + " " + (MS_EVL[r.k] || r.k) + " · " + hhmm(r.at)) + "</span>"; return; }
     var cu = !!r.c, cap = msCap(r), body = "";
@@ -1535,10 +1553,10 @@ function msShDraw() {
   var im = S.im, ph = im && im.busy ? '<span class="pi">' + MI.cam + "</span><span>กำลังย่อรูป…</span>"
     : im ? '<span class="pi"><img src="' + im.thumb + '" alt=""><button type="button" class="x" data-shimx aria-label="เอาออก">×</button></span><span>แนบรูปแล้ว</span>'
     : '<span class="pi">' + MI.cam + '</span><button type="button" class="lk" data-shcam>ถ่ายรูปลัง (ไม่บังคับ)</button>';
-  host.innerHTML = '<div class="sh3"><div class="bk3" data-shx></div><div class="pn3"><h4>เก็บแล้ว · ' + esc(d.name) + "<small>" + (s.n ? "ร้านแจ้ง " + s.n + " ใบ" : "ไม่รู้จำนวนที่แจ้ง") + (s.wh ? " · " + esc(s.wh) : "") + "</small></h4>"
+  host.innerHTML = '<div class="sh3"><div class="bk3" data-shx></div><div class="pn3"><div class="hd3"><button type="button" data-shx>ยกเลิก</button><h4>เก็บแล้ว · ' + esc(d.name) + "<small>" + (s.n ? "ร้านแจ้ง " + s.n + " ใบ" : "ไม่รู้จำนวนที่แจ้ง") + (s.wh ? " · " + esc(s.wh) : "") + "</small></h4></div>"
     + '<div class="nm3">' + (S.v || "0") + "<small>ใบ</small></div>" + nb + '<div class="kp3">' + k + "</div>"
     + '<div class="ph3">' + ph + "</div>"
-    + '<div class="pr4"><button type="button" class="btn ghost" data-shx>ยกเลิก</button><button type="button" class="btn" data-shok' + (n && !(im && im.busy) && !S.busy ? "" : " disabled") + ">บันทึก " + (n || "") + " ใบ</button></div></div></div>";
+    + '<button type="button" class="sv3" data-shok' + (n && !(im && im.busy) && !S.busy ? "" : " disabled") + ">บันทึก " + (n || "") + " ใบ</button></div></div>";
   host.hidden = false;
 }
 function msShSave() {
